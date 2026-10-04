@@ -16,6 +16,7 @@
 .community-chat-message { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 28px; }
 .community-chat-message:last-child { margin-bottom: 0; }
 .community-chat-avatar { border-radius: 50%; flex: 0 0 48px; width: 48px; height: 48px; object-fit: cover; background: #293448; border: 1px solid #b5c7f02b; }
+.community-chat .community-chat-avatar-button { flex-basis: 48px; }
 .community-chat-message-body { flex: 1; min-width: 0; }
 .community-chat-message-meta { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .community-chat-name { color: #c1cfe7; font-size: 18px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px; }
@@ -62,6 +63,7 @@ body:has(.community-chat-panel) .zentux-discord-bubble { display: none; }
   .community-chat-launcher { width: 50px; height: 50px; }
   .community-chat-header { padding: 11px 13px; }
   .community-chat-header h2 { font-size: 18px; }
+  .community-chat .community-chat-avatar-button { flex-basis: 40px; }
   .community-chat-avatar { flex-basis: 40px; width: 40px; height: 40px; }
   .community-chat-name { font-size: 14px; }
   .community-chat-message-body > p { font-size: 16px; }
