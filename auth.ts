@@ -38,6 +38,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: authSecret,
   providers: [
     Discord({
+      // Discord includes this issuer in OAuth callbacks (RFC 9207).
+      issuer: "https://discord.com",
       clientId: discordClientId,
       clientSecret: discordClientSecret,
       authorization: { params: { scope: "identify" } }
