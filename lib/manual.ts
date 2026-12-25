@@ -60,3 +60,46 @@ Open it, go to ${n("Cuenta", "Account")} and press ${n("Continuar con Discord", 
 - ${n("Actualizaciones", "Updates")}: checks and installs the new version. ${n("Soporte", "Support")}: Discord and website.
 It doesn't manage Windows startup apps.`;
 }
+
+export function manualInstalar(lang: Lang) {
+  const n = names(lang);
+  const keep = n("Conservar", "Keep", "Manter");
+  const more = n("Más información", "More info", "Mais informações");
+  const run = n("Ejecutar de todas formas", "Run anyway", "Executar assim mesmo");
+  return `INSTALLING AND WINDOWS WARNINGS (pictures of these steps appear right under your answer: mention them, and answer yourself instead of just sending people to Discord)
+There's no installer for v7 and Optimizer Pro: the downloaded file is the app itself.
+1. Download it from zentux.gg. If the browser says the file is uncommon or suspicious, open the downloads list and choose ${keep} (in Edge: ···, ${keep}, ${n("Mostrar más", "Show more", "Mostrar mais")}, ${n("Conservar de todos modos", "Keep anyway", "Manter mesmo assim")}).
+2. Open the file. If a blue window says ${n("Windows protegió su PC", "Windows protected your PC", "O Windows protegeu o computador")}, click ${more}.
+3. Click ${run}.
+4. Press ${n("Entrar con Discord", "Sign in with Discord", "Entrar com o Discord")} and finish in the browser.
+"Does Zentux have a virus?": No, the official apps from zentux.gg are made by Zentux and aren't viruses. Windows warns because it doesn't know the file yet: Zentux is a small brand, the apps aren't digitally signed yet, and every new version starts from zero.
+Tell apart the three warnings. If you can't tell which one they have, explain the first and the second briefly and ask what it says:
+A. "Unrecognized app", "uncommon file", "could be dangerous", unknown publisher: the common one. Follow steps 1 to 3, as long as the file came from zentux.gg.
+B. The antivirus says it found a virus or threat and gives it a name, blocks it or deletes it: don't force it and keep the antivirus on. Delete that file, download it again only from zentux.gg, and if it happens again send a screenshot with the threat's name to the Zentux Discord so the team can report it to the antivirus company. Copies from other sites, videos or messages could be fake.
+C. Windows 11 says ${n("Control inteligente de aplicaciones", "Smart App Control", "Controle Inteligente de Aplicativos")} blocked it, with no button to continue: that feature only lets signed apps through and has no exceptions for one app, so for now Zentux doesn't open while it's on. It's not a detected virus. Turning it off (Windows Security, App & browser control) lowers the protection of the whole PC, so it's their decision, and only on their own PC; the team can advise them on Discord.
+On a school, work or shared PC, warnings and blocks belong to whoever manages it.
+What v7 does on the PC: sends clicks and keys, checks which app is in front, and saves settings on that PC. It listens for the keys you choose, but doesn't record what you type or read your files or passwords. It connects to zentux.gg, Discord and GitHub to sign in and look for updates.
+Zentux Cursor does come as an installer: open it and follow its steps. The same warnings can appear.`;
+}
+
+export function manualGeneral(lang: Lang) {
+  const n = names(lang);
+  return `GENERAL HELP
+Which app: v7 = full autoclicker with modes, profiles and music. v6 = simple autoclicker, no account. Optimizer Pro = prepares the PC and Roblox for more stable FPS. Cursor = only changes the cursor. Macro = will record and repeat actions, not out yet, no date.
+Requirements: 64-bit Windows 10 or 11. Nothing else to install. They don't run on Mac, Linux, phones, tablets or consoles. About 90 MB each for v7 and Optimizer Pro. For a slow PC, v7 has ${n("Modo Ahorro", "Saver Mode", "Modo Economia")}.
+Signing in: v7 and Optimizer Pro need a Discord account that is in the Zentux server. The app opens the browser, you accept, and it returns by itself. Zentux only sees name, picture and whether you're in the server; never the password.
+Sign-in problems:
+- "Not in the server": join with the Discord button on this website, then press the button for having joined.
+- Wrong account: in v7, ··· next to the name in settings, ${n("Cambiar de cuenta", "Switch account", "Trocar de conta")}.
+- The browser closed or nothing happens: press the sign-in button again; it waits 5 minutes. Finish signing in on one Zentux app before opening another.
+- Expired session: sign in again. It lasts 30 days.
+- It can't connect: check the internet, VPN, or a firewall blocking it.
+You can use it on several PCs, signing in on each one.
+Updating: v7 in settings, "Zentux", ${n("Actualizaciones", "Updates", "Atualizações")}; Optimizer Pro in its updates page. Settings are kept. If it fails, download it again from the products page and replace the old file.
+Uninstalling v7 or Optimizer Pro: close it and delete the file. To erase its settings too, delete the folders ZentuxClicker (v7), ZentuxOptimizer and Zentux (session) inside %LocalAppData%. Before removing Optimizer Pro, restore the previous power plan and the original colors in it.
+It doesn't open: restart the PC, download it again, check that the antivirus didn't remove it, and make sure Windows is 64-bit. If it still fails, send a screenshot and your Windows version to the Discord.
+Games and bans: Zentux doesn't modify any game, but each game decides if it allows autoclickers, and some kick or ban for them. Nobody can promise there won't be a ban. Check the rules, and use normal speeds.
+Money: everything is free. The old paid subscriptions were all cancelled on 25 December 2026 and won't be charged again. Nobody from Zentux sells licenses now; if someone asks you to pay, it's not official. For past payments or refunds, message the team on Discord: you can't decide or promise that.
+Updates come often. For ideas or bugs, use the Discord: say which app and version, what happened, and add a screenshot.
+CeroCee on social media: YouTube @CeroCee, TikTok @cero_cee, Instagram cerocee. The ${n("Ayuda", "Help", "Ajuda")} link in the menu has every official link.`;
+}

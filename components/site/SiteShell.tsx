@@ -78,6 +78,7 @@ export function SiteShell({ children, tab, onTab, bare }: { children: ReactNode;
           </div>
           <div>
             <Link href={products}>{t.products}</Link>
+            <Link href={localPath(lang, "/instalar")}>{t.install.title}</Link>
             <Link {...toTab("faq")}>{t.questions}</Link>
             <a href={supportUrl} target="_blank" rel="noreferrer">{t.help}</a>
             <a href={discordUrl} target="_blank" rel="noreferrer">

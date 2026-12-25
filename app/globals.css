@@ -666,6 +666,179 @@ a.z-mini:hover {
   font-size: 19px;
 }
 
+.z-lead {
+  max-width: 62ch;
+  margin-top: 20px;
+  color: #cfccc8;
+  font-size: 18px;
+}
+
+/* Guía de instalación: dibujos de lo que se ve en la pantalla */
+.z-guide {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 56px 40px;
+  margin-top: 48px;
+}
+
+.z-guide :is(h2, h3) {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.z-guide p {
+  max-width: 46ch;
+  margin-top: 4px;
+  color: #cfccc8;
+}
+
+.z-draw {
+  display: grid;
+  place-items: center;
+  height: 250px;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--superficie);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.z-draw > * {
+  width: min(100%, 340px);
+}
+
+.z-draw b {
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: #ffffff24;
+  font-weight: 600;
+  text-align: center;
+}
+
+.z-draw .z-draw-here {
+  outline: 2px solid var(--hilo);
+  outline-offset: 4px;
+}
+
+.z-draw-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: var(--grafito);
+}
+
+.z-draw-file span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.z-draw-file small {
+  color: var(--gris);
+  font-size: 12px;
+}
+
+.z-draw-blue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 188px;
+  padding: 18px;
+  background: #1c4f8f;
+}
+
+.z-draw-blue strong {
+  font-size: 18px;
+}
+
+.z-draw-blue u {
+  text-underline-offset: 3px;
+}
+
+.z-draw-blue div {
+  display: flex;
+  gap: 14px;
+  margin: auto 0 0 auto;
+}
+
+.z-draw-app {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  max-width: 230px;
+  padding: 26px 18px 22px;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: #10101a;
+}
+
+.z-draw-app img {
+  border-radius: 11px;
+}
+
+.z-draw .z-draw-app b {
+  width: 100%;
+  border-radius: 20px;
+  background: var(--hueso);
+  color: var(--grafito);
+}
+
+.z-warnings {
+  display: grid;
+  gap: 26px;
+  margin: 72px 0 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--linea);
+}
+
+.z-warnings h2 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.z-warnings h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.z-warnings p {
+  max-width: 68ch;
+  margin-top: 6px;
+  color: #cfccc8;
+}
+
+.z-guide-small {
+  gap: 28px 20px;
+  margin: 0 0 20px;
+}
+
+.z-guide-small .z-draw {
+  height: 214px;
+  padding: 14px;
+  font-size: 13px;
+}
+
+.z-guide-small h3 {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.z-guide-small p {
+  font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  .z-guide {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
 .z-chat {
   display: grid;
   gap: 28px;

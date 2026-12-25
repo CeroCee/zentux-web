@@ -33,5 +33,5 @@ var m={es:"es",ca:"es",gl:"es",eu:"es",pt:"pt",en:"en"},n=navigator.languages&&n
 for(var i=0;i<n.length&&!l;i++)l=m[n[i].slice(0,2).toLowerCase()];
 l=l||"en"}
 var p=location.pathname.replace(/\\/$/,"");
-if((l==="en"||l==="pt")&&/^(|\\/entrar|\\/products(\\/[a-z0-9-]+)?)$/.test(p))location.replace("/"+l+p+location.search+location.hash)
+if((l==="en"||l==="pt")&&/^(|\\/entrar|\\/instalar|\\/products(\\/[a-z0-9-]+)?)$/.test(p))location.replace("/"+l+p+location.search+location.hash)
 }catch(e){}})()`;
