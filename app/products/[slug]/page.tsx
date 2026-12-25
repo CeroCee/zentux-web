@@ -117,7 +117,7 @@ export default async function ProductSeoPage({ params }: ProductPageProps) {
               <Link className="z-link" href="/products">Ver todos los productos</Link>
             </div>
             <p className="z-note">
-              {item.download ? "Gratis" : "Será gratis cuando salga"}
+              {!item.download ? "Será gratis cuando salga" : item.discord ? "Gratis para miembros de nuestro Discord" : "Gratis, sin cuenta"}
               {item.version ? `. Versión ${item.version}` : ""}
             </p>
           </div>

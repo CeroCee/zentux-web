@@ -12,6 +12,8 @@ export type CatalogItem = {
   short: string;
   summary: string;
   details: string[];
+  /** Pide entrar con Discord y ser miembro del servidor. */
+  discord?: boolean;
   /** null: todavía no hay instalador. */
   download: string | null;
   version?: string;
@@ -33,6 +35,7 @@ export const catalog: CatalogItem[] = [
       "Modo Super Optimizado para reducir el impacto en los FPS.",
       "Perfiles que puedes exportar, importar y compartir.",
     ],
+    discord: true,
     version: "1.0.86",
     download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.86/Zentux.v7.exe",
   },
@@ -50,6 +53,7 @@ export const catalog: CatalogItem[] = [
       "Preparación del equipo antes de abrir un juego.",
       "Diagnóstico del sistema.",
     ],
+    discord: true,
     download: `${releases}/zentux.optimizer.exe`,
     video: "/videos/zentux-optimizer-showcase.mp4",
   },

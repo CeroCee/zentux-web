@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AccountLink } from "./AccountLink";
 
 /** Marco de las páginas con dirección propia (/products). */
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <nav className="z-shell-nav" aria-label="Principal">
             <Link href="/products">Productos</Link>
           </nav>
+          <div className="z-header-end">
+            <AccountLink />
+          </div>
         </div>
       </header>
       <div className="z-wrap z-page">{children}</div>

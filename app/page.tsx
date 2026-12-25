@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import TeamShowcase from "@/components/TeamShowcase";
+import { AccountLink } from "@/components/site/AccountLink";
 import { Catalog } from "@/components/site/Catalog";
 import { Shelf } from "@/components/site/Shelf";
 import { ProductDialog } from "@/components/site/ProductDialog";
@@ -26,7 +27,11 @@ const navigation: { tab: Tab; label: string }[] = [
 const questions = [
   {
     q: "¿Zentux es gratis?",
-    a: "Sí, todos los programas. No necesitas licencia, pago ni cuenta.",
+    a: "Sí, todos los programas. No hay licencias ni pagos.",
+  },
+  {
+    q: "¿Qué necesito para abrir v7 y Optimizer Pro?",
+    a: "Estar en el Discord de Zentux, que también es gratis. La primera vez, el programa abre esta página, entras con tu cuenta de Discord y listo. Zentux v6 y Cursor no piden cuenta.",
   },
   {
     q: "Tenía una licencia de pago, ¿qué hago?",
@@ -88,6 +93,7 @@ export default function Home() {
             </a>
           </nav>
           <div className="z-header-end">
+            <AccountLink />
             <button
               type="button"
               className="z-menu-button"
@@ -291,7 +297,7 @@ function TermsOfServiceText() {
   return (
     <>
       <LegalSection title="Uso gratuito">
-        <p>Los programas de Zentux son gratis. No necesitas licencia, pago ni cuenta para descargarlos y usarlos. Podemos dejar de ofrecer o desactivar un programa en cualquier momento.</p>
+        <p>Los programas de Zentux son gratis. No necesitas licencia ni pago. Para usar Zentux v7 y Optimizer Pro tienes que iniciar sesión con Discord y ser miembro del servidor de Zentux. Podemos dejar de ofrecer o desactivar un programa en cualquier momento.</p>
       </LegalSection>
       <LegalSection title="Resultados">
         <p>Los resultados cambian según el equipo, el juego, los drivers y la versión de Windows. Zentux no garantiza un aumento concreto de FPS ni un resultado en el juego.</p>
@@ -309,8 +315,12 @@ function TermsOfServiceText() {
 function PrivacyPolicyText() {
   return (
     <>
-      <LegalSection title="Sin cuentas">
-        <p>Esta página no te pide crear una cuenta, iniciar sesión ni dar datos de pago.</p>
+      <LegalSection title="Entrar con Discord">
+        <p>
+          Al entrar con Discord recibimos tu ID, tu nombre, tu foto y tus datos de miembro en el servidor de Zentux, solo para
+          comprobar que estás en él. No vemos tu contraseña, tu correo ni tus otros servidores, y no guardamos esos datos en
+          una base de datos: tu ID, nombre y foto quedan en una sesión de 30 días en tu navegador y en el programa.
+        </p>
       </LegalSection>
       <LegalSection title="Servicios que usamos">
         <p>La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva y si el programa sigue disponible.</p>

@@ -39,7 +39,7 @@ export function Catalog({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
               </button>
             </div>
             <p className="z-note">
-              {item.download ? "Gratis" : "Será gratis cuando salga"}
+              {!item.download ? "Será gratis cuando salga" : item.discord ? "Gratis para miembros de nuestro Discord" : "Gratis, sin cuenta"}
               {item.version ? `. Versión ${item.version}` : ""}
             </p>
           </div>
