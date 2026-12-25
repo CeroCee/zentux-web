@@ -6,6 +6,8 @@ export type CatalogItem = {
   box: string;
   /** Color del hilo mientras pasa por este producto. */
   thread: string;
+  /** Fondo de la página mientras se ve este producto. */
+  tone: string;
   summary: string;
   details: string[];
   free: boolean;
@@ -21,6 +23,7 @@ export const catalog: CatalogItem[] = [
     name: "Zentux v7",
     box: "/cajas/v7.webp",
     thread: "#d3202a",
+    tone: "#2b1215",
     summary: "Un autoclicker que se adapta a cómo juegas: mantén pulsado o alterna, con las teclas que tú elijas.",
     details: [
       "Modos Hold y Toggle, con teclas y botones del mouse configurables.",
@@ -37,6 +40,7 @@ export const catalog: CatalogItem[] = [
     name: "Zentux Optimizer Pro",
     box: "/cajas/optimizer.webp",
     thread: "#e0588f",
+    tone: "#2c1621",
     summary: "Prepara Windows antes de jugar. Limpia, revisa la memoria y controla qué se abre al encender el PC.",
     details: [
       "Limpieza y revisión de RAM.",
@@ -53,6 +57,7 @@ export const catalog: CatalogItem[] = [
     name: "Zentux Macro",
     box: "/cajas/macro.webp",
     thread: "#2f74e8",
+    tone: "#121d33",
     summary: "Graba lo que haces con el mouse y el teclado, y lo repite por ti. Lo estamos terminando.",
     details: [
       "Graba acciones de mouse y teclado.",
@@ -67,6 +72,7 @@ export const catalog: CatalogItem[] = [
     name: "Zentux v6",
     box: "/cajas/v6.webp",
     thread: "#a9774a",
+    tone: "#271d15",
     summary: "El autoclicker sencillo. Lo descargas, lo abres y ya funciona.",
     details: ["Autoclick básico para tareas simples.", "No pide licencia, pago ni cuenta."],
     free: true,
@@ -77,6 +83,7 @@ export const catalog: CatalogItem[] = [
     name: "Zentux Cursor",
     box: "/cajas/cursor.webp",
     thread: "#7fb52b",
+    tone: "#19230f",
     summary: "Cambia el cursor en tus juegos y guarda tus favoritos en perfiles.",
     details: ["Cursores personalizados para tus juegos.", "Perfiles guardados y configuración rápida.", "No pide licencia, pago ni cuenta."],
     free: true,

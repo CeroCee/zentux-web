@@ -5,15 +5,15 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 const siteUrl = "https://zentux.gg";
-const logoUrl = `${siteUrl}/logo-web.png?v=20260620`;
+const shareImage = `${siteUrl}/compartir.jpg`;
 
 export const metadata: Metadata = {
   title: {
-    default: "Zentux | Gaming Tools for Windows",
+    default: "Zentux | Herramientas de juego para Windows",
     template: "%s | Zentux",
   },
   description:
-    "Zentux is a gaming tools platform for Windows. Explore Zentux v7, Zentux Optimizer and Zentux Recorder — lightweight tools built for performance, automation and control.",
+    "Autoclicker, optimizador y cursores para Windows. Pruébalos en la página y descarga Zentux v7, Optimizer Pro, Zentux v6 y Zentux Cursor.",
   applicationName: "Zentux",
   keywords: [
     "Zentux",
@@ -32,26 +32,26 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Zentux | Gaming Tools for Windows",
-    description: "Gaming tools built for performance, automation and control.",
+    title: "Zentux | Herramientas de juego para Windows",
+    description: "Autoclicker, optimizador y cursores para Windows. Pruébalos en la propia página.",
     url: "https://zentux.gg/",
     siteName: "Zentux",
-    locale: "en_US",
+    locale: "es_US",
     type: "website",
     images: [
       {
-        url: logoUrl,
-        width: 1024,
-        height: 1024,
-        alt: "Zentux logo",
+        url: shareImage,
+        width: 1200,
+        height: 630,
+        alt: "Carrete de hilo rojo de Zentux con las cajas de sus programas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zentux | Gaming Tools for Windows",
-    description: "Gaming tools built for performance, automation and control.",
-    images: [logoUrl],
+    title: "Zentux | Herramientas de juego para Windows",
+    description: "Autoclicker, optimizador y cursores para Windows. Pruébalos en la propia página.",
+    images: [shareImage],
   },
   icons: {
     icon: [
@@ -80,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body><Providers>{children}</Providers></body>
     </html>
   );

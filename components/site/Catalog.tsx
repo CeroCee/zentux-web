@@ -1,7 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import { catalog, type CatalogItem } from "@/lib/catalog";
+import { ClickDemo } from "./ClickDemo";
+import { CursorDemo } from "./CursorDemo";
+import { MacroDemo } from "./MacroDemo";
+
+const demos: Partial<Record<CatalogItem["id"], { title: string; element: ReactNode }>> = {
+  v7: { title: "Pruébalo: cada clic es una puntada", element: <ClickDemo /> },
+  macro: { title: "Pruébalo: tú lo haces una vez y se repite solo", element: <MacroDemo /> },
+  cursor: { title: "Pruébalo: elige un cursor de ejemplo y muévelo por aquí", element: <CursorDemo /> },
+};
 
 export function DownloadButton({ item }: { item: CatalogItem }) {
   if (!item.download) {
@@ -22,7 +32,8 @@ export function Catalog({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
   return (
     <div className="z-catalog" id="productos">
       {catalog.map((item) => (
-        <section key={item.id} className="z-item" aria-labelledby={`producto-${item.id}`}>
+        <section key={item.id} data-tone={item.tone} style={{ "--hilo": item.thread } as CSSProperties} aria-labelledby={`producto-${item.id}`}>
+          <div className="z-item">
           <div className="z-item-box" data-thread={item.thread}>
             <Image src={item.box} alt={`Caja de ${item.name}`} width={672} height={900} loading="eager" />
           </div>
@@ -40,6 +51,15 @@ export function Catalog({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
               {item.version ? `. Versión ${item.version}` : ""}
             </p>
           </div>
+          </div>
+          {demos[item.id] && (
+            <div className="z-try">
+              <div className="z-try-panel">
+                <h3>{demos[item.id]?.title}</h3>
+                {demos[item.id]?.element}
+              </div>
+            </div>
+          )}
         </section>
       ))}
     </div>

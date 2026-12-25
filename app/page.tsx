@@ -11,6 +11,7 @@ import { Catalog } from "@/components/site/Catalog";
 import { License } from "@/components/site/License";
 import { ProductDialog } from "@/components/site/ProductDialog";
 import { Thread } from "@/components/site/Thread";
+import { useTone } from "@/components/site/useTone";
 import { catalog, type CatalogItem } from "@/lib/catalog";
 
 const licenseApiBaseUrl = (
@@ -259,6 +260,8 @@ export default function Home() {
 
     void capturePayPalOrder();
   }, []);
+
+  useTone(activeTab);
 
   const selectTab = (tab: Tab) => {
     setActiveTab(tab);

@@ -57,7 +57,7 @@ export function RewardsPanel({
 
     if (!sessionId) {
       setStep("error");
-      setError("No encontramos una sesion de Rewards en este navegador. Vuelve a iniciar desde /rewards.");
+      setError("No encontramos una sesión de Rewards en este navegador. Vuelve a iniciar desde /rewards.");
       return;
     }
 
@@ -74,7 +74,7 @@ export function RewardsPanel({
         });
         const data: RewardStatus = await response.json().catch(() => ({}));
         if (!response.ok) {
-          throw new Error(data.error || "No pudimos verificar tu recompensa todavia.");
+          throw new Error(data.error || "No pudimos verificar tu recompensa todavía.");
         }
         if (stopped) return;
         setReward(data);
@@ -89,8 +89,8 @@ export function RewardsPanel({
           setStep("error");
           setError(
             data.status === "expired"
-              ? "Esta sesion de Rewards expiro. Inicia una nueva desde /rewards."
-              : "La verificacion confirmo la sesion, pero Zentux no pudo activar el acceso. Contacta soporte."
+              ? "Esta sesión de Rewards expiró. Inicia una nueva desde /rewards."
+              : "La verificación confirmo la sesión, pero Zentux no pudo activar el acceso. Contacta soporte."
           );
           return;
         }
@@ -100,7 +100,7 @@ export function RewardsPanel({
         }
       } catch (pollError) {
         if (stopped) return;
-        setError(pollError instanceof Error ? pollError.message : "No pudimos verificar tu recompensa todavia.");
+        setError(pollError instanceof Error ? pollError.message : "No pudimos verificar tu recompensa todavía.");
         if (attempts < 60) {
           window.setTimeout(pollStatus, 3000);
         } else {
@@ -166,52 +166,20 @@ export function RewardsPanel({
   };
 
   return (
-    <section className="mx-auto max-w-6xl">
-      <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#242428] p-7 sm:p-10">
-          <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute -bottom-20 left-6 h-44 w-44 rounded-full bg-[#22d3ee]/10 blur-3xl" />
-          <div className="relative">
-            <p className="text-xs font-semibold text-[#a9a7a6]">
-              Zentux Rewards
-            </p>
-            <h1 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-6xl">
-              Gana 1 hora de acceso gratis.
-            </h1>
-            <p className="mt-5 max-w-2xl text-base font-semibold leading-8 text-[#a9a7a6] sm:text-lg">
-              Completa misiones rapidas de verificacion y activa acceso temporal a Zentux sin pagar.
-              Tu progreso se valida automaticamente al terminar.
-            </p>
-
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              {[
-                ["01", "Iniciar misiones"],
-                ["02", "Completar y verificar"],
-                ["03", "Activar acceso"],
-              ].map(([number, label]) => (
-                <div
-                  key={number}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
-                >
-                  <div className="text-xs font-semibold text-[#a9a7a6]">{number}</div>
-                  <div className="mt-2 text-sm font-semibold text-white">{label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-white/10 bg-[#242428] p-5 sm:p-6">
-          {renderRightCard()}
-        </div>
+    <section className="z-rewards">
+      <div>
+        <h1 className="z-title">Gana 1 hora de acceso gratis</h1>
+        <p className="z-lead">Completa unas misiones cortas y activa Zentux sin pagar. El progreso se comprueba solo.</p>
+        <ol>
+          <li>Entra con Discord y empieza las misiones.</li>
+          <li>Complétalas en la página que se abre.</li>
+          <li>Vuelve aquí y tu acceso se activa.</li>
+        </ol>
+        {!standalone && (
+          <p className="z-note">No compartas tu clave y haz las misiones solo desde el enlace que abre esta página.</p>
+        )}
       </div>
-
-      {!standalone && (
-        <p className="mx-auto mt-7 max-w-3xl text-center text-xs font-semibold leading-6 text-[#a9a7a6]">
-          Las recompensas gratuitas se validan automaticamente. Nunca compartas tu key y completa las misiones unicamente
-          desde el enlace oficial abierto por esta pagina.
-        </p>
-      )}
+      <div>{renderRightCard()}</div>
     </section>
   );
 }
@@ -228,39 +196,16 @@ function ProviderCard({
   onContinue: () => void;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#242428] p-6">
-      <div className="absolute inset-x-0 top-0 h-1 bg-white/15" />
-      <div className="flex items-start gap-4">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#facc15]/35 bg-[#242428]">
-          <Image src="/lootlabs-logo.svg" alt="LootLabs logo" width={48} height={48} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-2xl font-semibold text-white">Zentux Access</h2>
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-semibold text-white">
-              Verificado
-            </span>
-          </div>
-          <p className="mt-3 text-sm font-semibold leading-7 text-[#a9a7a6]">
-            Completa las misiones de acceso. Zentux activara tu recompensa cuando la verificacion termine correctamente.
-          </p>
+    <div className="z-reward-card">
+      <div className="z-reward-head">
+        <Image src="/lootlabs-logo.svg" alt="" width={44} height={44} />
+        <div>
+          <h2>Misiones de LootLabs</h2>
+          <p className="z-note">Son 3 pasos y suelen tardar entre 2 y 5 minutos.</p>
         </div>
       </div>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <RewardMetric label="Misiones requeridas" value="3 pasos" />
-        <RewardMetric label="Tiempo estimado" value="2-5 min" />
-        <RewardMetric label="Recompensa" value="1h Zentux" />
-        <RewardMetric label="Verificacion" value="Postback real" />
-      </div>
-
-      <button
-        type="button"
-        onClick={onContinue}
-        disabled={disabled}
-        className="mt-6 w-full rounded-2xl bg-[#f2f0eb] px-5 py-4 text-sm font-semibold text-[#1b1b1e] transition disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {loading ? "Creando sesion..." : signedIn ? "Empezar misiones" : "Inicia sesion para continuar"}
+      <button type="button" className="z-button" onClick={onContinue} disabled={disabled}>
+        {loading ? "Preparando misiones" : signedIn ? "Empezar misiones" : "Entrar con Discord"}
       </button>
     </div>
   );
@@ -273,14 +218,11 @@ function WaitingCard({ error, reward }: { error: string; reward: RewardStatus | 
 
   return (
     <div className="rounded-xl border border-white/15 bg-[#242428] p-6 text-center">
-      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-white/10 text-4xl">
-        ⏳
-      </div>
       <h2 className="mt-5 text-3xl font-semibold text-white">
         Verificando progreso
       </h2>
       <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#a9a7a6]">
-        Esperando la confirmacion de progreso. Zentux necesita {requiredTasks} misiones verificadas para activar el acceso.
+        Esperando la confirmación de progreso. Zentux necesita {requiredTasks} misiones verificadas para activar el acceso.
       </p>
       <div className="mt-5 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
         <div className="flex items-center justify-between text-xs font-semibold text-[#a9a7a6]">
@@ -295,9 +237,9 @@ function WaitingCard({ error, reward }: { error: string; reward: RewardStatus | 
         </div>
       </div>
       <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left text-sm font-bold leading-7 text-[#a9a7a6]">
-        <div>✓ No se activa acceso solo por abrir esta pagina.</div>
+        <div>✓ No se activa acceso solo por abrir esta página.</div>
         <div>✓ El acceso se entrega al completar {requiredTasks} misiones verificadas.</div>
-        <div>✓ Cada sesion usa un codigo unico para evitar duplicados.</div>
+        <div>✓ Cada sesión usa un código único para evitar duplicados.</div>
       </div>
       {completedTasks < requiredTasks && lootLabsUrl && (
         <a
@@ -309,7 +251,7 @@ function WaitingCard({ error, reward }: { error: string; reward: RewardStatus | 
       )}
       {completedTasks < requiredTasks && (
         <p className="mt-3 text-xs font-semibold leading-5 text-[#a9a7a6]">
-          Completa una mision, vuelve aqui, y presiona el boton para continuar hasta llegar a {requiredTasks}/{requiredTasks}.
+          Completa una misión, vuelve aqui, y presiona el botón para continuar hasta llegar a {requiredTasks}/{requiredTasks}.
         </p>
       )}
       {error && (
@@ -325,13 +267,10 @@ function SuccessCard({ reward }: { reward: RewardStatus | null }) {
         dateStyle: "medium",
         timeStyle: "short",
       }).format(new Date((reward?.licenseExpiresAt || reward?.expiresAt) as string))
-    : "1 hora desde la activacion";
+    : "1 hora desde la activación";
 
   return (
     <div className="rounded-xl border border-[#22c55e]/35 bg-[#03160f]/90 p-6 text-center">
-      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-[#22c55e]/35 bg-[#16a34a]/20 text-4xl">
-        ✅
-      </div>
       <h2 className="mt-5 text-3xl font-semibold text-white">Acceso activado</h2>
       <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#a9a7a6]">
         Recibiste 1 hora de acceso a Zentux desde Zentux Rewards.
@@ -341,7 +280,7 @@ function SuccessCard({ reward }: { reward: RewardStatus | null }) {
         <RewardMetric label="Expira" value={expiresAt} />
       </div>
       <div className="mt-4 rounded-2xl border border-[#22c55e]/20 bg-[#22c55e]/10 p-4 text-left">
-        <div className="text-[10px] font-semibold text-[#86efac]">Key vinculada</div>
+        <div className="text-[10px] font-semibold text-[#86efac]">Clave vinculada</div>
         <div className="mt-2 break-all font-mono text-sm font-semibold text-white">
           {reward?.licenseKey || "ZENTUX-REWARD-********"}
         </div>
@@ -367,12 +306,9 @@ function SuccessCard({ reward }: { reward: RewardStatus | null }) {
 function ErrorCard({ message }: { message: string }) {
   return (
     <div className="rounded-xl border border-[#ef4444]/35 bg-[#19060a]/90 p-6 text-center">
-      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-[#ef4444]/35 bg-[#ef4444]/15 text-4xl">
-        ⚠️
-      </div>
       <h2 className="mt-5 text-3xl font-semibold text-white">No se pudo activar</h2>
       <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#f3c4c4]">
-        {message || "No pudimos verificar esta recompensa. Intenta crear una nueva sesion."}
+        {message || "No pudimos verificar esta recompensa. Intenta crear una nueva sesión."}
       </p>
       <a
         href="/rewards"

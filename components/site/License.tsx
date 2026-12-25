@@ -11,6 +11,9 @@ export function License() {
 
   return (
     <section className="z-license" id="licencia" data-thread="#d3202a" data-thread-x="0.5" data-thread-y="0">
+      <svg className="z-stitched" aria-hidden="true">
+        <rect x="1.5" y="1.5" rx="7" />
+      </svg>
       <div>
         <h2>Una licencia para todo lo premium</h2>
         <p>
