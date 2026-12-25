@@ -291,7 +291,7 @@ function TermsOfServiceText() {
   return (
     <>
       <LegalSection title="Uso gratuito">
-        <p>Los programas de Zentux son gratis. No necesitas licencia, pago ni cuenta para descargarlos y usarlos.</p>
+        <p>Los programas de Zentux son gratis. No necesitas licencia, pago ni cuenta para descargarlos y usarlos. Podemos dejar de ofrecer o desactivar un programa en cualquier momento.</p>
       </LegalSection>
       <LegalSection title="Resultados">
         <p>Los resultados cambian según el equipo, el juego, los drivers y la versión de Windows. Zentux no garantiza un aumento concreto de FPS ni un resultado en el juego.</p>
@@ -313,7 +313,7 @@ function PrivacyPolicyText() {
         <p>Esta página no te pide crear una cuenta, iniciar sesión ni dar datos de pago.</p>
       </LegalSection>
       <LegalSection title="Servicios que usamos">
-        <p>La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva.</p>
+        <p>La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva y si el programa sigue disponible.</p>
       </LegalSection>
       <LegalSection title="Si antes compraste una licencia">
         <p>Los pagos los procesaron Stripe o PayPal, y ellos conservan el registro. Zentux no guarda los datos completos de tu tarjeta. Si tienes dudas sobre un cobro, escríbenos.</p>
