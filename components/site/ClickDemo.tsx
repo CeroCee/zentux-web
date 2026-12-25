@@ -132,7 +132,7 @@ export function ClickDemo() {
                   setRunning(false);
                 }}
               />
-              <span>{value === "hold" ? "Hold" : "Toggle"}</span>
+              <span>{value === "hold" ? "Mantener" : "Alternar"}</span>
             </label>
           ))}
         </fieldset>
