@@ -21,58 +21,14 @@ const licenseApiUrl = licenseApiBaseUrl;
 const supportUrl = "https://guns.lol/cerocee";
 const discordUrl = "https://discord.gg/KEWZHDQq6X";
 
-type Tab = "Home" | "Products" | "Rewards" | "Reviews" | "FAQ" | "Meet The Team" | "Profile";
+type Tab = "Home" | "Products" | "Rewards" | "FAQ" | "Meet The Team" | "Profile";
 type LegalPanel = "privacy" | "terms" | "refunds";
 
 const navigation: { tab: Tab; label: string }[] = [
   { tab: "Products", label: "Productos" },
   { tab: "Rewards", label: "Rewards" },
-  { tab: "Reviews", label: "Reseñas" },
   { tab: "FAQ", label: "Preguntas" },
   { tab: "Meet The Team", label: "Equipo" },
-];
-
-const creatorVideos = [
-  {
-    creator: "Zhowtime13",
-    platform: "TikTok",
-    description: "Reseña y prueba jugando",
-    embedUrl: "https://www.tiktok.com/embed/v2/7584919414978432276",
-    videoUrl: "https://www.tiktok.com/@zhowt1m3/video/7584919414978432276",
-    creatorUrl: "https://www.tiktok.com/@zhowt1m3",
-  },
-  {
-    creator: "Darkxz_FVM",
-    platform: "TikTok",
-    description: "Instala Zentux Cursor y lo prueba en partida",
-    embedUrl: "https://www.tiktok.com/embed/v2/7594255665476979976",
-    videoUrl: "https://www.tiktok.com/@darkxz_fvm/video/7594255665476979976",
-    creatorUrl: "https://www.tiktok.com/@darkxz_fvm",
-  },
-  {
-    creator: "rdangel0880",
-    platform: "TikTok",
-    description: "Muestra de Zentux con la comunidad",
-    embedUrl: "https://www.tiktok.com/embed/v2/7557904027854392587",
-    videoUrl: "https://www.tiktok.com/@rdangel0880/video/7557904027854392587",
-    creatorUrl: "https://www.tiktok.com/@rdangel0880",
-  },
-  {
-    creator: "Zhowtime13",
-    platform: "TikTok",
-    description: "Prueba Zentux Cursor y v7 juntos",
-    embedUrl: "https://www.tiktok.com/embed/v2/7602112098117700884",
-    videoUrl: "https://www.tiktok.com/@zhowt1m3/video/7602112098117700884",
-    creatorUrl: "https://www.tiktok.com/@zhowt1m3",
-  },
-  {
-    creator: "1mspeedx",
-    platform: "TikTok",
-    description: "Zentux v7 en partida",
-    embedUrl: "https://www.tiktok.com/embed/v2/7557722639482080524",
-    videoUrl: "https://www.tiktok.com/@1mspeedx/video/7557722639482080524",
-    creatorUrl: "https://www.tiktok.com/@1mspeedx",
-  },
 ];
 
 const questions = [
@@ -328,7 +284,6 @@ export default function Home() {
           <ProfilePanel />
         </div>
       )}
-      {activeTab === "Reviews" && <ReviewsPanel />}
       {activeTab === "FAQ" && <FaqPanel />}
       {activeTab === "Meet The Team" && (
         <div className="z-wrap z-page">
@@ -410,39 +365,6 @@ function HomePanel({ onProducts, onOpen }: { onProducts: () => void; onOpen: (it
       </section>
       <Catalog onOpen={onOpen} />
       <License />
-    </div>
-  );
-}
-
-function ReviewsPanel() {
-  return (
-    <div className="z-wrap z-page">
-      <h1 className="z-title">Reseñas de creadores</h1>
-      <p className="z-lead">Videos de jugadores que probaron Zentux.</p>
-      <div className="z-videos">
-        {creatorVideos.map((video) => (
-          <article key={video.videoUrl}>
-            <iframe
-              src={video.embedUrl}
-              title={`Video de ${video.creator} sobre Zentux`}
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-            <h2>{video.creator}</h2>
-            <p>{video.description}</p>
-            <a className="z-link" href={video.videoUrl} target="_blank" rel="noreferrer">
-              Ver en TikTok
-            </a>
-          </article>
-        ))}
-      </div>
-      <section className="z-callout">
-        <h2>¿Quieres hacer un video sobre Zentux?</h2>
-        <a className="z-button" href={discordUrl} target="_blank" rel="noreferrer">
-          Escríbenos en Discord
-        </a>
-      </section>
     </div>
   );
 }

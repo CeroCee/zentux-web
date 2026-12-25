@@ -641,48 +641,6 @@ a.z-button-quiet:hover {
   font-size: 19px;
 }
 
-.z-videos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 48px 28px;
-  margin-top: 48px;
-}
-
-.z-videos iframe {
-  width: 100%;
-  aspect-ratio: 9 / 15;
-  border: 0;
-  border-radius: 6px;
-  background: var(--superficie);
-}
-
-.z-videos h2 {
-  margin-top: 16px;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.z-videos p {
-  margin-bottom: 8px;
-  color: var(--gris);
-}
-
-.z-callout {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 80px;
-  padding-top: 40px;
-  border-top: 1px solid var(--linea);
-}
-
-.z-callout h2 {
-  font-size: 30px;
-  font-weight: 600;
-}
-
 .z-faq {
   margin-top: 44px;
   border-top: 1px solid var(--linea);
