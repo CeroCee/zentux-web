@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useSyncExternalStore } from "react";
 import { catalog } from "@/lib/catalog";
-import { DownloadButton } from "./Catalog";
+import { DownloadButton } from "./DownloadButton";
 import { useLang, useTexts } from "./idioma";
 import { useAccount } from "./useAccount";
 

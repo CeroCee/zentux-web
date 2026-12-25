@@ -9,6 +9,14 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "zentux-web" }],
   "workers_dev": true,
   // Permite que cada rama tenga su vista previa.
-  "previews": {},
+  "previews": {
+    "ai": { "binding": "AI" },
+    "kv_namespaces": [{ "binding": "PREGUNTAS", "id": "bf758e1c4ae4440388e58fe1b020cdd0" }],
+    "ratelimits": [{ "name": "RITMO", "namespace_id": "7002", "simple": { "limit": 6, "period": 60 } }]
+  },
+  // IA gratis para "Pregunta lo que quieras", con sus límites por persona.
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "PREGUNTAS", "id": "fae60a909d5446128b549950c2cd6fd8" }],
+  "ratelimits": [{ "name": "RITMO", "namespace_id": "7001", "simple": { "limit": 6, "period": 60 } }],
   "observability": { "enabled": true }
 }

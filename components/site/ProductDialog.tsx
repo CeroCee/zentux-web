@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { CatalogItem } from "@/lib/catalog";
-import { DownloadButton } from "./Catalog";
+import { DownloadButton } from "./DownloadButton";
 import { demos } from "./demos";
 import { useTexts } from "./idioma";
 
