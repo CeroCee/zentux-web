@@ -38,7 +38,17 @@ const es = {
   freeNoAccount: "Gratis, sin cuenta",
   version: (version: string) => `Versión ${version}`,
 
-  faqTitle: "Preguntas frecuentes",
+  ask: {
+    title: "Pregunta lo que quieras",
+    placeholder: "Escribe tu pregunta",
+    send: "Enviar",
+    thinking: "Pensando",
+    note: "Responde una IA y puede equivocarse. Para hablar con el equipo:",
+    limite: "Hiciste muchas preguntas seguidas. Espera un poco y vuelve a intentarlo.",
+    diario: "Llegaste al máximo de preguntas de hoy. Vuelve mañana.",
+    agotado: "Por hoy se acabaron las respuestas. Vuelve mañana o mira estas.",
+    error: "No llegó la respuesta. Prueba otra vez.",
+  },
   faq: [
     { q: "¿Zentux es gratis?", a: "Sí, todos los programas. No hay licencias ni pagos." },
     {
@@ -82,6 +92,10 @@ const es = {
     {
       title: "Servicios que usamos",
       text: "La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva y si el programa sigue disponible.",
+    },
+    {
+      title: "Preguntas a la IA",
+      text: "Lo que escribes se envía a la IA de Cloudflare para responderte. Zentux no guarda tus preguntas. Para limitar cuántas hace cada persona, guardamos durante un día un código creado a partir de tu dirección IP, no la dirección.",
     },
     {
       title: "Si antes compraste una licencia",
@@ -213,7 +227,7 @@ const en: Texts = {
   mainNav: "Main",
   language: "Language",
   products: "Products",
-  questions: "FAQ",
+  questions: "Ask",
   team: "Team",
   help: "Help",
   menu: "Menu",
@@ -238,7 +252,17 @@ const en: Texts = {
   freeNoAccount: "Free, no account needed",
   version: (version) => `Version ${version}`,
 
-  faqTitle: "Frequently asked questions",
+  ask: {
+    title: "Ask anything",
+    placeholder: "Type your question",
+    send: "Send",
+    thinking: "Thinking",
+    note: "Answers come from an AI and can be wrong. To talk to the team:",
+    limite: "That's a lot of questions. Wait a bit and try again.",
+    diario: "You've reached today's limit. Come back tomorrow.",
+    agotado: "No more answers for today. Come back tomorrow or check these.",
+    error: "The answer didn't arrive. Try again.",
+  },
   faq: [
     { q: "Is Zentux free?", a: "Yes, every app. There are no licenses and no payments." },
     {
@@ -279,6 +303,10 @@ const en: Texts = {
     {
       title: "Services we use",
       text: "The site is hosted on Cloudflare and the downloads on GitHub. Both receive technical connection data, such as your IP address. Zentux v7 and Optimizer Pro check GitHub to find out if there's a new version and if the app is still available.",
+    },
+    {
+      title: "Questions to the AI",
+      text: "What you type is sent to Cloudflare's AI to answer you. Zentux doesn't store your questions. To limit how many each person asks, we keep a code made from your IP address for one day, not the address itself.",
     },
     {
       title: "If you bought a license before",
@@ -422,7 +450,17 @@ const pt: Texts = {
   freeNoAccount: "Grátis, sem conta",
   version: (version) => `Versão ${version}`,
 
-  faqTitle: "Perguntas frequentes",
+  ask: {
+    title: "Pergunte o que quiser",
+    placeholder: "Escreva sua pergunta",
+    send: "Enviar",
+    thinking: "Pensando",
+    note: "Quem responde é uma IA e ela pode errar. Para falar com a equipe:",
+    limite: "Você fez muitas perguntas seguidas. Espere um pouco e tente de novo.",
+    diario: "Você chegou ao limite de perguntas de hoje. Volte amanhã.",
+    agotado: "As respostas de hoje acabaram. Volte amanhã ou veja estas.",
+    error: "A resposta não chegou. Tente de novo.",
+  },
   faq: [
     { q: "A Zentux é grátis?", a: "Sim, todos os programas. Não há licenças nem pagamentos." },
     {
@@ -463,6 +501,10 @@ const pt: Texts = {
     {
       title: "Serviços que usamos",
       text: "A página está hospedada na Cloudflare e os downloads no GitHub. Os dois recebem dados técnicos da conexão, como seu endereço IP. O Zentux v7 e o Optimizer Pro consultam o GitHub para saber se há uma versão nova e se o programa continua disponível.",
+    },
+    {
+      title: "Perguntas para a IA",
+      text: "O que você escreve é enviado para a IA da Cloudflare para responder. A Zentux não guarda suas perguntas. Para limitar quantas cada pessoa faz, guardamos por um dia um código criado a partir do seu endereço IP, não o endereço.",
     },
     {
       title: "Se você já comprou uma licença",

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import TeamShowcase from "@/components/TeamShowcase";
 import { useLang, useTexts } from "@/components/site/idioma";
+import { Preguntas } from "@/components/site/Preguntas";
 import { ProductDialog } from "@/components/site/ProductDialog";
 import { Shelf } from "@/components/site/Shelf";
 import { SiteShell, type Tab } from "@/components/site/SiteShell";
@@ -33,7 +34,7 @@ export function HomePage() {
   return (
     <SiteShell tab={tab} onTab={selectTab} bare>
       {tab === "home" && <HomePanel onOpen={setOpenItem} />}
-      {tab === "faq" && <FaqPanel />}
+      {tab === "faq" && <Preguntas />}
       {tab === "team" && (
         <div className="z-wrap z-page">
           <TeamShowcase />
@@ -97,23 +98,6 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
         <p>{t.homeText}</p>
       </div>
       <Shelf onOpen={onOpen} />
-    </div>
-  );
-}
-
-function FaqPanel() {
-  const t = useTexts();
-  return (
-    <div className="z-wrap z-page z-narrow">
-      <h1 className="z-title">{t.faqTitle}</h1>
-      <div className="z-faq">
-        {t.faq.map(({ q, a }) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
     </div>
   );
 }
