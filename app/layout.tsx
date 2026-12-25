@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/familjen-grotesk";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/inter/opsz.css";
 import "./globals.css";
 import { Providers } from "./providers";
 
