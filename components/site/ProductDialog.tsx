@@ -1,0 +1,55 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import type { CatalogItem } from "@/lib/catalog";
+import { DownloadButton } from "./Catalog";
+
+export function ProductDialog({ item, onClose }: { item: CatalogItem | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (item && !ref.current?.open) ref.current?.showModal();
+  }, [item]);
+
+  if (!item) return null;
+
+  return (
+    <dialog
+      ref={ref}
+      className="z-dialog"
+      aria-labelledby="detalle-titulo"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === ref.current) ref.current?.close();
+      }}
+    >
+      <div className="z-dialog-inner">
+        <div className="z-dialog-media">
+          {item.video ? (
+            <video src={item.video} controls muted autoPlay loop playsInline aria-label={`Demostración de ${item.name}`} />
+          ) : (
+            <Image src={item.box} alt={`Caja de ${item.name}`} width={672} height={900} />
+          )}
+        </div>
+        <div>
+          <h2 id="detalle-titulo">{item.name}</h2>
+          <p>{item.summary}</p>
+          <ul>
+            {item.details.map((detail) => (
+              <li key={detail} style={{ borderColor: item.thread }}>
+                {detail}
+              </li>
+            ))}
+          </ul>
+          <div className="z-actions">
+            <DownloadButton item={item} />
+            <button type="button" className="z-link" onClick={() => ref.current?.close()}>
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}

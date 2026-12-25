@@ -2,7 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SiteShell } from "@/components/site/SiteShell";
+import { DownloadButton } from "@/components/site/Catalog";
+import { catalog, type CatalogItem } from "@/lib/catalog";
 import { getProductUrl, seoProducts, siteUrl } from "@/lib/seo-products";
+
+const catalogIds: Record<string, CatalogItem["id"]> = {
+  "zentux-v7": "v7",
+  "zentux-optimizer": "optimizer",
+  "zentux-recorder": "macro",
+};
 
 type ProductPageProps = {
   params: Promise<{
@@ -81,52 +90,38 @@ export default async function ProductSeoPage({ params }: ProductPageProps) {
     url: getProductUrl(product.slug),
   };
 
+  const item = catalog.find((entry) => entry.id === catalogIds[product.slug]);
+
   return (
-    <main className="min-h-screen bg-[#050107] px-6 py-12 text-white">
+    <SiteShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
-      <article className="mx-auto grid max-w-6xl gap-8 rounded-[2rem] border border-white/10 bg-black/45 p-8 shadow-[0_0_100px_rgba(168,85,247,0.14)] lg:grid-cols-[0.9fr_1.1fr]">
-        <Image
-          src={product.image.replace(/\.png$/, ".webp")}
-          alt={`${product.name} product image`}
-          width={720}
-          height={520}
-          className="h-full min-h-[320px] rounded-[1.5rem] object-cover"
-          priority
-        />
-        <div>
-          <p className="text-xs font-black uppercase tracking-[0.28em] text-[#b989ff]">
-            {product.category}
-          </p>
-          <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-6xl">
-            {product.name}
-          </h1>
-          <p className="mt-5 text-base font-semibold leading-7 text-[#c4b8ce]">
-            {product.description}
-          </p>
-          <p className="mt-5 text-base font-semibold leading-7 text-[#c4b8ce]">
-            {product.name} is part of Zentux Gaming Tools, the official
-            Zentux platform for Windows tools built around performance,
-            automation and control.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/"
-              className="rounded-xl bg-gradient-to-r from-[#c75cff] to-[#806bff] px-6 py-3 text-sm font-black text-white"
-            >
-              Open Zentux
-            </Link>
-            <Link
-              href="/products"
-              className="rounded-xl border border-white/15 bg-black/25 px-6 py-3 text-sm font-black text-white"
-            >
-              All Products
-            </Link>
+      {item && (
+        <article className="z-item z-item-page">
+          <div className="z-item-box">
+            <Image src={item.box} alt={`Caja de ${item.name}`} width={672} height={900} priority />
           </div>
-        </div>
-      </article>
-    </main>
+          <div className="z-item-text">
+            <h1>{item.name}</h1>
+            <p>{item.summary}</p>
+            <ul>
+              {item.details.map((detail) => (
+                <li key={detail} style={{ borderColor: item.thread }}>{detail}</li>
+              ))}
+            </ul>
+            <div className="z-actions">
+              <DownloadButton item={item} />
+              <Link className="z-link" href="/products">Ver todos los productos</Link>
+            </div>
+            <p className="z-note">
+              {item.download ? "Necesita una licencia activa" : "Se incluirá en la licencia"}
+              {item.version ? `. Versión ${item.version}` : ""}
+            </p>
+          </div>
+        </article>
+      )}
+    </SiteShell>
   );
 }

@@ -61,14 +61,14 @@ export function SubscriptionPanel() {
   const paypalOneTime = Boolean(license?.paypalOrderId && !license.paypalSubscriptionId && !license.stripeSubscriptionId);
 
   return (
-    <section aria-labelledby="subscription-title" className="mt-6 rounded-2xl border border-[#a855f7]/30 bg-[#12071f]/70 p-5">
-      <h3 id="subscription-title" className="font-black">Licencia y renovación</h3>
-      {loading ? <p role="status" className="mt-3 text-sm text-[#aaa0b8]">Comprobando la renovación…</p> : subscription?.available ? (
+    <section aria-labelledby="subscription-title" className="mt-6 rounded-2xl border border-white/15 bg-[#242428] p-5">
+      <h3 id="subscription-title" className="font-semibold">Licencia y renovación</h3>
+      {loading ? <p role="status" className="mt-3 text-sm text-[#a9a7a6]">Comprobando la renovación…</p> : subscription?.available ? (
         <>
-          <p className="mt-3 text-sm font-bold text-[#c4b5fd]">
+          <p className="mt-3 text-sm font-bold text-[#a9a7a6]">
             {subscription.cancelScheduled ? "Cancelación programada" : subscription.status === "canceled" ? "Suscripción cancelada" : "Suscripción de Stripe vinculada"}
           </p>
-          <p className="mt-2 text-sm leading-6 text-[#aaa0b8]">
+          <p className="mt-2 text-sm leading-6 text-[#a9a7a6]">
             {subscription.cancelScheduled
               ? `Tu suscripción no se renovará.${date ? ` Podrás seguir usando el producto hasta el ${date}.` : ""}`
               : subscription.canCancel
@@ -81,9 +81,9 @@ export function SubscriptionPanel() {
           </button>}
         </>
       ) : subscription && (
-        <div className="mt-3 text-sm leading-6 text-[#aaa0b8]">
+        <div className="mt-3 text-sm leading-6 text-[#a9a7a6]">
           {paypalOneTime ? <>
-            <p className="font-bold text-[#c4b5fd]">Pago único con PayPal</p>
+            <p className="font-bold text-[#a9a7a6]">Pago único con PayPal</p>
             <p className="mt-2">Sin renovación automática ni cobros futuros por esta compra. No necesitas cancelar una suscripción.</p>
             {date && <p className="mt-2">Vencimiento de tu licencia: {date}. Para ampliar el acceso, puedes realizar otra compra.</p>}
           </> : <>

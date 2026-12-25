@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/familjen-grotesk";
+import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 import { Providers } from "./providers";
 

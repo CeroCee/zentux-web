@@ -168,17 +168,17 @@ export function RewardsPanel({
   return (
     <section className="mx-auto max-w-6xl">
       <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-[#a855f7]/25 bg-black/55 p-7 shadow-[0_0_90px_rgba(168,85,247,0.18)] backdrop-blur-2xl sm:p-10">
-          <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[#a855f7]/25 blur-3xl" />
+        <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#242428] p-7 sm:p-10">
+          <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute -bottom-20 left-6 h-44 w-44 rounded-full bg-[#22d3ee]/10 blur-3xl" />
           <div className="relative">
-            <p className="text-xs font-black uppercase tracking-[0.34em] text-[#c084fc]">
+            <p className="text-xs font-semibold text-[#a9a7a6]">
               Zentux Rewards
             </p>
-            <h1 className="mt-4 text-4xl font-black leading-tight text-white sm:text-6xl">
+            <h1 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-6xl">
               Gana 1 hora de acceso gratis.
             </h1>
-            <p className="mt-5 max-w-2xl text-base font-semibold leading-8 text-[#c8bed3] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base font-semibold leading-8 text-[#a9a7a6] sm:text-lg">
               Completa misiones rapidas de verificacion y activa acceso temporal a Zentux sin pagar.
               Tu progreso se valida automaticamente al terminar.
             </p>
@@ -193,21 +193,21 @@ export function RewardsPanel({
                   key={number}
                   className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
                 >
-                  <div className="text-xs font-black text-[#c084fc]">{number}</div>
-                  <div className="mt-2 text-sm font-black text-white">{label}</div>
+                  <div className="text-xs font-semibold text-[#a9a7a6]">{number}</div>
+                  <div className="mt-2 text-sm font-semibold text-white">{label}</div>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="rounded-[2.2rem] border border-white/10 bg-black/45 p-5 shadow-[0_0_80px_rgba(168,85,247,0.14)] backdrop-blur-2xl sm:p-6">
+        <div className="rounded-xl border border-white/10 bg-[#242428] p-5 sm:p-6">
           {renderRightCard()}
         </div>
       </div>
 
       {!standalone && (
-        <p className="mx-auto mt-7 max-w-3xl text-center text-xs font-semibold leading-6 text-[#8f84a0]">
+        <p className="mx-auto mt-7 max-w-3xl text-center text-xs font-semibold leading-6 text-[#a9a7a6]">
           Las recompensas gratuitas se validan automaticamente. Nunca compartas tu key y completa las misiones unicamente
           desde el enlace oficial abierto por esta pagina.
         </p>
@@ -228,20 +228,20 @@ function ProviderCard({
   onContinue: () => void;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-[1.8rem] border border-[#a855f7]/35 bg-[#090313]/90 p-6">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#d946ef] via-[#8b5cf6] to-[#22d3ee]" />
+    <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#242428] p-6">
+      <div className="absolute inset-x-0 top-0 h-1 bg-white/15" />
       <div className="flex items-start gap-4">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#facc15]/35 bg-[#24143d] shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#facc15]/35 bg-[#242428]">
           <Image src="/lootlabs-logo.svg" alt="LootLabs logo" width={48} height={48} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-2xl font-black text-white">Zentux Access</h2>
-            <span className="rounded-full border border-[#a855f7]/45 bg-[#7c3aed]/25 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#e9d5ff]">
+            <h2 className="text-2xl font-semibold text-white">Zentux Access</h2>
+            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-semibold text-white">
               Verificado
             </span>
           </div>
-          <p className="mt-3 text-sm font-semibold leading-7 text-[#c8bed3]">
+          <p className="mt-3 text-sm font-semibold leading-7 text-[#a9a7a6]">
             Completa las misiones de acceso. Zentux activara tu recompensa cuando la verificacion termine correctamente.
           </p>
         </div>
@@ -258,7 +258,7 @@ function ProviderCard({
         type="button"
         onClick={onContinue}
         disabled={disabled}
-        className="mt-6 w-full rounded-2xl bg-gradient-to-r from-[#d946ef] to-[#6366f1] px-5 py-4 text-sm font-black uppercase tracking-[0.16em] text-white shadow-[0_0_36px_rgba(168,85,247,0.35)] transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 w-full rounded-2xl bg-[#f2f0eb] px-5 py-4 text-sm font-semibold text-[#1b1b1e] transition disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Creando sesion..." : signedIn ? "Empezar misiones" : "Inicia sesion para continuar"}
       </button>
@@ -272,29 +272,29 @@ function WaitingCard({ error, reward }: { error: string; reward: RewardStatus | 
   const lootLabsUrl = reward?.lootLabsUrl || "";
 
   return (
-    <div className="rounded-[1.8rem] border border-[#a855f7]/35 bg-[#090313]/90 p-6 text-center">
-      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-[#a855f7]/35 bg-[#7c3aed]/20 text-4xl shadow-[0_0_40px_rgba(168,85,247,0.2)]">
+    <div className="rounded-xl border border-white/15 bg-[#242428] p-6 text-center">
+      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-white/10 text-4xl">
         ⏳
       </div>
-      <h2 className="mt-5 text-3xl font-black text-white">
+      <h2 className="mt-5 text-3xl font-semibold text-white">
         Verificando progreso
       </h2>
-      <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#c8bed3]">
+      <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#a9a7a6]">
         Esperando la confirmacion de progreso. Zentux necesita {requiredTasks} misiones verificadas para activar el acceso.
       </p>
-      <div className="mt-5 rounded-2xl border border-[#a855f7]/25 bg-white/[0.04] p-4">
-        <div className="flex items-center justify-between text-xs font-black uppercase tracking-[0.18em] text-[#c8bed3]">
+      <div className="mt-5 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#a9a7a6]">
           <span>Progreso</span>
           <span>{completedTasks}/{requiredTasks}</span>
         </div>
         <div className="mt-3 h-3 overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#d946ef] to-[#22d3ee] transition-all"
+            className="h-full rounded-full bg-white/15 transition-all"
             style={{ width: `${Math.max(5, (completedTasks / requiredTasks) * 100)}%` }}
           />
         </div>
       </div>
-      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left text-sm font-bold leading-7 text-[#d8d1e2]">
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left text-sm font-bold leading-7 text-[#a9a7a6]">
         <div>✓ No se activa acceso solo por abrir esta pagina.</div>
         <div>✓ El acceso se entrega al completar {requiredTasks} misiones verificadas.</div>
         <div>✓ Cada sesion usa un codigo unico para evitar duplicados.</div>
@@ -302,13 +302,13 @@ function WaitingCard({ error, reward }: { error: string; reward: RewardStatus | 
       {completedTasks < requiredTasks && lootLabsUrl && (
         <a
           href={lootLabsUrl}
-          className="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-[#d946ef] to-[#6366f1] px-5 py-4 text-sm font-black uppercase tracking-[0.16em] text-white shadow-[0_0_36px_rgba(168,85,247,0.3)] transition hover:scale-[1.01]"
+          className="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-[#f2f0eb] px-5 py-4 text-sm font-semibold text-[#1b1b1e] transition"
         >
           Continuar misiones
         </a>
       )}
       {completedTasks < requiredTasks && (
-        <p className="mt-3 text-xs font-semibold leading-5 text-[#9f94ad]">
+        <p className="mt-3 text-xs font-semibold leading-5 text-[#a9a7a6]">
           Completa una mision, vuelve aqui, y presiona el boton para continuar hasta llegar a {requiredTasks}/{requiredTasks}.
         </p>
       )}
@@ -328,12 +328,12 @@ function SuccessCard({ reward }: { reward: RewardStatus | null }) {
     : "1 hora desde la activacion";
 
   return (
-    <div className="rounded-[1.8rem] border border-[#22c55e]/35 bg-[#03160f]/90 p-6 text-center shadow-[0_0_50px_rgba(34,197,94,0.12)]">
+    <div className="rounded-xl border border-[#22c55e]/35 bg-[#03160f]/90 p-6 text-center">
       <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-[#22c55e]/35 bg-[#16a34a]/20 text-4xl">
         ✅
       </div>
-      <h2 className="mt-5 text-3xl font-black text-white">Acceso activado</h2>
-      <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#c8bed3]">
+      <h2 className="mt-5 text-3xl font-semibold text-white">Acceso activado</h2>
+      <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#a9a7a6]">
         Recibiste 1 hora de acceso a Zentux desde Zentux Rewards.
       </p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -341,21 +341,21 @@ function SuccessCard({ reward }: { reward: RewardStatus | null }) {
         <RewardMetric label="Expira" value={expiresAt} />
       </div>
       <div className="mt-4 rounded-2xl border border-[#22c55e]/20 bg-[#22c55e]/10 p-4 text-left">
-        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#86efac]">Key vinculada</div>
-        <div className="mt-2 break-all font-mono text-sm font-black text-white">
+        <div className="text-[10px] font-semibold text-[#86efac]">Key vinculada</div>
+        <div className="mt-2 break-all font-mono text-sm font-semibold text-white">
           {reward?.licenseKey || "ZENTUX-REWARD-********"}
         </div>
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <a
           href="/?tab=products"
-          className="rounded-2xl bg-gradient-to-r from-[#22c55e] to-[#22d3ee] px-5 py-4 text-sm font-black uppercase tracking-[0.16em] text-black"
+          className="rounded-2xl bg-[#f2f0eb] px-5 py-4 text-sm font-semibold text-black"
         >
           Abrir Zentux
         </a>
         <a
           href="/"
-          className="rounded-2xl border border-white/15 px-5 py-4 text-sm font-black uppercase tracking-[0.16em] text-white"
+          className="rounded-2xl border border-white/15 px-5 py-4 text-sm font-semibold text-white"
         >
           Volver al inicio
         </a>
@@ -366,17 +366,17 @@ function SuccessCard({ reward }: { reward: RewardStatus | null }) {
 
 function ErrorCard({ message }: { message: string }) {
   return (
-    <div className="rounded-[1.8rem] border border-[#ef4444]/35 bg-[#19060a]/90 p-6 text-center">
+    <div className="rounded-xl border border-[#ef4444]/35 bg-[#19060a]/90 p-6 text-center">
       <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-[#ef4444]/35 bg-[#ef4444]/15 text-4xl">
         ⚠️
       </div>
-      <h2 className="mt-5 text-3xl font-black text-white">No se pudo activar</h2>
+      <h2 className="mt-5 text-3xl font-semibold text-white">No se pudo activar</h2>
       <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-7 text-[#f3c4c4]">
         {message || "No pudimos verificar esta recompensa. Intenta crear una nueva sesion."}
       </p>
       <a
         href="/rewards"
-        className="mt-6 inline-flex rounded-2xl bg-gradient-to-r from-[#d946ef] to-[#6366f1] px-5 py-4 text-sm font-black uppercase tracking-[0.16em] text-white"
+        className="mt-6 inline-flex rounded-2xl bg-[#f2f0eb] px-5 py-4 text-sm font-semibold text-[#1b1b1e]"
       >
         Volver a Rewards
       </a>
@@ -393,10 +393,10 @@ function RewardMetric({
 }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-      <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#a69bb3]">
+      <div className="text-[10px] font-semibold text-[#a9a7a6]">
         {label}
       </div>
-      <div className="mt-2 text-lg font-black text-white">{value}</div>
+      <div className="mt-2 text-lg font-semibold text-white">{value}</div>
     </div>
   );
 }
