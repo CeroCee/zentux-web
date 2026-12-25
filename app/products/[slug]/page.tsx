@@ -89,7 +89,7 @@ export default async function ProductSeoPage({ params }: ProductPageProps) {
       />
       <article className="mx-auto grid max-w-6xl gap-8 rounded-[2rem] border border-white/10 bg-black/45 p-8 shadow-[0_0_100px_rgba(168,85,247,0.14)] lg:grid-cols-[0.9fr_1.1fr]">
         <Image
-          src={product.image}
+          src={product.image.replace(/\.png$/, ".webp")}
           alt={`${product.name} product image`}
           width={720}
           height={520}

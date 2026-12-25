@@ -218,7 +218,7 @@ export default function CommunityChat() {
           </div>}
         {status === "authenticated" && !access.muted && chars > 0 && <p className={`community-chat-count ${chars > 500 ? "is-over" : ""}`}>{chars}/500 · Shift+Enter para una nueva línea</p>}
         {access.canModerate && <details className="community-chat-moderation"><summary>Moderación</summary><label>Discord ID<input value={muteId} onChange={event => setMuteId(event.target.value)} inputMode="numeric" /></label><button disabled={moderating || !/^\d{16,22}$/.test(muteId)} onClick={() => void moderate("unmute", undefined, muteId)}>Quitar silencio</button></details>}
-        <div className="community-chat-brand"><span>powered by</span><Image src="/logo-web.png" alt="Zentux" width={24} height={24} /><strong>Zentux</strong></div>
+        <div className="community-chat-brand"><span>powered by</span><Image src="/logo-web.webp" alt="Zentux" width={24} height={24} /><strong>Zentux</strong></div>
       </div>
     </section>}
     <button ref={launcher} className="community-chat-launcher" onClick={toggle} aria-label={open ? "Minimizar chat comunitario" : `Abrir chat comunitario${unread.length ? `, ${unread.length} mensajes sin leer` : ""}`} aria-expanded={open} aria-controls={open ? "community-chat-title" : undefined}>

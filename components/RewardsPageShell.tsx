@@ -13,7 +13,7 @@ export function RewardsPageShell({ completed = false }: { completed?: boolean })
           className="flex items-center gap-3 rounded-full border border-white/10 bg-black/35 px-3 py-2 backdrop-blur-xl transition hover:border-[#a855f7]/60"
         >
           <Image
-            src="/logo-web.png"
+            src="/logo-web.webp"
             alt="Zentux logo"
             width={40}
             height={40}

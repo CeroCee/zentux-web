@@ -377,7 +377,7 @@ const featureCards = [
 const products = [
   {
     name: OPTIMIZER_NAME,
-    image: "/producto.png",
+    image: "/producto.webp",
     badge: "Popular",
     description: "Windows performance optimizer",
     category: "Performance",
@@ -390,7 +390,7 @@ const products = [
   },
   {
     name: AUTOCLICKER_NAME,
-    image: "/zentux-autoclicker.png",
+    image: "/zentux-autoclicker.webp",
     badge: "New",
     description: "Gaming autoclicker with Hold and Toggle",
     category: "Automation",
@@ -403,7 +403,7 @@ const products = [
   },
   {
     name: FREE_AUTOCLICKER_NAME,
-    image: "/zentux-v6.png",
+    image: "/zentux-v6.webp",
     badge: "Free",
     description: "Free autoclicker with no license required",
     category: "Free",
@@ -416,7 +416,7 @@ const products = [
   },
   {
     name: MACRO_NAME,
-    image: "/zentux-macro.png",
+    image: "/zentux-macro.webp",
     badge: "Included",
     description: "Advanced macro recorder and repeater",
     category: "Automation",
@@ -429,7 +429,7 @@ const products = [
   },
   {
     name: CURSOR_NAME,
-    image: "/zentux-cursor.png",
+    image: "/zentux-cursor.webp",
     badge: "Free",
     description: "Custom cursor app for your favorite games",
     category: "Free",
@@ -677,7 +677,7 @@ export default function Home() {
             className="flex min-w-0 items-center gap-3 rounded-full border border-white/10 bg-black/35 px-3 py-2 backdrop-blur-xl transition hover:border-[#a855f7]/60"
           >
             <Image
-              src="/logo-web.png"
+              src="/logo-web.webp"
               alt="Zentux logo"
               width={38}
               height={38}
@@ -1138,7 +1138,7 @@ function LegalFooter({
             className="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 transition hover:border-[#a855f7]/60"
           >
             <Image
-              src="/logo-web.png"
+              src="/logo-web.webp"
               alt="Zentux logo"
               width={44}
               height={44}

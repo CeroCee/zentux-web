@@ -29,19 +29,19 @@ const teamGroups: { title: string; members: TeamMember[] }[] = [
       {
         name: "CeroCee",
         role: "Zentux Director",
-        image: "/team-cerocee.png",
+        image: "/team-cerocee.webp",
         accent: "#b45cff",
         bio:
           "Leads the vision, product direction, and final decisions behind Zentux. As director, CeroCee turns community feedback into clear priorities, protects the brand standard, and keeps every release focused on premium gaming tools.",
         socials: [
-          { label: "YouTube", href: "https://www.youtube.com/@CeroCee", icon: "/social-yt.png" },
-          { label: "TikTok", href: "https://www.tiktok.com/@cero_cee", icon: "/social-tt.png" },
+          { label: "YouTube", href: "https://www.youtube.com/@CeroCee", icon: "/social-yt.webp" },
+          { label: "TikTok", href: "https://www.tiktok.com/@cero_cee", icon: "/social-tt.webp" },
           {
             label: "Instagram",
             href: "https://www.instagram.com/cerocee?igsh=MTNxYnoxdHBsMXU5Mw%3D%3D&utm_source=qr",
-            icon: "/social-ig.png",
+            icon: "/social-ig.webp",
           },
-          { label: "Discord", href: sharedLinks.discord, icon: "/social-dc.png" },
+          { label: "Discord", href: sharedLinks.discord, icon: "/social-dc.webp" },
           {
             label: "Roblox",
             href: "https://www.roblox.com/es/users/492800898/profile",
@@ -72,7 +72,7 @@ const teamGroups: { title: string; members: TeamMember[] }[] = [
       {
         name: "DorixmCee",
         role: "𝐙𝐞𝐧𝐭𝐮𝐱 | 𝐇𝐞𝐚𝐝 𝐌𝐨𝐝𝐞𝐫𝐚𝐭𝐨𝐫",
-        image: "/team-dorixm-head-moderator.png",
+        image: "/team-dorixm-head-moderator.webp",
         accent: "#ff2f76",
         bio:
           "Leads the Zentux moderation team, helps moderators support customers, and keeps the community organized, respectful, and informed. As Head Moderator, DorixmCee coordinates moderation and brings community feedback to the team.",
@@ -80,7 +80,7 @@ const teamGroups: { title: string; members: TeamMember[] }[] = [
           {
             label: "TikTok",
             href: "https://www.tiktok.com/@dorixm1?_r=1&_t=ZS-97HCteifyK7",
-            icon: "/social-tt.png",
+            icon: "/social-tt.webp",
           },
         ],
       },
