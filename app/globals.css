@@ -812,6 +812,18 @@ a.z-mini:hover {
   color: #cfccc8;
 }
 
+.z-chat-guide > h3 {
+  margin-top: 28px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.z-chat-guide > p {
+  margin: 4px 0 14px;
+  color: #cfccc8;
+  font-size: 15px;
+}
+
 .z-guide-small {
   gap: 28px 20px;
   margin: 0 0 20px;

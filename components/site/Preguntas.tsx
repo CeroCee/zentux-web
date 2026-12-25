@@ -1,11 +1,9 @@
 "use client";
 
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import Link from "next/link";
 import { idiomaDe, maxPregunta, needsInstallGuide, type Mensaje } from "@/lib/chat";
-import { localPath } from "@/lib/idiomas";
 import { LangProvider, useLang, useTexts } from "./idioma";
-import { InstallGuide } from "./InstallGuide";
+import { ChatInstallGuide } from "./InstallGuide";
 
 const discordUrl = "https://discord.gg/KEWZHDQq6X";
 type Problem = "limite" | "diario" | "agotado" | "error";
@@ -136,14 +134,9 @@ export function Preguntas() {
                 {texto || <span className="z-chat-wait" role="status" aria-label={t.ask.thinking} />}
               </p>
               {de === "ia" && texto && !(busy && i === messages.length - 1) && i === guideAt + 1 && (
-                <div className="z-chat-guide">
-                  <LangProvider lang={idiomaDe(messages[guideAt].texto, lang)}>
-                    <InstallGuide small />
-                  </LangProvider>
-                  <Link className="z-link" href={localPath(lang, "/instalar")}>
-                    {t.install.full}
-                  </Link>
-                </div>
+                <LangProvider lang={idiomaDe(messages[guideAt].texto, lang)}>
+                  <ChatInstallGuide />
+                </LangProvider>
               )}
             </Fragment>
           ))}
