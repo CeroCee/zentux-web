@@ -892,8 +892,8 @@ a.z-mini:hover {
   }
 }
 
-/* Pespunte recibe en grande y luego se sienta junto a su última respuesta. Hoja de 5 por 4 dibujos. */
-.z-pespunte {
+/* Zentux, la mascota, recibe en grande y luego se sienta junto a su última respuesta. Hoja de 5 por 4 dibujos. */
+.z-mascota {
   display: block;
   position: relative;
   width: 72px;
@@ -905,14 +905,14 @@ a.z-mini:hover {
   -webkit-tap-highlight-color: transparent;
 }
 
-.z-pespunte[data-listo] {
+.z-mascota[data-listo] {
   opacity: 1;
 }
 
-.z-pespunte span {
+.z-mascota span {
   position: absolute;
   inset: 0;
-  background: url("/pespunte-3.webp") 0 0 / 500% 400% no-repeat;
+  background: url("/zentux-mascota.webp") 0 0 / 500% 400% no-repeat;
   transform-origin: bottom;
   animation: z-respira 3.6s ease-in-out infinite alternate;
 }
@@ -923,7 +923,7 @@ a.z-mini:hover {
   }
 }
 
-.z-pespunte-recibe {
+.z-mascota-recibe {
   width: 200px;
   height: 240px;
   margin: 0 auto 14px;
@@ -967,7 +967,7 @@ a.z-mini:hover {
   padding-left: 92px;
 }
 
-.z-chat-row .z-pespunte {
+.z-chat-row .z-mascota {
   position: absolute;
   top: -8px;
   left: 0;
@@ -1347,7 +1347,7 @@ a.z-mini:hover {
     padding-top: 24px;
   }
 
-  .z-pespunte-recibe {
+  .z-mascota-recibe {
     width: 170px;
     height: 204px;
   }
@@ -1357,7 +1357,7 @@ a.z-mini:hover {
     padding-left: 66px;
   }
 
-  .z-chat-row .z-pespunte {
+  .z-chat-row .z-mascota {
     left: -4px;
     width: 56px;
     height: 67px;
@@ -1479,7 +1479,7 @@ a.z-mini:hover {
     animation: none;
   }
 
-  .z-pespunte span {
+  .z-mascota span {
     animation: none;
   }
 }
