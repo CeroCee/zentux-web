@@ -36,8 +36,8 @@ export const catalog: CatalogItem[] = [
       "Perfiles que puedes exportar, importar y compartir.",
     ],
     discord: true,
-    version: "1.0.86",
-    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.86/Zentux.v7.exe",
+    version: "1.0.88",
+    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.88/Zentux.v7.exe",
   },
   {
     id: "optimizer",
@@ -54,7 +54,8 @@ export const catalog: CatalogItem[] = [
       "Diagnóstico del sistema.",
     ],
     discord: true,
-    download: `${releases}/zentux.optimizer.exe`,
+    version: "1.0.80",
+    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/optimizer-v1.0.80/Zentux.Optimizer.exe",
     video: "/videos/zentux-optimizer-showcase.mp4",
   },
   {
