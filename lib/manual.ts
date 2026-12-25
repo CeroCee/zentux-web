@@ -91,7 +91,7 @@ Signing in: v7 and Optimizer Pro need a Discord account that is in the Zentux se
 Sign-in problems:
 - "Not in the server": join with the Discord button on this website, then press the button for having joined.
 - Wrong account: in v7, ··· next to the name in settings, ${n("Cambiar de cuenta", "Switch account", "Trocar de conta")}.
-- The browser closed or nothing happens: press the sign-in button again; it waits 5 minutes. Finish signing in on one Zentux app before opening another.
+- The browser closed or nothing happens: press the sign-in button again right away, no need to wait. Finish signing in on one Zentux app before opening another.
 - Expired session: sign in again. It lasts 30 days.
 - It can't connect: check the internet, VPN, or a firewall blocking it.
 You can use it on several PCs, signing in on each one.
