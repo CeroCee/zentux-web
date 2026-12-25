@@ -934,6 +934,11 @@ a.z-mini:hover {
   text-align: center;
 }
 
+.z-ask-home .z-lead {
+  max-width: none;
+  margin-inline: auto;
+}
+
 .z-ask-home .z-ask {
   margin-top: 36px;
   text-align: left;
