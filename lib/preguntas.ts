@@ -1,6 +1,6 @@
 import { catalog } from "./catalog";
 import type { Lang } from "./idiomas";
-import { needsInstallGuide, words, type Mensaje } from "./chat";
+import { idiomaDe, needsInstallGuide, words, type Mensaje } from "./chat";
 import { manualGeneral, manualInstalar, manualOptimizer, manualV7 } from "./manual";
 import { texts } from "./textos";
 
@@ -9,19 +9,6 @@ export const porDia = 25;
 export const modelo = "@cf/google/gemma-4-26b-a4b-it";
 
 const languages: Record<Lang, string> = { es: "Spanish", en: "English", pt: "Brazilian Portuguese" };
-
-/** El idioma de la pregunta, que puede no ser el de la página. Si no está claro, manda la página. */
-export function idiomaDe(text: string, page: Lang): Lang {
-  const clean = words(text);
-  const count = (list: string) => list.split(" ").filter((word) => clean.includes(` ${word} `)).length;
-  const score: Record<Lang, number> = {
-    es: count("como que el la los las un una es en mi para por con donde cual quien puedo pongo hago uso quiero tengo cambio funciona no se y del al fondo tecla hola") + (/[ñ¿¡]/i.test(text) ? 2 : 0),
-    en: count("how what the is are do does can i my to in it a of where who why when with change use set put not work hello hi and key background"),
-    pt: count("como que o a os as um uma e em meu minha para por com onde qual quem posso eu uso quero tenho mudo funciona nao voce do da no na ao fundo coloco ola") + (/[ãõ]/i.test(text) || clean.includes(" voce ") ? 2 : 0),
-  };
-  const best = Math.max(...Object.values(score));
-  return score[page] === best ? page : (Object.keys(score) as Lang[]).find((lang) => score[lang] === best)!;
-}
 
 const v7Words =
   /\bv ?7\b|autoclick|cli[ckq]|macro|cursor|fondo|fundo|background|wallpaper|papel de|tecla|\bkeys?\b|hotkey|atajo|atalho|botao|boton|button|mouse|raton|music|spotify|volum|perfil|profile|pantalla|\btela\b|screen|ajuste|setting|config|resolu|cartel|panel|painel|ahorro|economia|saver|\bcps\b|modo|\bmode\b|rapid|\bfast|smart|inteligente|dispar|shoot|\batira|arma|\bgun|\buso\b|\busar\b|\buse\b|funciona|\bworks?\b/;

@@ -2,9 +2,9 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { maxPregunta, needsInstallGuide, type Mensaje } from "@/lib/chat";
+import { idiomaDe, maxPregunta, needsInstallGuide, type Mensaje } from "@/lib/chat";
 import { localPath } from "@/lib/idiomas";
-import { useLang, useTexts } from "./idioma";
+import { LangProvider, useLang, useTexts } from "./idioma";
 import { InstallGuide } from "./InstallGuide";
 
 const discordUrl = "https://discord.gg/KEWZHDQq6X";
@@ -122,6 +122,9 @@ export function Preguntas() {
     }
   };
 
+  // Los dibujos salen una sola vez por conversación.
+  const guideAt = messages.findIndex(({ de, texto }) => de === "persona" && needsInstallGuide(texto));
+
   return (
     <div className="z-wrap z-page z-narrow">
       <h1 className="z-title">{t.ask.title}</h1>
@@ -132,9 +135,11 @@ export function Preguntas() {
               <p className={de === "persona" ? "z-chat-person" : "z-chat-ai"}>
                 {texto || <span className="z-chat-wait" role="status" aria-label={t.ask.thinking} />}
               </p>
-              {de === "ia" && texto && !(busy && i === messages.length - 1) && needsInstallGuide(messages[i - 1].texto) && (
+              {de === "ia" && texto && !(busy && i === messages.length - 1) && i === guideAt + 1 && (
                 <div className="z-chat-guide">
-                  <InstallGuide small />
+                  <LangProvider lang={idiomaDe(messages[guideAt].texto, lang)}>
+                    <InstallGuide small />
+                  </LangProvider>
                   <Link className="z-link" href={localPath(lang, "/instalar")}>
                     {t.install.full}
                   </Link>
