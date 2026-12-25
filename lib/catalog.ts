@@ -24,8 +24,8 @@ export const catalog: CatalogItem[] = [
     thread: "#d3202a",
     tone: "#2b1215",
     discord: true,
-    version: "1.1.2",
-    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.1.2/Zentux.v7.exe",
+    version: "1.1.3",
+    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.1.3/Zentux.v7.exe",
   },
   {
     id: "optimizer",
