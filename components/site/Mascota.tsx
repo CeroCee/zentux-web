@@ -6,7 +6,7 @@ export type Animo = "quieto" | "piensa" | "responde" | "falla";
 type Paso = [dibujo: number, ms: number];
 
 /** 20 dibujos, 5 por fila. Los ocho últimos miran alrededor, de arriba en el sentido del reloj. */
-const hoja = "/pespunte-3.webp";
+const hoja = "/zentux-mascota.webp";
 const reposo = 0;
 const dormido = 1;
 const mirando = 12;
@@ -18,7 +18,7 @@ const falla: Paso[] = [[8, 900], [9, 2600], [8, 500]];
 const fijo: Record<Animo, number> = { quieto: reposo, piensa: 5, responde: 6, falla: 9 };
 
 /** Recibe en la portada de Preguntas y luego se sienta junto a su respuesta: saluda, sigue el ratón y lo que escribes, piensa, responde y se desanima. */
-export function Pespunte({
+export function Mascota({
   animo,
   escrito,
   caja,
@@ -152,9 +152,9 @@ export function Pespunte({
     <button
       ref={cuerpo}
       type="button"
-      className={recibe ? "z-pespunte z-pespunte-recibe" : "z-pespunte"}
+      className={recibe ? "z-mascota z-mascota-recibe" : "z-mascota"}
       data-listo={listo || undefined}
-      aria-label="Pespunte"
+      aria-label="Zentux"
       onClick={() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || cola.current.length) return;
         cola.current = [...salta];

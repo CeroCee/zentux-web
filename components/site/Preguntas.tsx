@@ -4,7 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent,
 import { idiomaDe, maxPregunta, needsInstallGuide, type Mensaje } from "@/lib/chat";
 import { LangProvider, useLang, useTexts } from "./idioma";
 import { ChatInstallGuide } from "./InstallGuide";
-import { Pespunte } from "./Pespunte";
+import { Mascota } from "./Mascota";
 
 const discordUrl = "https://discord.gg/KEWZHDQq6X";
 type Problem = "limite" | "diario" | "agotado" | "error";
@@ -125,8 +125,8 @@ export function Preguntas() {
   const guideAt = messages.findIndex(({ de, texto }) => de === "persona" && needsInstallGuide(texto));
 
   const inicio = messages.length === 0;
-  const pespunte = (
-    <Pespunte
+  const mascota = (
+    <Mascota
       recibe={inicio}
       animo={busy ? (messages.at(-1)?.texto ? "responde" : "piensa") : problem ? "falla" : "quieto"}
       escrito={busy ? "" : draft}
@@ -136,7 +136,7 @@ export function Preguntas() {
 
   return (
     <div className={`z-wrap z-page z-narrow ${inicio ? "z-ask-home" : "z-ask-chat"}`}>
-      {inicio && pespunte}
+      {inicio && mascota}
       <h1 className="z-title">{t.ask.title}</h1>
       {inicio && <p className="z-lead">{t.ask.soy}</p>}
       {messages.length > 0 && (
@@ -147,7 +147,7 @@ export function Preguntas() {
                 <p className="z-chat-person">{texto}</p>
               ) : (
                 <div className="z-chat-row">
-                  {i === messages.length - 1 && pespunte}
+                  {i === messages.length - 1 && mascota}
                   <p className="z-chat-ai">
                     {texto || <span className="z-chat-wait" role="status" aria-label={t.ask.thinking} />}
                   </p>

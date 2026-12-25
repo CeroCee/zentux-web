@@ -28,7 +28,7 @@ Controls:
 - ${n("Estado", "Status", "Estado")}: the main switch that turns the autoclicker on or off. It can have its own key (keyboard or side mouse button), different from the click key; none by default.
 It never clicks while the Zentux window is in front: that's normal, switch to the game.
 ${settings} > ${n("Clics", "Clicks", "Cliques")}:
-- ${n("Velocidad inteligente", "Smart speed", "Velocidade inteligente")}: best answer for "faster without losing FPS". Turn it on and choose the FPS you play at (60, 120, 144 or 240). Zentux uses half that many clicks per second, the most a game can notice, and hides the badge while clicking. Typing another speed turns it off. Many weapons have their own fire rate: no autoclicker can beat it.
+- ${n("Velocidad inteligente", "Smart speed", "Velocidade inteligente")}: the option to recommend to someone who wants to go fast and worries about FPS. It avoids wasted clicks, so it is lighter on the PC, but say that the result depends on the PC and the game. Turn it on and choose the FPS you play at (60, 120, 144 or 240). Zentux uses half that many clicks per second, the most a game can notice, and hides the badge while clicking. Typing another speed turns it off. Many weapons have their own fire rate: no autoclicker can beat it.
 - ${n("Movimiento del ratón", "Mouse movement", "Movimento do mouse")}: moves the mouse side to side while clicking. Distance 5 to 160, smoothness 1 to 10.
 - ${n("Desatascar el arma", "Unjam the gun", "Destravar a arma")}: for South Bronx, also presses F while clicking.
 ${settings} > ${games}:

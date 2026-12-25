@@ -67,7 +67,7 @@ const es = {
   },
   ask: {
     title: "Pregunta lo que quieras",
-    soy: "Soy Pespunte. Siempre cansado, siempre aquí.",
+    soy: "Soy Zentux. Siempre cansado, siempre aquí.",
     placeholder: "Escribe tu pregunta",
     send: "Enviar",
     thinking: "Pensando",
@@ -309,7 +309,7 @@ const en: Texts = {
   },
   ask: {
     title: "Ask anything",
-    soy: "I'm Pespunte. Always tired, always here.",
+    soy: "I'm Zentux. Always tired, always here.",
     placeholder: "Type your question",
     send: "Send",
     thinking: "Thinking",
@@ -535,7 +535,7 @@ const pt: Texts = {
   },
   ask: {
     title: "Pergunte o que quiser",
-    soy: "Eu sou o Pespunte. Sempre cansado, sempre aqui.",
+    soy: "Eu sou o Zentux. Sempre cansado, sempre aqui.",
     placeholder: "Escreva sua pergunta",
     send: "Enviar",
     thinking: "Pensando",
