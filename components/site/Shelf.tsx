@@ -81,7 +81,7 @@ export function Shelf({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
             </button>
             {item.download ? (
               <a className="z-mini" href={item.download} aria-label={`Descargar ${item.name}`}>
-                {item.free ? "Descargar gratis" : "Descargar"}
+                Descargar
               </a>
             ) : (
               <span className="z-mini z-mini-off">Próximamente</span>

@@ -4,31 +4,21 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import TeamShowcase from "@/components/TeamShowcase";
-import { RewardsPanel } from "@/components/RewardsPanel";
-import { ProfileMenu } from "@/components/ProfileMenu";
-import { ProfilePanel } from "@/components/ProfilePanel";
 import { Catalog } from "@/components/site/Catalog";
-import { purchasesEnabled } from "@/components/AuthenticatedCheckoutLink";
-import { License } from "@/components/site/License";
 import { Shelf } from "@/components/site/Shelf";
 import { ProductDialog } from "@/components/site/ProductDialog";
 import { Thread } from "@/components/site/Thread";
 import { useTone } from "@/components/site/useTone";
-import { pricingPlans, type CatalogItem } from "@/lib/catalog";
+import { type CatalogItem } from "@/lib/catalog";
 
-const licenseApiBaseUrl = (
-  process.env.NEXT_PUBLIC_LICENSE_API_URL ?? "https://zentuxlicenseserver2.onrender.com"
-).replace(/\/+$/, "");
-const licenseApiUrl = licenseApiBaseUrl;
 const supportUrl = "https://guns.lol/cerocee";
 const discordUrl = "https://discord.gg/KEWZHDQq6X";
 
-type Tab = "Home" | "Products" | "Rewards" | "FAQ" | "Meet The Team" | "Profile";
-type LegalPanel = "privacy" | "terms" | "refunds";
+type Tab = "Home" | "Products" | "FAQ" | "Meet The Team";
+type LegalPanel = "privacy" | "terms";
 
 const navigation: { tab: Tab; label: string }[] = [
   { tab: "Products", label: "Productos" },
-  { tab: "Rewards", label: "Rewards" },
   { tab: "FAQ", label: "Preguntas" },
   { tab: "Meet The Team", label: "Equipo" },
 ];
@@ -36,19 +26,11 @@ const navigation: { tab: Tab; label: string }[] = [
 const questions = [
   {
     q: "¿Zentux es gratis?",
-    a: "Zentux v6 y Zentux Cursor son gratis. Zentux v7 y Optimizer Pro necesitan una licencia activa, y una sola sirve para los dos.",
+    a: "Sí, todos los programas. No necesitas licencia, pago ni cuenta.",
   },
   {
-    q: "¿Me van a cobrar otra vez?",
-    a: "Con Stripe la licencia se renueva sola hasta que canceles desde Mi perfil. Con PayPal pagas una vez y el acceso termina al acabar el periodo que elegiste.",
-  },
-  {
-    q: "¿Cómo recibo mi licencia?",
-    a: "Llega al correo que usaste para pagar. Cópiala y pégala en el programa para activarlo.",
-  },
-  {
-    q: "¿Qué incluye la licencia?",
-    a: "Zentux v7 y Zentux Optimizer Pro. Zentux Macro se añadirá cuando esté terminado.",
+    q: "Tenía una licencia de pago, ¿qué hago?",
+    a: "Ya no la necesitas. Si todavía te llega algún cobro, escríbenos por Discord para cancelarlo.",
   },
   {
     q: "¿Zentux siempre sube los FPS?",
@@ -56,33 +38,12 @@ const questions = [
   },
   {
     q: "¿Dónde pido ayuda?",
-    a: "En nuestro Discord. Ahí te ayudamos con la instalación, la licencia y cualquier problema con los programas.",
+    a: "En nuestro Discord. Ahí te ayudamos con la instalación y cualquier problema con los programas.",
   },
 ];
 
-type DiscordOnlineResponse = {
-  success?: boolean;
-  onlineCount?: number | null;
-  fresh?: boolean;
-};
-
-const DISCORD_ONLINE_REFRESH_MS = 15000;
-
-async function fetchDiscordOnlineCount() {
-  const response = await fetch(`${licenseApiUrl}/api/site/discord-online`, {
-    cache: "no-store",
-  });
-  if (!response.ok) return null;
-
-  const data = (await response.json()) as DiscordOnlineResponse;
-  if (data.success === false || data.fresh === false) return null;
-  return typeof data.onlineCount === "number" ? data.onlineCount : null;
-}
-
-
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("Home");
-  const [onlineCount, setOnlineCount] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [legalPanel, setLegalPanel] = useState<LegalPanel | null>(null);
   const [openItem, setOpenItem] = useState<CatalogItem | null>(null);
@@ -90,133 +51,9 @@ export default function Home() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const search = new URLSearchParams(window.location.search);
-      if (search.get("tab") === "rewards") setActiveTab("Rewards");
-      if (search.get("tab") === "profile") setActiveTab("Profile");
       if (search.get("tab") === "products") setActiveTab("Products");
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadOnlineCount = async () => {
-      const count = await fetchDiscordOnlineCount().catch(() => null);
-      if (!cancelled) setOnlineCount(count);
-    };
-
-    void loadOnlineCount();
-    const timer = window.setInterval(() => {
-      void loadOnlineCount();
-    }, DISCORD_ONLINE_REFRESH_MS);
-
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-    };
-  }, []);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const sessionId = params.get("license_session");
-    if (!sessionId) return;
-
-    const storageKey = `zentux-license-result:${sessionId}`;
-    if (window.sessionStorage.getItem(storageKey)) return;
-    window.sessionStorage.setItem(storageKey, "1");
-
-    const verifyLicenseCheckout = async () => {
-      for (let attempt = 0; attempt < 5; attempt += 1) {
-        try {
-          const response = await fetch(`${licenseApiBaseUrl}/api/web/license/result`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sessionId }),
-          });
-          if (response.ok) {
-            const data = await response.json().catch(() => null);
-            if (data?.status === "fulfilled") break;
-          }
-        } catch (error) {
-          console.warn("License checkout verification failed:", error);
-        }
-        await new Promise((resolve) => window.setTimeout(resolve, 1500));
-      }
-    };
-
-    void verifyLicenseCheckout();
-  }, []);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("paypal_success") !== "1") return;
-
-    const subscriptionId = window.sessionStorage.getItem("zentux-paypal-subscription-id");
-    if (!subscriptionId) return;
-
-    const storageKey = `zentux-paypal-result:${subscriptionId}`;
-    if (window.sessionStorage.getItem(storageKey)) return;
-    window.sessionStorage.setItem(storageKey, "1");
-
-    const verifyPayPalCheckout = async () => {
-      for (let attempt = 0; attempt < 8; attempt += 1) {
-        try {
-          const response = await fetch(`${licenseApiBaseUrl}/api/web/license/paypal/result`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ subscriptionId }),
-          });
-          if (response.ok) {
-            const data = await response.json().catch(() => null);
-            if (data?.status === "fulfilled") {
-              window.sessionStorage.removeItem("zentux-paypal-subscription-id");
-              break;
-            }
-          }
-        } catch (error) {
-          console.warn("PayPal license checkout verification failed:", error);
-        }
-        await new Promise((resolve) => window.setTimeout(resolve, 1500));
-      }
-    };
-
-    void verifyPayPalCheckout();
-  }, []);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("paypal_order_success") !== "1") return;
-
-    const orderId = window.sessionStorage.getItem("zentux-paypal-order-id") || params.get("token");
-    if (!orderId) return;
-
-    const storageKey = `zentux-paypal-order-result:${orderId}`;
-    if (window.sessionStorage.getItem(storageKey)) return;
-    window.sessionStorage.setItem(storageKey, "1");
-
-    const capturePayPalOrder = async () => {
-      for (let attempt = 0; attempt < 8; attempt += 1) {
-        try {
-          const response = await fetch(`${licenseApiBaseUrl}/api/web/license/paypal/order/capture`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ orderId }),
-          });
-          if (response.ok) {
-            const data = await response.json().catch(() => null);
-            if (data?.status === "fulfilled") {
-              window.sessionStorage.removeItem("zentux-paypal-order-id");
-              break;
-            }
-          }
-        } catch (error) {
-          console.warn("PayPal one-time license checkout verification failed:", error);
-        }
-        await new Promise((resolve) => window.setTimeout(resolve, 1500));
-      }
-    };
-
-    void capturePayPalOrder();
   }, []);
 
   useTone(activeTab);
@@ -251,7 +88,6 @@ export default function Home() {
             </a>
           </nav>
           <div className="z-header-end">
-            <ProfileMenu onOpenProfile={() => selectTab("Profile")} />
             <button
               type="button"
               className="z-menu-button"
@@ -265,25 +101,14 @@ export default function Home() {
         </div>
       </header>
 
-      {activeTab === "Home" && <HomePanel onProducts={() => selectTab("Products")} onOpen={setOpenItem} />}
+      {activeTab === "Home" && <HomePanel onOpen={setOpenItem} />}
       {activeTab === "Products" && (
         <div className="z-wrap z-page">
           <h1 className="z-title">Productos</h1>
           <div className="z-threaded">
             <Thread />
             <Catalog onOpen={setOpenItem} />
-            <License />
           </div>
-        </div>
-      )}
-      {activeTab === "Rewards" && (
-        <div className="z-wrap z-page">
-          <RewardsPanel onBackHome={() => selectTab("Home")} />
-        </div>
-      )}
-      {activeTab === "Profile" && (
-        <div className="z-wrap z-page z-dense">
-          <ProfilePanel />
         </div>
       )}
       {activeTab === "FAQ" && <FaqPanel />}
@@ -293,14 +118,14 @@ export default function Home() {
         </div>
       )}
 
-      <Footer onlineCount={onlineCount} selectTab={selectTab} onOpenLegal={setLegalPanel} />
+      <Footer selectTab={selectTab} onOpenLegal={setLegalPanel} />
       <LegalModal activePanel={legalPanel} onClose={() => setLegalPanel(null)} />
       <ProductDialog item={openItem} onClose={() => setOpenItem(null)} />
     </main>
   );
 }
 
-function HomePanel({ onProducts, onOpen }: { onProducts: () => void; onOpen: (item: CatalogItem) => void }) {
+function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -347,27 +172,10 @@ function HomePanel({ onProducts, onOpen }: { onProducts: () => void; onOpen: (it
     <div className="z-wrap z-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div className="z-home-intro">
-        <h1>Programas para jugar mejor en Windows</h1>
-        <p>Tres con licencia y dos gratis. Toca uno para verlo y probarlo.</p>
+        <h1>Programas gratis para jugar mejor en Windows</h1>
+        <p>Toca uno para verlo y probarlo.</p>
       </div>
       <Shelf onOpen={onOpen} />
-      <section className="z-prices" aria-labelledby="precios">
-        <h2 id="precios">Una licencia para los tres</h2>
-        <ul>
-          {pricingPlans.map((plan) => (
-            <li key={plan.id}>
-              <strong>{plan.price}</strong> {plan.label}
-            </li>
-          ))}
-        </ul>
-        {purchasesEnabled ? (
-          <button type="button" className="z-link" onClick={onProducts}>
-            Comprar licencia
-          </button>
-        ) : (
-          <p className="z-note">Compras en pausa por ahora</p>
-        )}
-      </section>
     </div>
   );
 }
@@ -389,11 +197,9 @@ function FaqPanel() {
 }
 
 function Footer({
-  onlineCount,
   selectTab,
   onOpenLegal,
 }: {
-  onlineCount: number | null;
   selectTab: (tab: Tab) => void;
   onOpenLegal: (panel: LegalPanel) => void;
 }) {
@@ -411,13 +217,12 @@ function Footer({
           <button type="button" onClick={() => selectTab("FAQ")}>Preguntas</button>
           <a href={supportUrl} target="_blank" rel="noreferrer">Ayuda</a>
           <a href={discordUrl} target="_blank" rel="noreferrer">
-            {onlineCount === null ? "Discord" : `Discord, ${onlineCount} en línea`}
+            Discord
           </a>
         </div>
         <div>
           <button type="button" onClick={() => onOpenLegal("terms")}>Términos</button>
           <button type="button" onClick={() => onOpenLegal("privacy")}>Privacidad</button>
-          <button type="button" onClick={() => onOpenLegal("refunds")}>Reembolsos</button>
         </div>
       </div>
       <p className="z-wrap z-copyright">© 2026 Zentux</p>
@@ -436,12 +241,7 @@ function LegalModal({
     return null;
   }
 
-  const legalTitle =
-    activePanel === "privacy"
-      ? "Privacy Policy"
-      : activePanel === "refunds"
-        ? "No Refund Policy"
-        : "Terms of Service";
+  const legalTitle = activePanel === "privacy" ? "Privacidad" : "Términos";
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 px-4 py-6">
@@ -463,7 +263,6 @@ function LegalModal({
 
         <div className="max-h-[65vh] overflow-y-auto px-6 py-6 sm:px-8">
           {activePanel === "privacy" && <PrivacyPolicyText />}
-          {activePanel === "refunds" && <NoRefundPolicyText />}
           {activePanel === "terms" && <TermsOfServiceText />}
         </div>
       </section>
@@ -491,62 +290,17 @@ function LegalSection({
 function TermsOfServiceText() {
   return (
     <>
-      <LegalSection title="1. License access">
-        <p>
-          Zentux premium products require an active license, obtained through a
-          recurring Stripe subscription or a one-time PayPal purchase. Canceling
-          a Stripe renewal preserves access until the paid period ends. If a
-          license is expired, invalid, refunded, or cannot be verified
-          by the license server, Pro features in supported Zentux apps may be
-          locked until the license is active again.
-        </p>
+      <LegalSection title="Uso gratuito">
+        <p>Los programas de Zentux son gratis. No necesitas licencia, pago ni cuenta para descargarlos y usarlos.</p>
       </LegalSection>
-
-      <LegalSection title="2. License key use">
-        <p>
-          Each license key is connected to your license access, whether purchased
-          through Stripe or PayPal. You are responsible for keeping your license private. Sharing,
-          reselling, leaking, or abusing license keys can lead to access being
-          restricted.
-        </p>
+      <LegalSection title="Resultados">
+        <p>Los resultados cambian según el equipo, el juego, los drivers y la versión de Windows. Zentux no garantiza un aumento concreto de FPS ni un resultado en el juego.</p>
       </LegalSection>
-
-      <LegalSection title="3. Performance tools">
-        <p>
-          Zentux apps can provide optimization, cleanup, game preparation,
-          autoclicker controls, hotkeys, diagnostics, and related tools. Results
-          can vary by device, game, drivers, Windows version, and background
-          apps. Zentux does not guarantee a specific FPS increase or game
-          outcome.
-        </p>
+      <LegalSection title="Uso responsable">
+        <p>No uses Zentux para dañar equipos, saltarte medidas de seguridad, atacar servicios o incumplir las normas de otros. Algunos juegos no permiten autoclickers ni macros: revisa sus reglas antes de usarlos.</p>
       </LegalSection>
-
-      <LegalSection title="4. Payments, renewals, and cancellation">
-        <p>
-          Stripe processes recurring subscriptions, which renew automatically until
-          canceled. Use My Profile → License and renewal to open the Stripe
-          cancellation portal. Access continues until the paid period ends.
-          PayPal processes one-time payments for the selected access period,
-          with no automatic renewal and no subscription to cancel. Pricing,
-          taxes, and payment details are shown during checkout. Contact support
-          if a recurring Stripe subscription does not appear in your profile.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="5. Acceptable use">
-        <p>
-          You agree not to use Zentux products to damage systems, bypass
-          security, attack services, or violate third-party terms. You are
-          responsible for how you use the app on your own PC.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="6. Support">
-        <p>
-          Support is available through the official help links on this website.
-          Response times can vary, but the goal is to help users activate,
-          install, and understand the app safely.
-        </p>
+      <LegalSection title="Ayuda">
+        <p>Te ayudamos por los enlaces oficiales de esta página. El tiempo de respuesta puede variar.</p>
       </LegalSection>
     </>
   );
@@ -555,101 +309,14 @@ function TermsOfServiceText() {
 function PrivacyPolicyText() {
   return (
     <>
-      <LegalSection title="1. Information collected">
-        <p>
-          Zentux may process the email used at checkout, license key status,
-          subscription state, expiration date, and validation requests needed to
-          unlock the app. The app may also send basic technical validation data
-          so the server can confirm whether a license is active.
-        </p>
+      <LegalSection title="Sin cuentas">
+        <p>Esta página no te pide crear una cuenta, iniciar sesión ni dar datos de pago.</p>
       </LegalSection>
-
-      <LegalSection title="2. Payments">
-        <p>
-          Payment information is handled by Stripe or PayPal. Zentux does not store your
-          full card number, bank details, or payment credentials.
-        </p>
+      <LegalSection title="Servicios que usamos">
+        <p>La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva.</p>
       </LegalSection>
-
-      <LegalSection title="3. License emails">
-        <p>
-          License delivery emails may be sent through Resend or another email
-          provider. These emails include the license information needed to use
-          Zentux apps.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="4. How information is used">
-        <p>
-          Information is used to validate license access, deliver licenses,
-          provide support, protect against abuse, improve reliability, and keep
-          premium features locked when the license is not active.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="5. Service providers">
-        <p>
-          Zentux may use third-party services such as Stripe and PayPal for payments,
-          Render for server hosting, Resend for email delivery, GitHub for
-          downloads, and Discord or support pages for customer help.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="6. Contact">
-        <p>
-          For privacy, license, or support questions, use the official help
-          links on this website.
-        </p>
-      </LegalSection>
-    </>
-  );
-}
-
-function NoRefundPolicyText() {
-  return (
-    <>
-      <LegalSection title="1. All sales are final">
-        <p>
-          Zentux sells digital license access. Because license keys and access
-          are delivered digitally and can be used immediately after purchase,
-          all completed purchases are final and non-refundable.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="2. Subscription renewals">
-        <p>
-          Stripe subscription payments that have already been processed are not
-          refundable. You may cancel future renewals in My Profile; cancellation
-          does not refund previous charges, and access continues until the paid
-          period ends. PayPal purchases are one-time payments with no automatic
-          renewal, so there is no subscription to cancel.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="3. Download or compatibility issues">
-        <p>
-          Refunds are not provided for issues caused by device compatibility,
-          antivirus settings, Windows configuration, user setup, or failure to
-          read product requirements. Support is available to help with
-          installation, activation, and license access.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="4. Duplicate charges or delivery errors">
-        <p>
-          If you believe you were charged twice by mistake, paid but did not
-          receive a license, or your license was not activated correctly,
-          contact support with your payment email and receipt. Zentux may verify
-          the payment and correct the license delivery or access issue.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="5. Chargebacks and abuse">
-        <p>
-          Filing a chargeback after receiving or using a license may result in
-          the license being deactivated and access being restricted. Sharing,
-          reselling, or abusing licenses can also lead to removal of access.
-        </p>
+      <LegalSection title="Si antes compraste una licencia">
+        <p>Los pagos los procesaron Stripe o PayPal, y ellos conservan el registro. Zentux no guarda los datos completos de tu tarjeta. Si tienes dudas sobre un cobro, escríbenos.</p>
       </LegalSection>
     </>
   );

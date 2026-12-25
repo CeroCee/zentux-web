@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-/** Marco de las páginas con dirección propia (/products, /rewards). */
+/** Marco de las páginas con dirección propia (/products). */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <main className="zentux-site">
@@ -13,7 +13,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className="z-shell-nav" aria-label="Principal">
             <Link href="/products">Productos</Link>
-            <Link href="/rewards">Rewards</Link>
           </nav>
         </div>
       </header>

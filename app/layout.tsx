@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Zentux",
   },
   description:
-    "Autoclicker, optimizador y cursores para Windows. Pruébalos en la página y descarga Zentux v7, Optimizer Pro, Zentux v6 y Zentux Cursor.",
+    "Autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la página y descarga Zentux v7, Optimizer Pro, Zentux v6 y Zentux Cursor.",
   applicationName: "Zentux",
   keywords: [
     "Zentux",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Zentux | Herramientas de juego para Windows",
-    description: "Autoclicker, optimizador y cursores para Windows. Pruébalos en la propia página.",
+    description: "Autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la propia página.",
     url: "https://zentux.gg/",
     siteName: "Zentux",
     locale: "es_US",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Zentux | Herramientas de juego para Windows",
-    description: "Autoclicker, optimizador y cursores para Windows. Pruébalos en la propia página.",
+    description: "Autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la propia página.",
     images: [shareImage],
   },
   icons: {

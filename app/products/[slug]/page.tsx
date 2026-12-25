@@ -88,6 +88,7 @@ export default async function ProductSeoPage({ params }: ProductPageProps) {
     applicationCategory: "UtilitiesApplication",
     operatingSystem: product.operatingSystem,
     url: getProductUrl(product.slug),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 
   const item = catalog.find((entry) => entry.id === catalogIds[product.slug]);
@@ -116,7 +117,7 @@ export default async function ProductSeoPage({ params }: ProductPageProps) {
               <Link className="z-link" href="/products">Ver todos los productos</Link>
             </div>
             <p className="z-note">
-              {item.download ? "Necesita una licencia activa" : "Se incluirá en la licencia"}
+              {item.download ? "Gratis" : "Será gratis cuando salga"}
               {item.version ? `. Versión ${item.version}` : ""}
             </p>
           </div>

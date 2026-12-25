@@ -12,7 +12,6 @@ export type CatalogItem = {
   short: string;
   summary: string;
   details: string[];
-  free: boolean;
   /** null: todavía no hay instalador. */
   download: string | null;
   version?: string;
@@ -34,7 +33,6 @@ export const catalog: CatalogItem[] = [
       "Modo Super Optimizado para reducir el impacto en los FPS.",
       "Perfiles que puedes exportar, importar y compartir.",
     ],
-    free: false,
     version: "1.0.86",
     download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.86/Zentux.v7.exe",
   },
@@ -52,7 +50,6 @@ export const catalog: CatalogItem[] = [
       "Preparación del equipo antes de abrir un juego.",
       "Diagnóstico del sistema.",
     ],
-    free: false,
     download: `${releases}/zentux.optimizer.exe`,
     video: "/videos/zentux-optimizer-showcase.mp4",
   },
@@ -67,9 +64,8 @@ export const catalog: CatalogItem[] = [
     details: [
       "Graba acciones de mouse y teclado.",
       "Las repite con más control que una macro básica.",
-      "Estará incluido en tu licencia cuando salga.",
+      "También será gratis cuando salga.",
     ],
-    free: false,
     download: null,
   },
   {
@@ -80,8 +76,7 @@ export const catalog: CatalogItem[] = [
     tone: "#271d15",
     short: "Autoclicker sencillo",
     summary: "El autoclicker sencillo. Lo descargas, lo abres y ya funciona.",
-    details: ["Autoclick básico para tareas simples.", "No pide licencia, pago ni cuenta."],
-    free: true,
+    details: ["Autoclick básico para tareas simples.", "No pide pago ni cuenta."],
     download: `${releases}/Zentux.v6.exe`,
   },
   {
@@ -92,14 +87,7 @@ export const catalog: CatalogItem[] = [
     tone: "#19230f",
     short: "Cambia tu cursor",
     summary: "Cambia el cursor en tus juegos y guarda tus favoritos en perfiles.",
-    details: ["Cursores personalizados para tus juegos.", "Perfiles guardados y configuración rápida.", "No pide licencia, pago ni cuenta."],
-    free: true,
+    details: ["Cursores personalizados para tus juegos.", "Perfiles guardados y configuración rápida.", "No pide pago ni cuenta."],
     download: `${releases}/Cursorv3Setup.exe`,
   },
 ];
-
-export const pricingPlans = [
-  { id: "15-days", label: "15 días", price: "$1.79" },
-  { id: "30-days", label: "30 días", price: "$3.58" },
-  { id: "7-months", label: "7 meses", price: "$25" },
-] as const;

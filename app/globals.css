@@ -316,36 +316,6 @@ a.z-mini:hover {
   color: #cfccc8;
 }
 
-.z-prices {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 44px;
-  padding-top: 20px;
-  border-top: 1px solid var(--linea);
-}
-
-.z-prices h2 {
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.z-prices ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 32px;
-  color: #cfccc8;
-}
-
-.z-prices strong {
-  color: var(--hueso);
-  font: 600 20px/1 var(--titulos);
-}
-
-.z-prices > :last-child {
-  margin-left: auto;
-}
-
 /* Productos */
 .z-item {
   display: grid;
@@ -599,83 +569,7 @@ a.z-mini:hover {
 }
 
 /* La licencia lleva el borde cosido, como una etiqueta de tela. */
-.z-stitched {
-  position: absolute;
-  inset: 12px;
-  z-index: -1;
-  width: calc(100% - 24px);
-  height: calc(100% - 24px);
-}
-
-.z-stitched rect {
-  width: calc(100% - 3px);
-  height: calc(100% - 3px);
-  fill: none;
-  stroke: var(--hilo);
-  stroke-width: 2.5;
-  stroke-dasharray: 11 7;
-  stroke-linecap: round;
-}
-
 /* Licencia */
-.z-license {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 72px;
-  margin-block: 120px;
-  padding: 56px;
-  background: var(--superficie);
-  border-radius: 10px;
-}
-
-.z-license h2 {
-  font-size: clamp(30px, 3.4vw, 42px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.z-license h2 + p {
-  max-width: 42ch;
-  margin-top: 18px;
-  color: #cfccc8;
-}
-
-.z-plans {
-  margin-bottom: 26px;
-  border-top: 1px solid var(--linea);
-}
-
-.z-plans label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--linea);
-  font-size: 18px;
-}
-
-.z-plans input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--hilo);
-}
-
-.z-plans strong {
-  margin-left: auto;
-  font: 600 22px/1 var(--titulos);
-}
-
-.z-license .z-actions + .z-note {
-  margin-top: 18px;
-}
-
-.z-paused {
-  color: #cfccc8;
-}
-
 /* Detalle */
 .z-dialog {
   width: min(920px, calc(100vw - 32px));
@@ -1015,11 +909,7 @@ a.z-mini:hover {
     padding: 9px 12px;
   }
 
-  .z-prices > :last-child {
-    margin-left: 0;
-  }
-
-  .z-item {
+    .z-item {
     grid-template-columns: 1fr;
     gap: 30px;
     padding-block: 48px;
@@ -1040,13 +930,6 @@ a.z-mini:hover {
     justify-self: start;
     padding: 4px 0;
     background: var(--fondo);
-  }
-
-  .z-license {
-    grid-template-columns: 1fr;
-    gap: 34px;
-    margin-block: 72px;
-    padding: 34px 24px;
   }
 
   .z-dialog-inner {
