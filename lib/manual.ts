@@ -72,7 +72,7 @@ There's no installer for v7 and Optimizer Pro: the downloaded file is the app it
 2. Open the file. If a blue window says ${n("Windows protegió su PC", "Windows protected your PC", "O Windows protegeu o computador")}, click ${more}.
 3. Click ${run}.
 4. Press ${n("Entrar con Discord", "Sign in with Discord", "Entrar com o Discord")} and finish in the browser.
-"Does Zentux have a virus?": No, the official apps from zentux.gg are made by Zentux and aren't viruses. Windows warns because it doesn't know the file yet: Zentux is a small brand, the apps aren't digitally signed yet, and every new version starts from zero.
+Only when they ask in general "Does Zentux have a virus?" and no warning has appeared to them: No, the official apps from zentux.gg are made by Zentux and aren't viruses. Windows warns because it doesn't know the file yet: Zentux is a small brand, the apps aren't digitally signed yet, and every new version starts from zero.
 Tell apart the three warnings. If you can't tell which one they have, explain the first and the second briefly and ask what it says:
 A. "Unrecognized app", "uncommon file", "could be dangerous", unknown publisher: the common one. Follow steps 1 to 3, as long as the file came from zentux.gg.
 B. The antivirus says it found a virus or threat and gives it a name, blocks it or deletes it: don't force it and keep the antivirus on. Delete that file, download it again only from zentux.gg, and if it happens again send a screenshot with the threat's name to the Zentux Discord so the team can report it to the antivirus company. Copies from other sites, videos or messages could be fake.
