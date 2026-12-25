@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { maxPregunta, type Mensaje } from "@/lib/preguntas";
 import { useLang, useTexts } from "./idioma";
 
@@ -43,17 +43,45 @@ export function Preguntas() {
   const formRef = useRef<HTMLFormElement>(null);
   const alive = useRef<AbortController | null>(null);
 
+  const follow = useRef(false);
+
   useEffect(() => () => alive.current?.abort(), []);
+
+  // Si alguien se desplaza por su cuenta, la página deja de seguir la respuesta.
+  useEffect(() => {
+    const stop = () => (follow.current = false);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchmove", stop, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchmove", stop);
+    };
+  }, []);
+
+  // Baja lo justo para que se vea la respuesta, sin que la pregunta se vaya por arriba.
+  useLayoutEffect(() => {
+    const form = formRef.current;
+    const page = form?.parentElement;
+    if (!follow.current || !form || !page) return;
+    const alert = page.querySelector(".z-ask-problem");
+    const last = alert ?? page.querySelector(".z-chat")?.lastElementChild;
+    if (!last) return;
+    const hidden = last.getBoundingClientRect().bottom + 24 - form.getBoundingClientRect().top;
+    const question = [...page.querySelectorAll(".z-chat-person")].at(-1);
+    const room = alert || !question ? hidden : question.getBoundingClientRect().top - 92;
+    const move = Math.min(hidden, room);
+    if (move > 0) window.scrollBy({ top: move, behavior: "instant" });
+  }, [messages, problem]);
 
   const ask = async (question: string) => {
     const history: Mensaje[] = [...messages, { de: "persona", texto: question }];
     const controller = new AbortController();
     alive.current = controller;
+    follow.current = true;
     setMessages([...history, { de: "ia", texto: "" }]);
     setDraft("");
     setProblem(null);
     setBusy(true);
-    requestAnimationFrame(() => formRef.current?.scrollIntoView({ block: "nearest" }));
     try {
       const response = await fetch("/api/preguntar", {
         method: "POST",
