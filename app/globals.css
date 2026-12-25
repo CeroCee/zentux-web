@@ -892,13 +892,12 @@ a.z-mini:hover {
   }
 }
 
-/* Pespunte se sienta en el borde de la caja. Hoja de 5 por 4 dibujos. */
+/* Pespunte recibe en grande y luego se sienta junto a su última respuesta. Hoja de 5 por 4 dibujos. */
 .z-pespunte {
   display: block;
   position: relative;
-  width: 112px;
-  height: 134px;
-  margin: 24px 22px -1px auto;
+  width: 72px;
+  height: 86px;
   transform-origin: bottom;
   opacity: 0;
   cursor: pointer;
@@ -913,7 +912,7 @@ a.z-mini:hover {
 .z-pespunte span {
   position: absolute;
   inset: 0;
-  background: url("/pespunte-2.webp") 0 0 / 500% 400% no-repeat;
+  background: url("/pespunte-3.webp") 0 0 / 500% 400% no-repeat;
   transform-origin: bottom;
   animation: z-respira 3.6s ease-in-out infinite alternate;
 }
@@ -924,8 +923,49 @@ a.z-mini:hover {
   }
 }
 
-.z-pespunte + .z-ask {
+.z-pespunte-recibe {
+  width: 200px;
+  height: 240px;
+  margin: 0 auto 14px;
+}
+
+.z-ask-home {
+  padding-top: 36px;
+  text-align: center;
+}
+
+.z-ask-home .z-ask {
+  margin-top: 36px;
+  text-align: left;
+}
+
+.z-ask-home .z-faq {
+  text-align: left;
+}
+
+/* Al conversar, el título sigue ahí para los lectores de pantalla. */
+.z-ask-chat .z-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.z-ask-chat .z-chat {
   margin-top: 0;
+}
+
+.z-chat-row {
+  position: relative;
+  min-height: 86px;
+  padding-left: 92px;
+}
+
+.z-chat-row .z-pespunte {
+  position: absolute;
+  top: -8px;
+  left: 0;
 }
 
 .z-ask {
@@ -1296,6 +1336,26 @@ a.z-mini:hover {
 
   .z-page {
     padding-block: 48px 64px;
+  }
+
+  .z-ask-home {
+    padding-top: 24px;
+  }
+
+  .z-pespunte-recibe {
+    width: 170px;
+    height: 204px;
+  }
+
+  .z-chat-row {
+    min-height: 68px;
+    padding-left: 66px;
+  }
+
+  .z-chat-row .z-pespunte {
+    left: -4px;
+    width: 56px;
+    height: 67px;
   }
 
   .z-team {
