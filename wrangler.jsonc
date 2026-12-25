@@ -8,5 +8,7 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "zentux-web" }],
   "workers_dev": true,
+  // Permite que cada rama tenga su vista previa.
+  "previews": {},
   "observability": { "enabled": true }
 }
