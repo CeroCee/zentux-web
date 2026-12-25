@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { catalog } from "@/lib/catalog";
+import { DownloadButton } from "./Catalog";
 import { useAccount } from "./useAccount";
 
 const inviteUrl = "https://discord.gg/KEWZHDQq6X";
@@ -55,16 +56,25 @@ export function SignIn() {
 
   if (account && !appName) {
     return (
-      <Panel title={`Hola, ${account.name}`} image={account.avatar}>
-        <p>Estás en el Discord de Zentux. Abre Zentux v7 u Optimizer Pro y entra con esta misma cuenta.</p>
-        <div className="z-actions">
-          <Link className="z-button" href="/products">
-            Ver programas
-          </Link>
-          <button type="button" className="z-button z-button-quiet" onClick={() => void signOut()}>
-            Cerrar sesión
-          </button>
-        </div>
+      <Panel title={account.name} image={account.avatar?.replace("size=128", "size=256")}>
+        <p>Miembro del Discord de Zentux</p>
+        <ul className="z-profile-apps" aria-label="Tus programas">
+          {catalog
+            .filter((item) => item.discord)
+            .map((item) => (
+              <li key={item.id}>
+                <Image src={item.box} alt="" width={672} height={900} />
+                <div>
+                  <strong>{item.name}</strong>
+                  <span>Última versión: {item.version}</span>
+                </div>
+                <DownloadButton item={item} />
+              </li>
+            ))}
+        </ul>
+        <button type="button" className="z-link" onClick={() => void signOut()}>
+          Cerrar sesión
+        </button>
       </Panel>
     );
   }
