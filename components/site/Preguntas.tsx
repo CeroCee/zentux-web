@@ -4,6 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent,
 import { idiomaDe, maxPregunta, needsInstallGuide, type Mensaje } from "@/lib/chat";
 import { LangProvider, useLang, useTexts } from "./idioma";
 import { ChatInstallGuide } from "./InstallGuide";
+import { Pespunte } from "./Pespunte";
 
 const discordUrl = "https://discord.gg/KEWZHDQq6X";
 type Problem = "limite" | "diario" | "agotado" | "error";
@@ -67,7 +68,8 @@ export function Preguntas() {
     const alert = page.querySelector(".z-ask-problem");
     const last = alert ?? page.querySelector(".z-chat")?.lastElementChild;
     if (!last) return;
-    const hidden = last.getBoundingClientRect().bottom + 24 - form.getBoundingClientRect().top;
+    const doll = page.querySelector(".z-pespunte")?.clientHeight ?? 0;
+    const hidden = last.getBoundingClientRect().bottom + 16 + doll - form.getBoundingClientRect().top;
     const question = [...page.querySelectorAll(".z-chat-person")].at(-1);
     const room = alert || !question ? hidden : question.getBoundingClientRect().top - 92;
     const move = Math.min(hidden, room);
@@ -126,6 +128,7 @@ export function Preguntas() {
   return (
     <div className="z-wrap z-page z-narrow">
       <h1 className="z-title">{t.ask.title}</h1>
+      <p className="z-lead">{t.ask.soy}</p>
       {messages.length > 0 && (
         <div className="z-chat" role="log" aria-busy={busy}>
           {messages.map(({ de, texto }, i) => (
@@ -147,6 +150,11 @@ export function Preguntas() {
           {t.ask[problem]}
         </p>
       )}
+      <Pespunte
+        animo={busy ? (messages.at(-1)?.texto ? "responde" : "piensa") : problem ? "falla" : "quieto"}
+        escrito={busy ? "" : draft}
+        caja={formRef}
+      />
       <form className="z-ask" ref={formRef} onSubmit={submit}>
         <textarea
           rows={1}
