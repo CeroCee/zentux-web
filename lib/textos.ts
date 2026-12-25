@@ -179,10 +179,10 @@ const es = {
     optimizer: {
       title: "Zentux Optimizer Pro | Prepara tu PC para jugar",
       short: "Prepara tu PC para jugar",
-      summary: "Prepara Windows antes de jugar. Limpia, revisa la memoria y controla qué se abre al encender el PC.",
+      summary: "Prepara tu PC y Roblox antes de jugar. Limpia, libera memoria y ajusta los gráficos.",
       details: [
         "Limpieza y revisión de RAM.",
-        "Control de los programas de inicio.",
+        "Ajustes gráficos y límite de FPS de Roblox.",
         "Preparación del equipo antes de abrir un juego.",
         "Diagnóstico del sistema.",
       ],
@@ -388,8 +388,8 @@ const en: Texts = {
     optimizer: {
       title: "Zentux Optimizer Pro | Get your PC ready to play",
       short: "Gets your PC ready to play",
-      summary: "Gets Windows ready before you play. Clean up, check memory and control what opens when you turn on your PC.",
-      details: ["RAM cleanup and check.", "Control over startup apps.", "Gets your PC ready before you open a game.", "System diagnostics."],
+      summary: "Gets your PC and Roblox ready before you play. Clean up, free memory and adjust the graphics.",
+      details: ["RAM cleanup and check.", "Roblox graphics settings and FPS limit.", "Gets your PC ready before you open a game.", "System diagnostics."],
     },
     macro: {
       title: "Zentux Macro | Macro recorder for Windows",
@@ -586,10 +586,10 @@ const pt: Texts = {
     optimizer: {
       title: "Zentux Optimizer Pro | Prepare seu PC para jogar",
       short: "Prepara seu PC para jogar",
-      summary: "Prepara o Windows antes de jogar. Limpe, verifique a memória e controle o que abre ao ligar o PC.",
+      summary: "Prepara seu PC e o Roblox antes de jogar. Limpe, libere memória e ajuste os gráficos.",
       details: [
         "Limpeza e verificação de RAM.",
-        "Controle dos programas de inicialização.",
+        "Ajustes gráficos e limite de FPS do Roblox.",
         "Preparação do PC antes de abrir um jogo.",
         "Diagnóstico do sistema.",
       ],

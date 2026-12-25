@@ -63,11 +63,11 @@ export async function POST(request: NextRequest) {
   try {
     const stream = await env.AI.run(modelo, {
       messages: [
-        { role: "system", content: instrucciones(body.idioma) },
+        { role: "system", content: instrucciones(body.idioma, messages) },
         ...messages.map(({ de, texto }) => ({ role: de === "ia" ? "assistant" : "user", content: texto })),
       ],
-      max_completion_tokens: 500,
-      temperature: 0.4,
+      max_completion_tokens: 700,
+      temperature: 0.3,
       chat_template_kwargs: { enable_thinking: false },
       stream: true,
     });
