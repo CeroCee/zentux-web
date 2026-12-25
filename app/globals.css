@@ -202,44 +202,144 @@ a.z-button-quiet:hover {
   pointer-events: none;
 }
 
-.z-hero {
+/* Inicio: todo cabe en una pantalla. */
+.z-home {
+  width: min(100% - 40px, 1180px + max(0px, (100vw - 1500px) * 0.6));
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 4.4vh, 48px);
+  min-height: calc(100svh - 68px);
+  padding-block: 28px;
+}
+
+.z-home-intro {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  align-items: center;
-  gap: 40px;
-  min-height: min(720px, calc(100svh - 68px));
-  padding-block: 56px;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 48px;
 }
 
-.z-hero h1 {
-  max-width: 12ch;
-  font-size: clamp(48px, 7.2vw, 100px);
+.z-home h1 {
+  max-width: 20ch;
+  font-size: clamp(36px, 4.6vw, 60px);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
-.z-hero p {
-  max-width: 40ch;
-  margin: 28px 0 34px;
-  color: var(--gris);
-  font-size: 20px;
+.z-home-intro p {
+  max-width: 32ch;
+  justify-self: end;
+  color: #cfccc8;
+  font-size: 18px;
 }
 
-.z-hero > div:first-child {
+.z-shelf-row {
   position: relative;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: start;
+  gap: 40px;
 }
 
-.z-spool {
+.z-shelf-spool {
   position: relative;
-  justify-self: center;
-  width: min(100%, 410px);
-}
-
-.z-spool img {
-  display: block;
-  width: 100%;
+  width: 112px;
   height: auto;
+  margin-top: 52px;
+}
+
+.z-shelf-row ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.z-shelf-row li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.z-shelf-open {
+  text-align: left;
+}
+
+.z-shelf-open img {
+  width: auto;
+  height: clamp(170px, 34vh, 300px);
+}
+
+.z-shelf-open > span {
+  display: grid;
+  margin-top: 16px;
+}
+
+.z-shelf-open strong {
+  font: 600 21px/1.2 var(--titulos);
+}
+
+.z-shelf-open span span {
+  color: #cfccc8;
+  font-size: 15px;
+}
+
+.z-shelf-open:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.z-mini {
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: var(--hueso);
+  color: var(--grafito);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+a.z-mini:hover {
+  background: #fff;
+}
+
+.z-mini-off {
+  background: none;
+  box-shadow: inset 0 0 0 1px #66656a;
+  color: #cfccc8;
+}
+
+.z-prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linea);
+}
+
+.z-prices h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.z-prices ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  color: #cfccc8;
+}
+
+.z-prices strong {
+  color: var(--hueso);
+  font: 600 20px/1 var(--titulos);
+}
+
+.z-prices > :last-child {
+  margin-left: auto;
 }
 
 /* Productos */
@@ -850,20 +950,69 @@ a.z-button-quiet:hover {
     border-color: transparent;
   }
 
-  .z-hero {
-    grid-template-columns: 1fr;
-    gap: 48px;
+  .z-home {
+    justify-content: flex-start;
+    gap: 24px;
     min-height: 0;
-    padding-block: 48px 40px;
   }
 
-  .z-hero p {
-    font-size: 18px;
+  .z-home-intro {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .z-spool {
-    width: 210px;
-    justify-self: end;
+  .z-home-intro p {
+    justify-self: start;
+    font-size: 17px;
+  }
+
+  .z-shelf-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .z-shelf-spool {
+    width: 54px;
+    margin: 0 0 0 4px;
+  }
+
+  .z-shelf-row ul {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .z-shelf-row li {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .z-shelf-open {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .z-shelf-open img {
+    height: 82px;
+  }
+
+  .z-shelf-open > span {
+    margin: 0;
+  }
+
+  .z-shelf-open strong {
+    font-size: 19px;
+  }
+
+  .z-mini {
+    flex: none;
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+
+  .z-prices > :last-child {
+    margin-left: 0;
   }
 
   .z-item {
@@ -1024,5 +1173,23 @@ a.z-button-quiet:hover {
 
   .z-embroidery .is-sewn {
     animation: none;
+  }
+}
+
+.z-try-dialog {
+  padding: 0 40px 40px;
+}
+
+.z-try-dialog .z-embroidery {
+  margin-block: 30px;
+}
+
+.z-try-dialog .z-pad {
+  height: 230px;
+}
+
+@media (max-width: 860px) {
+  .z-try-dialog {
+    padding: 0 20px 24px;
   }
 }

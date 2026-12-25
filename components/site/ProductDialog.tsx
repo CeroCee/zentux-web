@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import type { CatalogItem } from "@/lib/catalog";
 import { DownloadButton } from "./Catalog";
+import { demos } from "./demos";
 
 export function ProductDialog({ item, onClose }: { item: CatalogItem | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -13,11 +14,13 @@ export function ProductDialog({ item, onClose }: { item: CatalogItem | null; onC
   }, [item]);
 
   if (!item) return null;
+  const demo = demos[item.id];
 
   return (
     <dialog
       ref={ref}
       className="z-dialog"
+      style={{ "--hilo": item.thread } as CSSProperties}
       aria-labelledby="detalle-titulo"
       onClose={onClose}
       onClick={(event) => {
@@ -50,6 +53,14 @@ export function ProductDialog({ item, onClose }: { item: CatalogItem | null; onC
           </div>
         </div>
       </div>
+      {demo && (
+        <div className="z-try z-try-dialog">
+          <div className="z-try-panel">
+            <h3>{demo.title}</h3>
+            {demo.element}
+          </div>
+        </div>
+      )}
     </dialog>
   );
 }

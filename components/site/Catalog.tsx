@@ -1,17 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { catalog, type CatalogItem } from "@/lib/catalog";
-import { ClickDemo } from "./ClickDemo";
-import { CursorDemo } from "./CursorDemo";
-import { MacroDemo } from "./MacroDemo";
-
-const demos: Partial<Record<CatalogItem["id"], { title: string; element: ReactNode }>> = {
-  v7: { title: "Pruébalo: cada clic es una puntada", element: <ClickDemo /> },
-  macro: { title: "Pruébalo: tú lo haces una vez y se repite solo", element: <MacroDemo /> },
-  cursor: { title: "Pruébalo: elige un cursor de ejemplo y muévelo por aquí", element: <CursorDemo /> },
-};
+import { demos } from "./demos";
 
 export function DownloadButton({ item }: { item: CatalogItem }) {
   if (!item.download) {

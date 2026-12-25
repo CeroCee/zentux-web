@@ -8,11 +8,13 @@ import { RewardsPanel } from "@/components/RewardsPanel";
 import { ProfileMenu } from "@/components/ProfileMenu";
 import { ProfilePanel } from "@/components/ProfilePanel";
 import { Catalog } from "@/components/site/Catalog";
+import { purchasesEnabled } from "@/components/AuthenticatedCheckoutLink";
 import { License } from "@/components/site/License";
+import { Shelf } from "@/components/site/Shelf";
 import { ProductDialog } from "@/components/site/ProductDialog";
 import { Thread } from "@/components/site/Thread";
 import { useTone } from "@/components/site/useTone";
-import { catalog, type CatalogItem } from "@/lib/catalog";
+import { pricingPlans, type CatalogItem } from "@/lib/catalog";
 
 const licenseApiBaseUrl = (
   process.env.NEXT_PUBLIC_LICENSE_API_URL ?? "https://zentuxlicenseserver2.onrender.com"
@@ -340,31 +342,32 @@ function HomePanel({ onProducts, onOpen }: { onProducts: () => void; onOpen: (it
     },
   ];
 
-  const v7 = catalog[0];
 
   return (
-    <div className="z-wrap z-threaded">
+    <div className="z-wrap z-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <Thread />
-      <section className="z-hero">
-        <div>
-          <h1>Hilamos fino para que juegues mejor</h1>
-          <p>Autoclicker, optimizador y cursores para Windows. Unos van con licencia y otros son gratis.</p>
-          <div className="z-actions">
-            <a className="z-button" href={v7.download ?? undefined}>
-              Descargar {v7.name}
-            </a>
-            <button type="button" className="z-link" onClick={onProducts}>
-              Ver todos los productos
-            </button>
-          </div>
-        </div>
-        <div className="z-spool" data-thread="#c4161c" data-thread-x="0.34" data-thread-y="0.78">
-          <Image src="/carrete.webp" alt="Carrete de hilo rojo con una aguja, el logo de Zentux" width={716} height={858} priority />
-        </div>
+      <div className="z-home-intro">
+        <h1>Programas para jugar mejor en Windows</h1>
+        <p>Tres con licencia y dos gratis. Toca uno para verlo y probarlo.</p>
+      </div>
+      <Shelf onOpen={onOpen} />
+      <section className="z-prices" aria-labelledby="precios">
+        <h2 id="precios">Una licencia para los tres</h2>
+        <ul>
+          {pricingPlans.map((plan) => (
+            <li key={plan.id}>
+              <strong>{plan.price}</strong> {plan.label}
+            </li>
+          ))}
+        </ul>
+        {purchasesEnabled ? (
+          <button type="button" className="z-link" onClick={onProducts}>
+            Comprar licencia
+          </button>
+        ) : (
+          <p className="z-note">Compras en pausa por ahora</p>
+        )}
       </section>
-      <Catalog onOpen={onOpen} />
-      <License />
     </div>
   );
 }
