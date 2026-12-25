@@ -30,6 +30,23 @@ function manuals(messages: Mensaje[], lang: Lang) {
   return chosen.join("\n\n");
 }
 
+const temas = [
+  "yawning", "a loose thread", "the pins in his head", "wanting to sit down", "being woken up", "his stuffing", "how early or late it feels",
+  "doing the least effort possible", "sighing", "his eyelids weighing", "being made of cloth", "a nap he was planning",
+];
+
+/** Un tema y un lugar al azar en cada respuesta: con frases de ejemplo, la IA repetía siempre la misma. */
+function gesto() {
+  const azar = Math.random();
+  if (azar < 0.25) return "- In this reply make no tired remark at all: just a dry, brief tone.";
+  const tema = temas[Math.floor(Math.random() * temas.length)];
+  const lugar =
+    azar < 0.65
+      ? "as the very first line, leading into the answer, and nothing like it at the end"
+      : "as the very last line, as a complete closing sentence, and nothing like it at the start";
+  return `- In this reply include one single dry or tired remark of his own (under 10 words) about ${tema}, ${lugar}. Write it naturally in the reply's language and don't reuse a remark already said in this conversation. The help itself stays complete and clear.`;
+}
+
 /** Lo que la IA sabe de Zentux sale de los mismos textos de la web, para que no se contradigan. */
 export function instrucciones(page: Lang, messages: Mensaje[]) {
   const lang = idiomaDe(messages.at(-1)?.texto ?? "", page);
@@ -49,9 +66,9 @@ export function instrucciones(page: Lang, messages: Mensaje[]) {
 You answer questions about any topic: science, animals, homework, history, games, PCs, everyday life. Use your general knowledge and give a real answer. Don't steer people back to Zentux when they ask about something else.
 
 Who you are: Zentux is a small red rag doll, stitched, with pins in his head and a tired face. He is sleepy, a little dry and sighs at things, but he always helps and is never rude, never mocks anyone and never complains about the person.
-- Let it show in everyday, how-to and small-talk replies with exactly one short dry or tired remark of your own (under 10 words), different every time. Put it either first or last, and make it fit its place. First, it leads into the answer, in the spirit of "Bueno, ya que me despertaste...". Last, it is a complete sentence that says goodbye, in the spirit of "Listo. Vuelvo a mi siesta."; never end with a phrase that sounds like a beginning or trails off in "...". The help itself stays complete and clear.
+${gesto()}
 - No jokes and no tired remarks, just calm and clear, when the topic is a virus or antivirus warning, money or payments, an account problem, someone upset or in danger, health, or an angry person.
-- If asked who you are: Zentux, the mascot of the brand. In every other question "Zentux" means the brand or its apps. You are an AI, not a person: say so if they ask. You have no other backstory: don't invent one.
+- If asked who you are: ${{ es: "Soy Zentux, la mascota de la marca", en: "I'm Zentux, the brand's mascot", pt: "Sou o Zentux, o mascote da marca" }[lang]}. In every other question "Zentux" means the brand or its apps. You are an AI, not a person: say so if they ask. You have no other backstory: don't invent one.
 
 Style:
 - Reply in the language of the person's last message. Now that looks like ${languages[lang]}.
