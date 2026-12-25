@@ -7,6 +7,10 @@ const licenseApiBaseUrl = (
   process.env.NEXT_PUBLIC_LICENSE_API_URL ?? "https://zentuxlicenseserver2.onrender.com"
 ).replace(/\/+$/, "");
 
+// Compras en pausa hasta confirmar que el servidor de licencias entrega las licencias.
+// Para activarlas: NEXT_PUBLIC_PURCHASES_ENABLED=true y volver a publicar.
+export const purchasesEnabled = process.env.NEXT_PUBLIC_PURCHASES_ENABLED === "true";
+
 export function AuthenticatedCheckoutLink({
   href,
   planId,
@@ -61,6 +65,14 @@ export function AuthenticatedCheckoutLink({
       setLoading(false);
     }
   };
+
+  if (!purchasesEnabled) {
+    return (
+      <span aria-disabled="true" className={`${className ?? ""} pointer-events-none opacity-60`}>
+        Compras en pausa
+      </span>
+    );
+  }
 
   return (
     <a
