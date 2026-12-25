@@ -6,7 +6,7 @@ export type Animo = "quieto" | "piensa" | "responde" | "falla";
 type Paso = [dibujo: number, ms: number];
 
 /** 20 dibujos, 5 por fila. Los ocho últimos miran alrededor, de arriba en el sentido del reloj. */
-const hoja = "/pespunte-2.webp";
+const hoja = "/pespunte-3.webp";
 const reposo = 0;
 const dormido = 1;
 const mirando = 12;
@@ -17,8 +17,18 @@ const falla: Paso[] = [[8, 900], [9, 2600], [8, 500]];
 /** Para quien pide menos movimiento: una sola postura por estado. */
 const fijo: Record<Animo, number> = { quieto: reposo, piensa: 5, responde: 6, falla: 9 };
 
-/** Vive encima de la caja: saluda, sigue el ratón y lo que escribes, piensa, responde y se desanima. */
-export function Pespunte({ animo, escrito, caja }: { animo: Animo; escrito: string; caja: RefObject<HTMLFormElement | null> }) {
+/** Recibe en la portada de Preguntas y luego se sienta junto a su respuesta: saluda, sigue el ratón y lo que escribes, piensa, responde y se desanima. */
+export function Pespunte({
+  animo,
+  escrito,
+  caja,
+  recibe = false,
+}: {
+  animo: Animo;
+  escrito: string;
+  caja: RefObject<HTMLFormElement | null>;
+  recibe?: boolean;
+}) {
   const cuerpo = useRef<HTMLButtonElement>(null);
   const antes = useRef<HTMLSpanElement>(null);
   const ahora = useRef<HTMLSpanElement>(null);
@@ -43,7 +53,7 @@ export function Pespunte({ animo, escrito, caja }: { animo: Animo; escrito: stri
     if (!r) return;
     const dx = x - (r.left + r.width / 2);
     const dy = y - (r.top + r.height * 0.42);
-    if (Math.hypot(dx, dy) < 46) {
+    if (Math.hypot(dx, dy) < r.width * 0.4) {
       meta.current = null;
       return;
     }
@@ -82,7 +92,7 @@ export function Pespunte({ animo, escrito, caja }: { animo: Animo; escrito: stri
     let reloj = 0;
     let vuelta = 0;
     let viendo: number | null = null;
-    cola.current = [...saluda];
+    cola.current = estado.current === "falla" ? [...falla] : recibe ? [...saluda] : [];
 
     const siguiente = (): Paso => {
       const paso = cola.current.shift();
@@ -123,7 +133,7 @@ export function Pespunte({ animo, escrito, caja }: { animo: Animo; escrito: stri
       window.removeEventListener("pointermove", alMover);
       despierta.current = () => {};
     };
-  }, [listo]);
+  }, [listo, recibe]);
 
   useEffect(() => {
     if (estado.current === animo) return;
@@ -142,7 +152,7 @@ export function Pespunte({ animo, escrito, caja }: { animo: Animo; escrito: stri
     <button
       ref={cuerpo}
       type="button"
-      className="z-pespunte"
+      className={recibe ? "z-pespunte z-pespunte-recibe" : "z-pespunte"}
       data-listo={listo || undefined}
       aria-label="Pespunte"
       onClick={() => {

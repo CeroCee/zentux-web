@@ -68,8 +68,7 @@ export function Preguntas() {
     const alert = page.querySelector(".z-ask-problem");
     const last = alert ?? page.querySelector(".z-chat")?.lastElementChild;
     if (!last) return;
-    const doll = page.querySelector(".z-pespunte")?.clientHeight ?? 0;
-    const hidden = last.getBoundingClientRect().bottom + 16 + doll - form.getBoundingClientRect().top;
+    const hidden = last.getBoundingClientRect().bottom + 24 - form.getBoundingClientRect().top;
     const question = [...page.querySelectorAll(".z-chat-person")].at(-1);
     const room = alert || !question ? hidden : question.getBoundingClientRect().top - 92;
     const move = Math.min(hidden, room);
@@ -125,17 +124,35 @@ export function Preguntas() {
   // Los dibujos salen una sola vez por conversación.
   const guideAt = messages.findIndex(({ de, texto }) => de === "persona" && needsInstallGuide(texto));
 
+  const inicio = messages.length === 0;
+  const pespunte = (
+    <Pespunte
+      recibe={inicio}
+      animo={busy ? (messages.at(-1)?.texto ? "responde" : "piensa") : problem ? "falla" : "quieto"}
+      escrito={busy ? "" : draft}
+      caja={formRef}
+    />
+  );
+
   return (
-    <div className="z-wrap z-page z-narrow">
+    <div className={`z-wrap z-page z-narrow ${inicio ? "z-ask-home" : "z-ask-chat"}`}>
+      {inicio && pespunte}
       <h1 className="z-title">{t.ask.title}</h1>
-      <p className="z-lead">{t.ask.soy}</p>
+      {inicio && <p className="z-lead">{t.ask.soy}</p>}
       {messages.length > 0 && (
         <div className="z-chat" role="log" aria-busy={busy}>
           {messages.map(({ de, texto }, i) => (
             <Fragment key={i}>
-              <p className={de === "persona" ? "z-chat-person" : "z-chat-ai"}>
-                {texto || <span className="z-chat-wait" role="status" aria-label={t.ask.thinking} />}
-              </p>
+              {de === "persona" ? (
+                <p className="z-chat-person">{texto}</p>
+              ) : (
+                <div className="z-chat-row">
+                  {i === messages.length - 1 && pespunte}
+                  <p className="z-chat-ai">
+                    {texto || <span className="z-chat-wait" role="status" aria-label={t.ask.thinking} />}
+                  </p>
+                </div>
+              )}
               {de === "ia" && texto && !(busy && i === messages.length - 1) && i === guideAt + 1 && (
                 <LangProvider lang={idiomaDe(messages[guideAt].texto, lang)}>
                   <ChatInstallGuide />
@@ -150,11 +167,6 @@ export function Preguntas() {
           {t.ask[problem]}
         </p>
       )}
-      <Pespunte
-        animo={busy ? (messages.at(-1)?.texto ? "responde" : "piensa") : problem ? "falla" : "quieto"}
-        escrito={busy ? "" : draft}
-        caja={formRef}
-      />
       <form className="z-ask" ref={formRef} onSubmit={submit}>
         <textarea
           rows={1}
