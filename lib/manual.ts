@@ -1,7 +1,7 @@
 import type { Lang } from "./idiomas";
 
 /**
- * Cómo se usan de verdad los programas, sacado de su código (v7 1.1.3 y Optimizer 1.0.81).
+ * Cómo se usan de verdad los programas, sacado de su código (v7 1.1.4 y Optimizer 1.0.81).
  * Si cambia una pantalla o un botón en una versión nueva, hay que cambiarlo también aquí.
  * Los nombres de los botones van en el idioma de quien pregunta; el resto, en inglés para la IA.
  */
@@ -22,12 +22,13 @@ Two places in the app:
 - ${settings}: click the word "Zentux" at the top center of the window. Esc goes back or closes.
 First steps: 1. Open v7 and press ${n("Entrar con Discord", "Sign in with Discord", "Entrar com o Discord")}; finish in the browser. You must be in the Zentux Discord. 2. Press M. 3. Set the speed, the mode and the key. 4. Go to the game and press the key.
 Controls:
-- ${n("Clics por segundo", "Clicks per second", "Cliques por segundo")}: type a number or use the arrows. From 1 to 250. Default 12. Always left click.
+- ${n("Clics por segundo", "Clicks per second", "Cliques por segundo")}: type a number or use the arrows. From 1 to 250. Default 12. Always left click. More clicks than the game has frames are wasted and lower its FPS.
 - Mode ${n("Mantener", "Hold", "Segurar")}: clicks while the key is held down. Mode ${n("Alternar", "Toggle", "Alternar")} (default): press once to start, again to stop.
 - ${n("Tecla para clicar", "Click key", "Tecla para clicar")}: default F6. ${change}, then press a key or mouse button. ${remove} leaves it with none.
 - ${n("Estado", "Status", "Estado")}: the main switch that turns the autoclicker on or off. It can have its own key (keyboard or side mouse button), different from the click key; none by default.
 It never clicks while the Zentux window is in front: that's normal, switch to the game.
 ${settings} > ${n("Clics", "Clicks", "Cliques")}:
+- ${n("Velocidad inteligente", "Smart speed", "Velocidade inteligente")}: best answer for "faster without losing FPS". Turn it on and choose the FPS you play at (60, 120, 144 or 240). Zentux uses half that many clicks per second, the most a game can notice, and hides the badge while clicking. Typing another speed turns it off. Many weapons have their own fire rate: no autoclicker can beat it.
 - ${n("Movimiento del ratón", "Mouse movement", "Movimento do mouse")}: moves the mouse side to side while clicking. Distance 5 to 160, smoothness 1 to 10.
 - ${n("Desatascar el arma", "Unjam the gun", "Destravar a arma")}: for South Bronx, also presses F while clicking.
 ${settings} > ${games}:
