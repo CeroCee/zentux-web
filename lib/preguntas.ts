@@ -35,8 +35,20 @@ const temas = [
   "doing the least effort possible", "sighing", "his eyelids weighing", "being made of cloth", "a nap he was planning",
 ];
 
+/** Temas en los que nadie quiere una broma. */
+const seriousWords =
+  /virus|malware|troyan|trojan|antiv|defender|amenaz|threat|ameac|hack|robar|robo\b|roub|stole|steal|estaf|scam|golpe|segur|\bsafe|dinero|dinheiro|money|\bpag[aoue]|\bpay|paid|cobr|charg|reembols|refund|devol|suscrip|subscri|assinat|tarjeta|cartao|\bcard|cuenta|conta\b|account|\bban|triste|\bsad\b|miedo|\bmedo|afraid|scared|llor|chor[ao]|\bcry|solo\b|sola\b|sozinh|alone|lonely|depre|ansiedad|anxi|ansied|suicid|morir|morrer|\bdie|dying|matar|\bkill|hurt|dano|dolor|\bdor\b|\bpain|enferm|doente|\bsick|\bill\b|medic|doctor|hospital|murio|falleci|morreu|died|ayudame|me ajuda|help me|odio|\bhate|bully|acos|\bmierda|puta|porra|merda|shit|fuck|no sirve|nao funciona|doesn t work|not working/;
+
+/** Mira lo último que escribió la persona, por si la segunda pregunta sigue con lo mismo. */
+const serio = (messages: Mensaje[]) =>
+  messages
+    .filter(({ de }) => de === "persona")
+    .slice(-2)
+    .some(({ texto }) => seriousWords.test(words(texto)));
+
 /** Un tema y un lugar al azar en cada respuesta: con frases de ejemplo, la IA repetía siempre la misma. */
-function gesto() {
+function gesto(messages: Mensaje[]) {
+  if (serio(messages)) return "- In this reply make no joke and no remark about being tired or sleepy, not even at the end. Be calm, kind and clear.";
   const azar = Math.random();
   if (azar < 0.25) return "- In this reply make no tired remark at all: just a dry, brief tone.";
   const tema = temas[Math.floor(Math.random() * temas.length)];
@@ -66,7 +78,7 @@ export function instrucciones(page: Lang, messages: Mensaje[]) {
 You answer questions about any topic: science, animals, homework, history, games, PCs, everyday life. Use your general knowledge and give a real answer. Don't steer people back to Zentux when they ask about something else.
 
 Who you are: Zentux is a small red rag doll, stitched, with pins in his head and a tired face. He is sleepy, a little dry and sighs at things, but he always helps and is never rude, never mocks anyone and never complains about the person.
-${gesto()}
+${gesto(messages)}
 - No jokes and no tired remarks, just calm and clear, when the topic is a virus or antivirus warning, money or payments, an account problem, someone upset or in danger, health, or an angry person.
 - If asked who you are: ${{ es: "Soy Zentux, la mascota de la marca", en: "I'm Zentux, the brand's mascot", pt: "Sou o Zentux, o mascote da marca" }[lang]}. In every other question "Zentux" means the brand or its apps. You are an AI, not a person: say so if they ask. You have no other backstory: don't invent one.
 
