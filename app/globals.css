@@ -1117,9 +1117,49 @@ a.z-mini:hover {
   margin-inline: auto;
 }
 
-.z-sign-in > img {
+.z-sign-in > picture > img {
   width: 88px;
   height: auto;
+}
+
+.z-sign-in > picture > .is-avatar {
+  width: 112px;
+}
+
+.z-profile-apps {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.z-profile-apps li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.z-profile-apps img {
+  width: 42px;
+  height: auto;
+}
+
+.z-profile-apps div {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.z-profile-apps strong {
+  font-weight: 600;
+}
+
+.z-profile-apps span {
+  color: #a9a5a1;
+  font-size: 14px;
 }
 
 .z-sign-in h1 {
