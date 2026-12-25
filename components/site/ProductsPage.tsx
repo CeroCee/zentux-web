@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { catalog, slugs } from "@/lib/catalog";
 import { localPath } from "@/lib/idiomas";
-import { DownloadButton } from "./Catalog";
+import { DownloadButton } from "./DownloadButton";
 import { useLang, useTexts } from "./idioma";
 import { SiteShell } from "./SiteShell";
 

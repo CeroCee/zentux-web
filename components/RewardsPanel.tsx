@@ -287,7 +287,7 @@ function SuccessCard({ reward }: { reward: RewardStatus | null }) {
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <a
-          href="/?tab=products"
+          href="/products"
           className="rounded-2xl bg-[#f2f0eb] px-5 py-4 text-sm font-semibold text-black"
         >
           Abrir Zentux

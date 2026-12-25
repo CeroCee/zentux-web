@@ -231,9 +231,6 @@ a.z-button-quiet:hover {
 }
 
 /* Portada */
-.z-threaded {
-  position: relative;
-}
 
 .z-thread {
   position: absolute;
@@ -373,18 +370,12 @@ a.z-mini:hover {
   height: auto;
 }
 
-.z-catalog > :nth-child(even) .z-item-box {
-  order: 2;
-}
 
 .z-item-text {
   position: relative;
   max-width: 440px;
 }
 
-.z-catalog > :nth-child(even) .z-item-text {
-  justify-self: end;
-}
 
 .z-item h2 {
   font-size: clamp(40px, 5.6vw, 76px);
@@ -956,13 +947,8 @@ a.z-mini:hover {
     justify-self: start;
   }
 
-  .z-catalog > :nth-child(even) .z-item-box {
-    order: 0;
-    justify-self: end;
-  }
 
-  .z-item .z-item-text,
-  .z-catalog > :nth-child(even) .z-item-text {
+  .z-item .z-item-text {
     justify-self: start;
     padding: 4px 0;
     background: var(--fondo);
@@ -997,16 +983,7 @@ a.z-mini:hover {
 }
 
 /* Páginas con dirección propia */
-.z-shell-nav {
-  display: flex;
-  gap: 24px;
-  color: var(--gris);
-  font-size: 15px;
-}
 
-.z-shell-nav a:hover {
-  color: var(--hueso);
-}
 
 .z-item-page {
   padding-block: 0;
@@ -1037,9 +1014,17 @@ a.z-mini:hover {
   margin-top: 56px;
 }
 
+.z-shelf li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .z-shelf img {
   width: 190px;
-  height: auto;
+  height: 258px;
+  object-fit: contain;
+  object-position: left bottom;
 }
 
 .z-shelf h2 {
@@ -1049,6 +1034,7 @@ a.z-mini:hover {
 }
 
 .z-shelf p {
+  flex: 1;
   margin: 8px 0 20px;
   color: #cfccc8;
 }
