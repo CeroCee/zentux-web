@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { catalog, type CatalogItem } from "@/lib/catalog";
+import { useTexts } from "./idioma";
 
 type Line = { width: number; height: number; d: string; end: { x: number; y: number; angle: number }; stops: { at: number; color: string }[]; vertical: boolean };
 
 /** Los cinco programas a la vista, unidos por el hilo que sale del carrete. */
 export function Shelf({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
+  const t = useTexts();
   const hostRef = useRef<HTMLDivElement>(null);
   const [line, setLine] = useState<Line | null>(null);
 
@@ -76,15 +78,15 @@ export function Shelf({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
               <Image data-knot={item.thread} src={item.box} alt="" width={672} height={900} priority />
               <span>
                 <strong>{item.name.replace("Zentux ", "")}</strong>
-                <span>{item.short}</span>
+                <span>{t.catalog[item.id].short}</span>
               </span>
             </button>
             {item.download ? (
-              <a className="z-mini" href={item.download} aria-label={`Descargar ${item.name}`}>
-                Descargar
+              <a className="z-mini" href={item.download} aria-label={`${t.download} ${item.name}`}>
+                {t.download}
               </a>
             ) : (
-              <span className="z-mini z-mini-off">Próximamente</span>
+              <span className="z-mini z-mini-off">{t.soon}</span>
             )}
           </li>
         ))}
