@@ -36,8 +36,8 @@ export const catalog: CatalogItem[] = [
       "Perfiles que puedes exportar, importar y compartir.",
     ],
     discord: true,
-    version: "1.0.90",
-    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.90/Zentux.v7.exe",
+    version: "1.0.91",
+    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.91/Zentux.v7.exe",
   },
   {
     id: "optimizer",
