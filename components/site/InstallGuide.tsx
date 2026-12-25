@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { useTexts } from "./idioma";
+import { localPath } from "@/lib/idiomas";
+import { useLang, useTexts } from "./idioma";
 
 /** Cuatro dibujos con lo que se ve en la pantalla; el botón que hay que tocar va marcado. */
 export function InstallGuide({ small }: { small?: boolean }) {
@@ -52,5 +54,21 @@ export function InstallGuide({ small }: { small?: boolean }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Versión corta para el chat, con lo que hay que hacer si el aviso habla de un virus. */
+export function ChatInstallGuide() {
+  const lang = useLang();
+  const { install: t } = useTexts();
+  return (
+    <div className="z-chat-guide">
+      <InstallGuide small />
+      <h3>{t.virus}</h3>
+      <p>{t.virusText}</p>
+      <Link className="z-link" href={localPath(lang, "/instalar")}>
+        {t.full}
+      </Link>
+    </div>
   );
 }

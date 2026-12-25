@@ -18,10 +18,10 @@ const generalWords =
   /cuenta|conta\b|account|sesion|sessao|entrar|entro\b|\bsign|login|log in|discord|actualiz|atualiz|update|version|desinstal|uninstall|borr|delete|remov|requisit|requirement|windows|\bmac\b|linux|celular|movil|phone|android|iphone|gratis|free|cuest|custa|cost|preci|preco|price|gratuit|pag[oau]|\bpay|licen|suscrip|subscri|assinat|cobr|charg|reembols|refund|devol|diner|money|\bban|permit|allow|creador|criador|dueno|dono|owner|equipo|equipe|team|contact|ayuda|ajuda|help|soporte|support|suporte|idioma|language|cual|which|qual|diferen|\bv ?6\b|cursor|macro|privac|datos|dados|\bdata\b|error|erro\b|abr[eio]|\bopen|cierra|fecha|crash|youtube|tiktok|instagram|roblox|juego|jogo|game/;
 
 /** Los manuales son largos: solo van los que pueden hacer falta en esta conversación. */
-function manuals(conversation: string, lang: Lang) {
-  const clean = words(conversation);
+function manuals(messages: Mensaje[], lang: Lang) {
+  const clean = words(messages.map(({ texto }) => texto).join("\n"));
   const chosen = [
-    needsInstallGuide(conversation) && manualInstalar(lang),
+    messages.some(({ de, texto }) => de === "persona" && needsInstallGuide(texto)) && manualInstalar(lang),
     v7Words.test(clean) && manualV7(lang),
     optimizerWords.test(clean) && manualOptimizer(lang),
     generalWords.test(clean) && manualGeneral(lang),
@@ -33,7 +33,7 @@ function manuals(conversation: string, lang: Lang) {
 /** Lo que la IA sabe de Zentux sale de los mismos textos de la web, para que no se contradigan. */
 export function instrucciones(page: Lang, messages: Mensaje[]) {
   const lang = idiomaDe(messages.at(-1)?.texto ?? "", page);
-  const manual = manuals(messages.map(({ texto }) => texto).join("\n"), lang);
+  const manual = manuals(messages, lang);
   const t = texts[lang];
   const apps = catalog
     .map((item) => {
