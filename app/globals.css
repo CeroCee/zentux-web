@@ -892,13 +892,14 @@ a.z-mini:hover {
   }
 }
 
-/* Pespunte se sienta en el borde de la caja. Hoja de 8 por 8 dibujos. */
+/* Pespunte se sienta en el borde de la caja. Hoja de 5 por 4 dibujos. */
 .z-pespunte {
   display: block;
-  width: 110px;
-  height: 140px;
-  margin: 20px 22px -2px auto;
-  background: url("/pespunte.webp") 0 0 / 800% 800% no-repeat;
+  position: relative;
+  width: 112px;
+  height: 134px;
+  margin: 24px 22px -1px auto;
+  transform-origin: bottom;
   opacity: 0;
   cursor: pointer;
   transition: opacity 0.3s ease;
@@ -907,6 +908,20 @@ a.z-mini:hover {
 
 .z-pespunte[data-listo] {
   opacity: 1;
+}
+
+.z-pespunte span {
+  position: absolute;
+  inset: 0;
+  background: url("/pespunte-2.webp") 0 0 / 500% 400% no-repeat;
+  transform-origin: bottom;
+  animation: z-respira 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes z-respira {
+  to {
+    transform: scale(0.994, 1.016);
+  }
 }
 
 .z-pespunte + .z-ask {
@@ -1396,6 +1411,10 @@ a.z-mini:hover {
   }
 
   .z-embroidery .is-sewn {
+    animation: none;
+  }
+
+  .z-pespunte span {
     animation: none;
   }
 }
