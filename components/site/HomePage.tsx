@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import TeamShowcase from "@/components/TeamShowcase";
 import { AccountLink } from "@/components/site/AccountLink";
+import { LanguagePicker, useLang, useTexts } from "@/components/site/idioma";
+import { localPath } from "@/lib/idiomas";
 import { Catalog } from "@/components/site/Catalog";
 import { Shelf } from "@/components/site/Shelf";
 import { ProductDialog } from "@/components/site/ProductDialog";
@@ -18,36 +20,14 @@ const discordUrl = "https://discord.gg/KEWZHDQq6X";
 type Tab = "Home" | "Products" | "FAQ" | "Meet The Team";
 type LegalPanel = "privacy" | "terms";
 
-const navigation: { tab: Tab; label: string }[] = [
-  { tab: "Products", label: "Productos" },
-  { tab: "FAQ", label: "Preguntas" },
-  { tab: "Meet The Team", label: "Equipo" },
+const navigation: { tab: Tab; label: "products" | "questions" | "team" }[] = [
+  { tab: "Products", label: "products" },
+  { tab: "FAQ", label: "questions" },
+  { tab: "Meet The Team", label: "team" },
 ];
 
-const questions = [
-  {
-    q: "¿Zentux es gratis?",
-    a: "Sí, todos los programas. No hay licencias ni pagos.",
-  },
-  {
-    q: "¿Qué necesito para abrir v7 y Optimizer Pro?",
-    a: "Estar en el Discord de Zentux, que también es gratis. La primera vez, el programa abre esta página, entras con tu cuenta de Discord y listo. Zentux v6 y Cursor no piden cuenta.",
-  },
-  {
-    q: "Tenía una licencia de pago, ¿qué hago?",
-    a: "Ya no la necesitas. Si todavía te llega algún cobro, escríbenos por Discord para cancelarlo.",
-  },
-  {
-    q: "¿Zentux siempre sube los FPS?",
-    a: "No. Ninguna herramienta puede garantizarlo en todos los juegos. Zentux ayuda a preparar el equipo y a reducir lo que le quita recursos.",
-  },
-  {
-    q: "¿Dónde pido ayuda?",
-    a: "En nuestro Discord. Ahí te ayudamos con la instalación y cualquier problema con los programas.",
-  },
-];
-
-export default function Home() {
+export function HomePage() {
+  const t = useTexts();
   const [activeTab, setActiveTab] = useState<Tab>("Home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [legalPanel, setLegalPanel] = useState<LegalPanel | null>(null);
@@ -77,7 +57,7 @@ export default function Home() {
             <Image src="/carrete.webp" alt="" width={26} height={31} priority />
             Zentux
           </button>
-          <nav className={menuOpen ? "z-nav is-open" : "z-nav"} aria-label="Principal" id="menu">
+          <nav className={menuOpen ? "z-nav is-open" : "z-nav"} aria-label={t.mainNav} id="menu">
             {navigation.map(({ tab, label }) => (
               <button
                 key={tab}
@@ -85,14 +65,15 @@ export default function Home() {
                 aria-current={activeTab === tab ? "page" : undefined}
                 onClick={() => selectTab(tab)}
               >
-                {label}
+                {t[label]}
               </button>
             ))}
             <a href={supportUrl} target="_blank" rel="noreferrer">
-              Ayuda
+              {t.help}
             </a>
           </nav>
           <div className="z-header-end">
+            <LanguagePicker />
             <AccountLink />
             <button
               type="button"
@@ -101,7 +82,7 @@ export default function Home() {
               aria-controls="menu"
               onClick={() => setMenuOpen((open) => !open)}
             >
-              {menuOpen ? "Cerrar" : "Menú"}
+              {menuOpen ? t.close : t.menu}
             </button>
           </div>
         </div>
@@ -110,7 +91,7 @@ export default function Home() {
       {activeTab === "Home" && <HomePanel onOpen={setOpenItem} />}
       {activeTab === "Products" && (
         <div className="z-wrap z-page">
-          <h1 className="z-title">Productos</h1>
+          <h1 className="z-title">{t.products}</h1>
           <div className="z-threaded">
             <Thread />
             <Catalog onOpen={setOpenItem} />
@@ -132,6 +113,8 @@ export default function Home() {
 }
 
 function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
+  const t = useTexts();
+  const lang = useLang();
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -153,7 +136,7 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
       name: "Zentux v7",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Windows",
-      url: "https://zentux.gg/products/zentux-v7",
+      url: `https://zentux.gg${localPath(lang, "/products/zentux-v7")}`,
     },
     {
       "@context": "https://schema.org",
@@ -161,7 +144,7 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
       name: "Zentux Optimizer",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Windows",
-      url: "https://zentux.gg/products/zentux-optimizer",
+      url: `https://zentux.gg${localPath(lang, "/products/zentux-optimizer")}`,
     },
     {
       "@context": "https://schema.org",
@@ -169,7 +152,7 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
       name: "Zentux Recorder",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Windows",
-      url: "https://zentux.gg/products/zentux-recorder",
+      url: `https://zentux.gg${localPath(lang, "/products/zentux-recorder")}`,
     },
   ];
 
@@ -178,8 +161,8 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
     <div className="z-wrap z-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div className="z-home-intro">
-        <h1>Programas gratis para jugar mejor en Windows</h1>
-        <p>Toca uno para verlo y probarlo.</p>
+        <h1>{t.homeTitle}</h1>
+        <p>{t.homeText}</p>
       </div>
       <Shelf onOpen={onOpen} />
     </div>
@@ -187,11 +170,12 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
 }
 
 function FaqPanel() {
+  const t = useTexts();
   return (
     <div className="z-wrap z-page z-narrow">
-      <h1 className="z-title">Preguntas frecuentes</h1>
+      <h1 className="z-title">{t.faqTitle}</h1>
       <div className="z-faq">
-        {questions.map(({ q, a }) => (
+        {t.faq.map(({ q, a }) => (
           <details key={q}>
             <summary>{q}</summary>
             <p>{a}</p>
@@ -209,26 +193,25 @@ function Footer({
   selectTab: (tab: Tab) => void;
   onOpenLegal: (panel: LegalPanel) => void;
 }) {
+  const t = useTexts();
   return (
     <footer className="z-footer">
       <div className="z-wrap z-footer-row">
         <div>
           <strong>Zentux</strong>
-          <p>
-            Marca independiente de programas para Windows. No está afiliada a Microsoft, Roblox, Intel, AMD ni NVIDIA.
-          </p>
+          <p>{t.footer}</p>
         </div>
         <div>
-          <button type="button" onClick={() => selectTab("Products")}>Productos</button>
-          <button type="button" onClick={() => selectTab("FAQ")}>Preguntas</button>
-          <a href={supportUrl} target="_blank" rel="noreferrer">Ayuda</a>
+          <button type="button" onClick={() => selectTab("Products")}>{t.products}</button>
+          <button type="button" onClick={() => selectTab("FAQ")}>{t.questions}</button>
+          <a href={supportUrl} target="_blank" rel="noreferrer">{t.help}</a>
           <a href={discordUrl} target="_blank" rel="noreferrer">
             Discord
           </a>
         </div>
         <div>
-          <button type="button" onClick={() => onOpenLegal("terms")}>Términos</button>
-          <button type="button" onClick={() => onOpenLegal("privacy")}>Privacidad</button>
+          <button type="button" onClick={() => onOpenLegal("terms")}>{t.terms}</button>
+          <button type="button" onClick={() => onOpenLegal("privacy")}>{t.privacy}</button>
         </div>
       </div>
       <p className="z-wrap z-copyright">© 2026 Zentux</p>
@@ -243,11 +226,12 @@ function LegalModal({
   activePanel: LegalPanel | null;
   onClose: () => void;
 }) {
+  const t = useTexts();
   if (!activePanel) {
     return null;
   }
 
-  const legalTitle = activePanel === "privacy" ? "Privacidad" : "Términos";
+  const legalTitle = activePanel === "privacy" ? t.privacy : t.terms;
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 px-4 py-6">
@@ -263,13 +247,16 @@ function LegalModal({
             onClick={onClose}
             className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white transition hover:bg-white hover:text-black"
           >
-            Cerrar
+            {t.close}
           </button>
         </div>
 
         <div className="max-h-[65vh] overflow-y-auto px-6 py-6 sm:px-8">
-          {activePanel === "privacy" && <PrivacyPolicyText />}
-          {activePanel === "terms" && <TermsOfServiceText />}
+          {(activePanel === "privacy" ? t.privacyText : t.termsText).map(({ title, text }) => (
+            <LegalSection key={title} title={title}>
+              <p>{text}</p>
+            </LegalSection>
+          ))}
         </div>
       </section>
     </div>
@@ -290,44 +277,5 @@ function LegalSection({
         {children}
       </div>
     </section>
-  );
-}
-
-function TermsOfServiceText() {
-  return (
-    <>
-      <LegalSection title="Uso gratuito">
-        <p>Los programas de Zentux son gratis. No necesitas licencia ni pago. Para usar Zentux v7 y Optimizer Pro tienes que iniciar sesión con Discord y ser miembro del servidor de Zentux. Podemos dejar de ofrecer o desactivar un programa en cualquier momento.</p>
-      </LegalSection>
-      <LegalSection title="Resultados">
-        <p>Los resultados cambian según el equipo, el juego, los drivers y la versión de Windows. Zentux no garantiza un aumento concreto de FPS ni un resultado en el juego.</p>
-      </LegalSection>
-      <LegalSection title="Uso responsable">
-        <p>No uses Zentux para dañar equipos, saltarte medidas de seguridad, atacar servicios o incumplir las normas de otros. Algunos juegos no permiten autoclickers ni macros: revisa sus reglas antes de usarlos.</p>
-      </LegalSection>
-      <LegalSection title="Ayuda">
-        <p>Te ayudamos por los enlaces oficiales de esta página. El tiempo de respuesta puede variar.</p>
-      </LegalSection>
-    </>
-  );
-}
-
-function PrivacyPolicyText() {
-  return (
-    <>
-      <LegalSection title="Entrar con Discord">
-        <p>
-          Al entrar con Discord recibimos tu ID, tu nombre, tu foto y tus datos de miembro en el servidor de Zentux, solo para
-          comprobar que estás en él. No vemos tu contraseña, tu correo ni tus otros servidores, y no guardamos esos datos en
-          una base de datos: tu ID, nombre y foto quedan en una sesión de 30 días en tu navegador y en el programa.
-        </p>
-      </LegalSection>
-      <LegalSection title="Servicios que usamos">
-        <p>La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva y si el programa sigue disponible.</p>
-      </LegalSection>
-      <LegalSection title="Si antes compraste una licencia">
-        <p>Los pagos los procesaron Stripe o PayPal, y ellos conservan el registro. Zentux no guarda los datos completos de tu tarjeta. Si tienes dudas sobre un cobro, escríbenos.</p>
-      </LegalSection>
-    </>
   );
 }

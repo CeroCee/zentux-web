@@ -1,15 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isLang, localPath, type Lang } from "@/lib/idiomas";
 import { appCallback, open, seal, sessionSeconds, signInWithDiscord, siteOrigin } from "@/lib/acceso";
 
 export const dynamic = "force-dynamic";
 
-type State = { nonce: string; app?: string; challenge?: string };
+type State = { nonce: string; idioma?: Lang; app?: string; challenge?: string };
 
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const state = open<State>("estado", params.get("state"));
   const page = (estado: string) => {
-    const url = new URL("/entrar", siteOrigin);
+    const url = new URL(localPath(isLang(state?.idioma) ? state.idioma : "es", "/entrar"), siteOrigin);
     url.searchParams.set("estado", estado);
     if (state?.app && state.challenge) {
       url.searchParams.set("app", state.app);

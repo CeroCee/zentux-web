@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isLang, localPath } from "@/lib/idiomas";
 import { authorizeUrl, clientId, clientSecret, isApp, isChallenge, randomId, redirectUri, seal, siteOrigin } from "@/lib/acceso";
 
 export const dynamic = "force-dynamic";
@@ -7,9 +8,11 @@ export const dynamic = "force-dynamic";
 export function GET(request: NextRequest) {
   const app = request.nextUrl.searchParams.get("app") ?? "";
   const challenge = request.nextUrl.searchParams.get("reto") ?? "";
+  const lang = request.nextUrl.searchParams.get("idioma");
+  const idioma = isLang(lang) ? lang : undefined;
   const fromApp = Boolean(app || challenge);
   if (!clientSecret() || (fromApp && !(isApp(app) && isChallenge(challenge)))) {
-    return NextResponse.redirect(`${siteOrigin}/entrar?estado=error`);
+    return NextResponse.redirect(`${siteOrigin}${localPath(idioma ?? "es", "/entrar")}?estado=error`);
   }
 
   const nonce = randomId();
@@ -21,7 +24,7 @@ export function GET(request: NextRequest) {
     scope: "identify guilds.members.read",
     // "consent" muestra la pantalla de Discord, donde se puede cambiar de cuenta.
     prompt: request.nextUrl.searchParams.has("cambiar") ? "consent" : "none",
-    state: seal("estado", { nonce, ...(fromApp ? { app, challenge } : {}) }, 600),
+    state: seal("estado", { nonce, idioma, ...(fromApp ? { app, challenge } : {}) }, 600),
   }).toString();
 
   const response = NextResponse.redirect(url);

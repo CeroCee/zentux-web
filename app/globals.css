@@ -131,6 +131,42 @@ body {
   margin-left: auto;
 }
 
+/* Idioma: se ve el código y el toque abre la lista del sistema */
+.z-lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
+  color: var(--gris);
+  font-size: 15px;
+}
+
+.z-lang:hover,
+.z-lang:focus-within {
+  color: var(--hueso);
+}
+
+.z-lang:focus-within {
+  outline: 2px solid var(--hueso);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.z-lang select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.z-lang option {
+  color: #111;
+  background: #fff;
+}
+
 .z-menu-button {
   display: none;
   font-size: 15px;

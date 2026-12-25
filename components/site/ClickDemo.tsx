@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTexts } from "./idioma";
 
 // Trazos de la palabra ZENTUX en una cuadrícula de 60 x 100 por letra.
 const letters: [number, number][][][] = [
@@ -41,6 +42,7 @@ const stitches = buildStitches();
 
 /** Autoclicker de muestra: cada clic da una puntada hasta bordar el nombre. */
 export function ClickDemo() {
+  const t = useTexts().click;
   const [mode, setMode] = useState<"hold" | "toggle">("hold");
   const [speed, setSpeed] = useState(16);
   const [running, setRunning] = useState(false);
@@ -85,11 +87,11 @@ export function ClickDemo() {
     if (mode === "hold") setRunning(false);
   };
 
-  const label = done ? "Volver a empezar" : mode === "hold" ? "Mantén pulsado" : active ? "Parar" : "Pulsa una vez";
+  const label = done ? t.restart : mode === "hold" ? t.hold : active ? t.stop : t.once;
 
   return (
     <div className="z-demo">
-      <svg className="z-embroidery" viewBox="0 0 548 124" role="img" aria-label={`${clicks} de ${stitches.length} puntadas bordadas`}>
+      <svg className="z-embroidery" viewBox="0 0 548 124" role="img" aria-label={t.stitches(clicks, stitches.length)}>
         {stitches.map((stitch, i) => (
           <line key={i} {...stitch} className={i < clicks ? "is-sewn" : undefined} />
         ))}
@@ -120,7 +122,7 @@ export function ClickDemo() {
           {label}
         </button>
         <fieldset className="z-segment">
-          <legend className="sr-only">Modo</legend>
+          <legend className="sr-only">{t.mode}</legend>
           {(["hold", "toggle"] as const).map((value) => (
             <label key={value}>
               <input
@@ -132,15 +134,15 @@ export function ClickDemo() {
                   setRunning(false);
                 }}
               />
-              <span>{value === "hold" ? "Mantener" : "Alternar"}</span>
+              <span>{value === "hold" ? t.holdMode : t.toggleMode}</span>
             </label>
           ))}
         </fieldset>
         <label className="z-range">
-          <span>{speed} clics por segundo</span>
+          <span>{t.speed(speed)}</span>
           <input type="range" min={4} max={40} value={speed} onChange={(event) => setSpeed(Number(event.target.value))} />
         </label>
-        <output className="z-count">{clicks} clics</output>
+        <output className="z-count">{t.count(clicks)}</output>
       </div>
     </div>
   );

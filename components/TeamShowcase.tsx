@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useTexts } from "@/components/site/idioma";
+import type { Texts } from "@/lib/textos";
 
 type SocialLink = {
   label: string;
@@ -9,9 +11,8 @@ type SocialLink = {
 };
 
 type TeamMember = {
-  name: string;
-  role: string;
-  bio: string;
+  name: keyof Texts["bios"];
+  role: keyof Texts["roles"];
   image: string;
   socials: SocialLink[];
 };
@@ -20,16 +21,14 @@ const sharedLinks = {
   discord: "https://discord.gg/KEWZHDQq6X",
 };
 
-const teamGroups: { title: string; members: TeamMember[] }[] = [
+const teamGroups: { title: keyof Texts["groups"]; members: TeamMember[] }[] = [
   {
-    title: "Dirección",
+    title: "direction",
     members: [
       {
         name: "CeroCee",
-        role: "Director",
+        role: "director",
         image: "/team-cerocee.webp",
-        bio:
-          "Decide el rumbo de Zentux y de cada programa. Convierte lo que pide la comunidad en prioridades y da el visto bueno a cada versión.",
         socials: [
           { label: "YouTube", href: "https://www.youtube.com/@CeroCee", icon: "/social-yt.webp" },
           { label: "TikTok", href: "https://www.tiktok.com/@cero_cee", icon: "/social-tt.webp" },
@@ -48,10 +47,8 @@ const teamGroups: { title: string; members: TeamMember[] }[] = [
       },
       {
         name: "BeltranCee",
-        role: "Director",
+        role: "director",
         image: "/team-polocee.png",
-        bio:
-          "Organiza el trabajo del equipo, ayuda a definir las prioridades y cuida el crecimiento de Zentux a largo plazo.",
         socials: [
           {
             label: "Roblox",
@@ -63,14 +60,12 @@ const teamGroups: { title: string; members: TeamMember[] }[] = [
     ],
   },
   {
-    title: "Moderación",
+    title: "moderation",
     members: [
       {
         name: "DorixmCee",
-        role: "Moderador principal",
+        role: "headModerator",
         image: "/team-dorixm-head-moderator.webp",
-        bio:
-          "Coordina a los moderadores, ayuda a los clientes y lleva las opiniones de la comunidad al equipo.",
         socials: [
           {
             label: "TikTok",
@@ -84,24 +79,25 @@ const teamGroups: { title: string; members: TeamMember[] }[] = [
 ];
 
 export default function TeamShowcase() {
+  const t = useTexts();
   return (
     <>
-      <h1 className="z-title">Equipo</h1>
+      <h1 className="z-title">{t.team}</h1>
       {teamGroups.map((group) => (
         <section key={group.title} className="z-team">
-          <h2>{group.title}</h2>
+          <h2>{t.groups[group.title]}</h2>
           <div>
             {group.members.map((member) => (
               <article key={member.name}>
                 <Image src={member.image} alt="" width={88} height={88} />
                 <div>
                   <h3>{member.name}</h3>
-                  <p className="z-note">{member.role}</p>
-                  <p>{member.bio}</p>
+                  <p className="z-note">{t.roles[member.role]}</p>
+                  <p>{t.bios[member.name]}</p>
                   <ul>
                     {member.socials.map((social) => (
                       <li key={social.label}>
-                        <a href={social.href} target="_blank" rel="noreferrer" aria-label={`${member.name} en ${social.label}`}>
+                        <a href={social.href} target="_blank" rel="noreferrer" aria-label={t.personOn(member.name, social.label)}>
                           <Image src={social.icon} alt="" width={26} height={26} />
                         </a>
                       </li>

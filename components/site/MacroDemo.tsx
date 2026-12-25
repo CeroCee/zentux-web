@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTexts } from "./idioma";
 
 type Sample = { x: number; y: number; t: number };
 const REPEATS = 3;
@@ -21,6 +22,7 @@ const toPath = (samples: Sample[]) => samples.map((s, i) => `${i ? "L" : "M"}${s
 
 /** Macro de muestra: graba el trazo con sus tiempos y lo repite. */
 export function MacroDemo() {
+  const t = useTexts().macro;
   const padRef = useRef<SVGSVGElement>(null);
   const samples = useRef<Sample[]>([]);
   const frame = useRef(0);
@@ -84,10 +86,10 @@ export function MacroDemo() {
   };
 
   const status = {
-    idle: "Dibuja en el recuadro y suelta",
-    recording: "Grabando",
-    playing: `Repitiendo ${round} de ${REPEATS}`,
-    done: "Listo. Dibuja otra cosa cuando quieras",
+    idle: t.idle,
+    recording: t.recording,
+    playing: t.playing(round, REPEATS),
+    done: t.done,
   }[phase];
 
   return (
@@ -136,7 +138,7 @@ export function MacroDemo() {
             play(samples.current);
           }}
         >
-          Ver un ejemplo
+          {t.example}
         </button>
       </div>
     </div>

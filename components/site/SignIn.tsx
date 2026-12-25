@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useSyncExternalStore } from "react";
 import { catalog } from "@/lib/catalog";
 import { DownloadButton } from "./Catalog";
+import { useLang, useTexts } from "./idioma";
 import { useAccount } from "./useAccount";
 
 const inviteUrl = "https://discord.gg/KEWZHDQq6X";
@@ -12,6 +13,8 @@ const noChanges = () => () => {};
 
 export function SignIn() {
   const { account, signOut } = useAccount();
+  const lang = useLang();
+  const a = useTexts().account;
   // La página se genera una sola vez para todos: la dirección se lee en el navegador.
   const search = useSyncExternalStore(noChanges, () => window.location.search, () => null);
   if (search === null || account === undefined) return <section className="z-sign-in" aria-busy="true" />;
@@ -22,33 +25,30 @@ export function SignIn() {
   const challenge = params.get("reto") ?? "";
   const appName = appNames[app];
   const start = (extra = "") =>
-    `/api/entrar?${new URLSearchParams(appName && challenge ? { app, reto: challenge } : {})}${extra}`;
+    `/api/entrar?${new URLSearchParams({ idioma: lang, ...(appName && challenge ? { app, reto: challenge } : {}) })}${extra}`;
 
   if (status === "app") {
     return (
-      <Panel title="Listo, ya puedes jugar">
-        <p>Entraste con Discord. Cierra esta pestaña y vuelve al programa.</p>
+      <Panel title={a.doneTitle}>
+        <p>{a.doneText}</p>
       </Panel>
     );
   }
 
   if (status === "no-miembro") {
     return (
-      <Panel title="Te falta un paso">
-        <p>
-          {appName ?? "Zentux"} es gratis para quienes están en nuestro Discord, y esta cuenta todavía no está. Únete y
-          vuelve a esta página.
-        </p>
+      <Panel title={a.joinTitle}>
+        <p>{a.joinText(appName ?? "Zentux")}</p>
         <div className="z-actions">
           <a className="z-button" href={inviteUrl} target="_blank" rel="noreferrer">
-            Unirme al Discord
+            {a.join}
           </a>
           <a className="z-button z-button-quiet" href={start()}>
-            Ya me uní
+            {a.joined}
           </a>
         </div>
         <a className="z-link" href={start("&cambiar=1")}>
-          Usar otra cuenta de Discord
+          {a.otherAccount}
         </a>
       </Panel>
     );
@@ -57,8 +57,8 @@ export function SignIn() {
   if (account && !appName) {
     return (
       <Panel title={account.name} image={account.avatar?.replace("size=128", "size=256")} animated={animatedAvatar(account.avatar)}>
-        <p>Miembro del Discord de Zentux</p>
-        <ul className="z-profile-apps" aria-label="Tus programas">
+        <p>{a.member}</p>
+        <ul className="z-profile-apps" aria-label={a.yourApps}>
           {catalog
             .filter((item) => item.discord)
             .map((item) => (
@@ -66,35 +66,35 @@ export function SignIn() {
                 <Image src={item.box} alt="" width={672} height={900} />
                 <div>
                   <strong>{item.name}</strong>
-                  <span>Última versión: {item.version}</span>
+                  <span>{a.latest(item.version ?? "")}</span>
                 </div>
                 <DownloadButton item={item} />
               </li>
             ))}
         </ul>
         <button type="button" className="z-link" onClick={() => void signOut()}>
-          Cerrar sesión
+          {a.signOut}
         </button>
       </Panel>
     );
   }
 
   return (
-    <Panel title={status === "error" ? "No se pudo entrar" : status === "cancelado" ? "No llegaste a entrar" : "Entra con Discord"}>
+    <Panel title={status === "error" ? a.errorTitle : status === "cancelado" ? a.cancelledTitle : a.title}>
       <p>
         {status === "error"
-          ? "Discord no respondió como esperábamos. Prueba otra vez; si sigue igual, vuelve a abrir el programa."
-          : "Zentux v7 y Optimizer Pro son gratis para quienes están en nuestro Discord."}
+          ? a.errorText
+          : a.text}
       </p>
       <div className="z-actions">
         <a className="z-button" href={start()}>
-          {status ? "Probar otra vez" : "Continuar con Discord"}
+          {status ? a.again : a.go}
         </a>
         <a className="z-link" href={inviteUrl} target="_blank" rel="noreferrer">
-          Unirme al Discord
+          {a.join}
         </a>
       </div>
-      <p className="z-note">Solo vemos tu nombre, tu foto y si estás en el servidor de Zentux.</p>
+      <p className="z-note">{a.note}</p>
     </Panel>
   );
 }
