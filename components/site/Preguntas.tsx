@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { maxPregunta, type Mensaje } from "@/lib/preguntas";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { maxPregunta, needsInstallGuide, type Mensaje } from "@/lib/chat";
+import { localPath } from "@/lib/idiomas";
 import { useLang, useTexts } from "./idioma";
+import { InstallGuide } from "./InstallGuide";
 
 const discordUrl = "https://discord.gg/KEWZHDQq6X";
 type Problem = "limite" | "diario" | "agotado" | "error";
@@ -71,7 +74,7 @@ export function Preguntas() {
     const room = alert || !question ? hidden : question.getBoundingClientRect().top - 92;
     const move = Math.min(hidden, room);
     if (move > 0) window.scrollBy({ top: move, behavior: "instant" });
-  }, [messages, problem]);
+  }, [messages, problem, busy]);
 
   const ask = async (question: string) => {
     const history: Mensaje[] = [...messages, { de: "persona", texto: question }];
@@ -125,9 +128,19 @@ export function Preguntas() {
       {messages.length > 0 && (
         <div className="z-chat" role="log" aria-busy={busy}>
           {messages.map(({ de, texto }, i) => (
-            <p key={i} className={de === "persona" ? "z-chat-person" : "z-chat-ai"}>
-              {texto || <span className="z-chat-wait" role="status" aria-label={t.ask.thinking} />}
-            </p>
+            <Fragment key={i}>
+              <p className={de === "persona" ? "z-chat-person" : "z-chat-ai"}>
+                {texto || <span className="z-chat-wait" role="status" aria-label={t.ask.thinking} />}
+              </p>
+              {de === "ia" && texto && !(busy && i === messages.length - 1) && needsInstallGuide(messages[i - 1].texto) && (
+                <div className="z-chat-guide">
+                  <InstallGuide small />
+                  <Link className="z-link" href={localPath(lang, "/instalar")}>
+                    {t.install.full}
+                  </Link>
+                </div>
+              )}
+            </Fragment>
           ))}
         </div>
       )}

@@ -3,7 +3,8 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { clientSecret } from "@/lib/acceso";
 import { isLang } from "@/lib/idiomas";
-import { instrucciones, maxPregunta, modelo, porDia, type Mensaje } from "@/lib/preguntas";
+import { maxPregunta, type Mensaje } from "@/lib/chat";
+import { instrucciones, modelo, porDia } from "@/lib/preguntas";
 
 export const dynamic = "force-dynamic";
 

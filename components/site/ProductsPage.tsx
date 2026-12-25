@@ -14,6 +14,9 @@ export function ProductsPage() {
   return (
     <SiteShell>
       <h1 className="z-title">{t.products}</h1>
+      <p className="z-lead">
+        <Link className="z-link" href={localPath(lang, "/instalar")}>{t.install.title}</Link>
+      </p>
       <ul className="z-shelf">
         {catalog.map((item) => {
           const slug = slugs[item.id];

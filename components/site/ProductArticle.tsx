@@ -25,7 +25,7 @@ export function ProductArticle({ item }: { item: CatalogItem }) {
     </ul>
     <div className="z-actions">
       <DownloadButton item={item} />
-      <Link className="z-link" href={localPath(lang, "/products")}>{t.allProducts}</Link>
+      <Link className="z-link" href={localPath(lang, "/instalar")}>{t.install.title}</Link>
     </div>
     <p className="z-note">
       {!item.download ? t.freeLater : item.discord ? t.freeMembers : t.freeNoAccount}

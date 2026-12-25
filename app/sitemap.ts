@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { slugs } from "@/lib/catalog";
 import { alternates, langs } from "@/lib/idiomas";
 
-const paths = ["/", "/products", ...Object.values(slugs).map((slug) => `/products/${slug}`)];
+const paths = ["/", "/products", "/instalar", ...Object.values(slugs).map((slug) => `/products/${slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

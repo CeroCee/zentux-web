@@ -51,6 +51,9 @@ export const rootMetadata = (lang: Lang): Metadata => ({
 export const productsMetadata = (lang: Lang) =>
   pageMetadata(lang, "/products", texts[lang].productsTitle, texts[lang].productsDescription);
 
+export const installMetadata = (lang: Lang) =>
+  pageMetadata(lang, "/instalar", `${texts[lang].install.title} | Zentux`, texts[lang].install.desc);
+
 export const signInMetadata = (lang: Lang): Metadata => ({
   title: `${texts[lang].signIn} | Zentux`,
   description: texts[lang].signInDescription,
