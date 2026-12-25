@@ -1117,12 +1117,12 @@ a.z-mini:hover {
   margin-inline: auto;
 }
 
-.z-sign-in > img {
+.z-sign-in > picture > img {
   width: 88px;
   height: auto;
 }
 
-.z-sign-in > .is-avatar {
+.z-sign-in > picture > .is-avatar {
   width: 112px;
 }
 

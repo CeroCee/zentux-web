@@ -56,7 +56,7 @@ export function SignIn() {
 
   if (account && !appName) {
     return (
-      <Panel title={account.name} image={account.avatar?.replace("size=128", "size=256")}>
+      <Panel title={account.name} image={account.avatar?.replace("size=128", "size=256")} animated={animatedAvatar(account.avatar)}>
         <p>Miembro del Discord de Zentux</p>
         <ul className="z-profile-apps" aria-label="Tus programas">
           {catalog
@@ -99,10 +99,21 @@ export function SignIn() {
   );
 }
 
-function Panel({ title, image, children }: { title: string; image?: string | null; children: React.ReactNode }) {
+/** Discord marca las fotos animadas con "a_" y las sirve también como GIF. */
+function animatedAvatar(avatar: string | null) {
+  return avatar?.includes("/a_") ? avatar.replace(".png?size=128", ".gif?size=256") : null;
+}
+
+type PanelProps = { title: string; image?: string | null; animated?: string | null; children: React.ReactNode };
+
+function Panel({ title, image, animated, children }: PanelProps) {
   return (
     <section className="z-sign-in">
-      <Image className={image ? "is-avatar" : undefined} src={image ?? "/carrete.webp"} alt="" width={image ? 88 : 716} height={image ? 88 : 858} priority />
+      <picture>
+        {/* Quien pide menos movimiento en su sistema ve la foto quieta. */}
+        {animated && <source srcSet={animated} media="(prefers-reduced-motion: no-preference)" />}
+        <Image className={image ? "is-avatar" : undefined} src={image ?? "/carrete.webp"} alt="" width={image ? 112 : 716} height={image ? 112 : 858} priority />
+      </picture>
       <h1>{title}</h1>
       {children}
     </section>

@@ -37,8 +37,8 @@ export const catalog: CatalogItem[] = [
       "Un perfil para cada juego, y perfiles que puedes compartir.",
     ],
     discord: true,
-    version: "1.0.95",
-    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.95/Zentux.v7.exe",
+    version: "1.0.96",
+    download: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/v1.0.96/Zentux.v7.exe",
   },
   {
     id: "optimizer",
