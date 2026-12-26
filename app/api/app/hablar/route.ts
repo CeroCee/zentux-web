@@ -8,7 +8,7 @@ import { isLang } from "@/lib/idiomas";
 export const dynamic = "force-dynamic";
 
 /** De momento solo contesta a la versión de prueba. Aquí está la huella de su clave, no la clave. */
-const pruebaHuella = "deb797f31cc7eddee6dca98dc1ef62647d3a0f9f33ff925db4081218dacb3cb8";
+const pruebaHuella = "2a0ee9866dab0314b9a08afb4cd5d866c4d407e2d9a17f4d11d789063258fc91";
 const porDia = 100;
 
 type Env = {

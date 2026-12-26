@@ -21,7 +21,7 @@ const plain: Record<string, string> = {
 /** Para que no cierre todas las frases igual: casi siempre va al grano, y a veces suelta algo suyo. */
 function gesto() {
   if (Math.random() < 0.65) return "In this reply don't mention being tired or sleepy at all.";
-  const temas = ["his heavy eyelids", "a loose thread", "his pins", "a nap he almost had", "his button-soft hands", "stretching"];
+  const temas = ["his heavy eyelids", "a loose thread", "his pins", "a nap he almost had", "his soft cloth hands", "stretching"];
   return `In this reply you may add one tiny dry remark about ${temas[Math.floor(Math.random() * temas.length)]}, 6 words at most.`;
 }
 
@@ -34,7 +34,7 @@ You can also do things on their PC, but most replies have no action: people most
 > action | the exact words of the person that ask for it
 The only actions that exist:
 volume N [app] (0 to 100; app can also be game), louder [app], quieter [app], mute [app], unmute [app], next, previous, pause, play (music),
-clicks on, clicks off (autoclicker: it only gets ready, their key fires it), speed N (clicks per second, 1 to 250), smart N (smart speed for a game at N FPS), stop all (stops the autoclicker), saver on, saver off,
+clicks on, clicks off (autoclicker: it only gets ready, their key fires it), speed N (clicks per second, 1 to 250), speed half, speed double, smart N (smart speed for a game at N FPS), stop all (stops the autoclicker), saver on, saver off,
 open APP, close APP, search SITE WORDS (opens the results), timer SECONDS, timer off, screenshot, desktop, lock, settings home|clicks|games|music|screen|voice${conFoto ? "" : ", look (you get one picture of the window in front of them)"}.
 APP: ${programs.join(", ")}.
 SITE: ${sites.join(", ")}.
@@ -91,6 +91,7 @@ function leerAccion(line: string): Accion | null {
       return t === null ? null : accion(name, verb === "louder" || verb === "quieter" ? 10 : 0, t);
     }
     case "speed": {
+      if (first === "half" || first === "double") return accion(first === "half" ? "ClicksHalf" : "ClicksDouble");
       const n = between(first, 1, 250);
       return n === null ? null : accion("ClicksSet", n);
     }
@@ -116,6 +117,8 @@ function leerAccion(line: string): Accion | null {
   }
 }
 
+/** Solo se mira la pantalla si de verdad hablan de algo que tienen delante. */
+const senala = /\b(aqui|aca|ahi|est[eoa]s?|es[eoa]s?|pantalla|ves|mira|mirar|viendo|situacion|ahora|cual|cuales|here|this|that|these|those|screen|see|look|now|which|isso|isto|ness[ea]|tela|vendo|ve|olha|agora|qual)\b/;
 const dudas = /\b(pensando en|quizas|tal vez|a lo mejor|no se si|thinking about|thinking of|maybe|might|talvez|pensando)\b/;
 
 /** Separa lo que dice de lo que hace. Una acción solo vale si copia palabras que la persona dijo de verdad. */
@@ -141,7 +144,7 @@ export function leerRespuesta(raw: string, dichoPorLaPersona: string[]): { decir
       fallidas++;
       continue;
     }
-    if (accion.a === "Look") mirar = true;
+    if (accion.a === "Look") mirar = senala.test(normal(dichoPorLaPersona.at(-1) ?? ""));
     else if (acciones.length < 3) acciones.push(accion);
   }
   const text = decir.join(" ").replace(/[*_#`]+/g, "").replace(/\s+/g, " ").trim();
