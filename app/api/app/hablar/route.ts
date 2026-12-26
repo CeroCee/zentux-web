@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
         temperature: 0,
         chat_template_kwargs: { enable_thinking: false },
       }))) as { choices?: { message?: { content?: string } }[] };
-      return reply(leerPaso(answer.choices?.[0]?.message?.content ?? "", botones));
+      return reply(leerPaso(answer.choices?.[0]?.message?.content ?? "", botones, meta, clean(body.titulo, 120)));
     } catch (error) {
       const message = String(error).slice(0, 300);
       console.error(JSON.stringify({ at: "hablar-paso", message }));

@@ -36,7 +36,7 @@ async function tiempo(ciudad: string, lang: Lang) {
   const both = (celsius: number) => (fahrenheit ? `${Math.round((celsius * 9) / 5 + 32)}°F` : `${Math.round(celsius)}°C`);
   const temperatures = day.map((point) => point.data.instant.details.air_temperature);
   const rain = day.reduce((sum, point) => sum + (point.data.next_1_hours?.details?.precipitation_amount ?? 0), 0);
-  return `Weather in ${place.nombre || "their area"} now: ${both(temperatures[0])}, ${day[0].data.next_1_hours?.summary.symbol_code.replaceAll("_", " ") ?? "unknown sky"}, wind ${Math.round(day[0].data.instant.details.wind_speed * (fahrenheit ? 2.237 : 3.6))} ${fahrenheit ? "mph" : "km/h"}. Next 14 hours: from ${both(Math.min(...temperatures))} to ${both(Math.max(...temperatures))}, rain ${rain.toFixed(1)} mm. Keep the unit.`;
+  return `Weather in ${place.nombre || "their area"} now: ${both(temperatures[0])}, ${day[0].data.next_1_hours?.summary.symbol_code.replaceAll("_", " ") ?? "unknown sky"}, wind ${Math.round(day[0].data.instant.details.wind_speed * (fahrenheit ? 2.237 : 3.6))} ${fahrenheit ? "mph" : "km/h"}. Next 14 hours: from ${both(Math.min(...temperatures))} to ${both(Math.max(...temperatures))}, rain ${rain.toFixed(1)} mm. ${fahrenheit ? "These are Fahrenheit: say so." : "Keep the unit."}`;
 }
 
 async function dinero(cantidad: number, de: string, a: string) {

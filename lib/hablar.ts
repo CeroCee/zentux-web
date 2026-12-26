@@ -68,7 +68,7 @@ Watch or listen: watch SITE WORDS (SITE: netflix, youtube, spotify, twitch, tikt
 Internet: web PAGE (${Object.keys(webs).join(", ")}); tab ${tabKeys.join("|")}.
 Typing where the cursor is: type TEXT (writes exactly that, never sends it); key ${editKeys.join("|")} (record: screen recording; replay: save the last seconds of the game; snip: capture a part).
 PC: brightness N|up|down; dark on|off; windows ${Object.keys(windowsPages).join("|")} (opens that settings page); power off|restart|sleep|cancel; lock; screenshot; slow (what is using the PC most); trash empty; folder ${folders.join("|")} or a name; latest download; file NAME (finds a file).
-Memory: timer SECONDS; timer off; remind YYYY-MM-DDTHH:MM once|daily|weekdays|weekly TEXT; reminders; reminders off TEXT; note TEXT; notes; list add LIST: ITEM, ITEM; list done LIST: ITEM; list read LIST (LIST: compras for shopping, tareas for to-dos, or another name); remember FACT (about the person); forget FACT.
+Memory: timer SECONDS; timer off; remind YYYY-MM-DDTHH:MM once|daily|weekdays|weekly TEXT; reminders; reminders off TEXT; note TEXT; notes; list add LIST: ITEM, ITEM; list done LIST: ITEM; list read LIST (LIST: compras for shopping, tareas for to-dos, or another name); remember FACT (a short sentence about the person, in their words: my birthday is May 4); forget FACT.
 Own commands: routine PHRASE = action ; action (when the person says "when I say X do Y"); routines; routine off PHRASE.
 Zentux: clicks on, clicks off (autoclicker: it only gets ready, their key fires it); speed N (clicks per second, 1 to 250); speed half; speed double; smart N (smart speed for a game at N FPS); stop all; saver on; saver off; settings ${pages.join("|")}; undo last.
 Facts from outside: weather CITY (leave CITY out for where they are); money N CODE CODE (money 50 EUR USD is fifty euros in dollars).${conFoto ? "" : `
@@ -115,7 +115,7 @@ ${conFoto ? "" : `Person: what should I do now in this game? -> Let me take a lo
 `}
 Rules:
 - Talking about something is not asking for it.
-- If a detail is missing and you can't guess it, ask for it in one short question and offer two or three options ("put on a series": name three real, well-known ones that fit what you know of the person). When they answer, or if they leave it to you ("whatever you like"), pick one and do it.
+- If a detail is missing and you can't guess it, ask for it in one short question and offer two or three options ("put on a series": always name three real, well-known titles that fit what you know of the person, never just genres). When they answer, or if they leave it to you ("whatever you like"), pick one and do it.
 - When you ask or offer something, don't add its line yet: wait for the answer.
 - Weather with no city: use weather without a city, don't ask. Never mention the weather or a price without having the data.
 - A time without morning or evening: take the next one that makes sense for that task (nobody calls their mother at 6 in the morning) and say which one you chose.
@@ -308,6 +308,7 @@ const dudas = /\b(pensando en|quizas|tal vez|a lo mejor|no se si|thinking about|
 
 /** Lo que no tiene vuelta atrás exige que la persona haya dicho un verbo que lo pida, y ahora, no hace tres frases. */
 const cerrar = /\b(cierr\w*|cerrar\w*|cerra\w*|quit\w*|sal|salte|salir|mat\w*|clos\w*|shut|exit|kill\w*|end|fech\w*|sai\w*|encerr\w*|termin\w*)\b/;
+const cerrarUno = new RegExp(`${cerrar.source}|\\b(apag\\w*|deslig\\w*|turn|stop)\\b`);
 const vaciar = /\b(vaci\w*|borr\w*|limpi\w*|elimin\w*|empt\w*|clear\w*|delet\w*|eras\w*|esvazi\w*|limp\w*|apag\w*|exclu\w*)\b/;
 const serias: Record<string, RegExp> = {
   AnyClose: cerrar,
@@ -323,7 +324,8 @@ function estaPedida(accion: Accion, quote: string, last: string): boolean {
   if (accion.c) return accion.c.every((step) => estaPedida(step, quote, last));
   // Tachar una cosa de la lista es poca cosa; vaciarla entera, no.
   if (accion.a === "ListRemove" && accion.q) return true;
-  const verb = serias[accion.a];
+  // "Apaga el Discord" es cerrarlo; "apaga todo" podría ser otra cosa.
+  const verb = accion.a === "AnyClose" && accion.t && !accion.t.startsWith("all") ? cerrarUno : serias[accion.a];
   if (!verb) return true;
   return verb.test(quote) && (confirma.test(last) || quote.split(" ").some((word) => verb.test(word) && ` ${last} `.includes(` ${word} `)));
 }
@@ -415,13 +417,19 @@ How to choose:
 /** Aunque la IA se equivoque, o la página la engañe, estos botones no los pulsa nadie más que la persona. */
 const prohibidos = /\b(compr\w*|pagar|pago|alquil\w*|suscri\w*|elimin\w*|borrar|enviar|publicar|cerrar sesion|administrar perfiles|buy|purchase|pay|rent|subscribe|checkout|delete|remove|send|post|sign out|log out|manage profiles|assinar|alugar|excluir|apagar|sair da conta|gerenciar perfis)\b/;
 
-export function leerPaso(raw: string, botones: string[]): { pulsar: number | null; bajar: boolean; listo: boolean; decir: string } {
+/** En Netflix y parecidas, pulsar el título solo abre su ficha: falta darle a reproducir. */
+const soloAbre = (boton: string, meta: string, titulo: string) => {
+  const buscado = normal(meta.match(/^Play "(.+?)" on/)?.[1] ?? "");
+  return /netflix|disney|prime|max\b|hulu|crunchyroll/i.test(titulo) && buscado !== "" && normal(boton.replace(/^\w+: /, "")) === buscado;
+};
+
+export function leerPaso(raw: string, botones: string[], meta = "", titulo = ""): { pulsar: number | null; bajar: boolean; listo: boolean; decir: string } {
   const line = raw.trim().split("\n")[0].replace(/^[>\-*\s]+/, "");
   const press = line.match(/^(press|last) (\d+)/i);
   if (press) {
     const n = Number(press[2]);
     // Quedarse sin botón y sin frase hace que la app diga que no pudo.
-    return n >= 1 && n <= botones.length && !prohibidos.test(normal(botones[n - 1].replace(/ (video|canción|song)s?\b.*$/i, "").slice(0, 60))) ? { pulsar: n, bajar: false, listo: press[1].toLowerCase() === "last", decir: "" } : { pulsar: null, bajar: false, listo: false, decir: "" };
+    return n >= 1 && n <= botones.length && !prohibidos.test(normal(botones[n - 1].replace(/ (video|canción|song)s?\b.*$/i, "").slice(0, 60))) ? { pulsar: n, bajar: false, listo: press[1].toLowerCase() === "last" && !soloAbre(botones[n - 1], meta, titulo), decir: "" } : { pulsar: null, bajar: false, listo: false, decir: "" };
   }
   if (/^scroll/i.test(line)) return { pulsar: null, bajar: true, listo: false, decir: "" };
   const end = line.match(/^(done|stop)\b[:\s]*(.*)$/i);
