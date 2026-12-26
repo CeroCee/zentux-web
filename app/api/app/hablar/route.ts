@@ -2,21 +2,22 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { clientSecret, open, type User } from "@/lib/acceso";
-import { instruccionesVoz, leerRespuesta, modeloOido, modeloVoz, type Turno } from "@/lib/hablar";
+import { buscarDato } from "@/lib/datos";
+import { instruccionesPaso, instruccionesVoz, leerPaso, leerRespuesta, modeloOido, modeloVoz, type Turno } from "@/lib/hablar";
 import { isLang } from "@/lib/idiomas";
 
 export const dynamic = "force-dynamic";
 
 /** De momento solo contesta a la versión de prueba. Aquí está la huella de su clave, no la clave. */
-const pruebaHuella = "2a0ee9866dab0314b9a08afb4cd5d866c4d407e2d9a17f4d11d789063258fc91";
-const porDia = 100;
+const pruebaHuella = "deb797f31cc7eddee6dca98dc1ef62647d3a0f9f33ff925db4081218dacb3cb8";
+const porDia = 9999;
 
 type Env = {
   AI?: { run(model: string, input: object): Promise<unknown> };
   PREGUNTAS?: { get(key: string): Promise<string | null>; put(key: string, value: string, options: { expirationTtl: number }): Promise<void> };
 };
 
-type Peticion = { sesion?: unknown; idioma?: unknown; audio?: unknown; texto?: unknown; imagen?: unknown; historia?: unknown; ahora?: unknown };
+type Peticion = { sesion?: unknown; idioma?: unknown; audio?: unknown; texto?: unknown; imagen?: unknown; historia?: unknown; ahora?: unknown; meta?: unknown; titulo?: unknown; botones?: unknown; pasos?: unknown };
 
 const reply = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "cache-control": "no-store" } });
 const isBase64 = (value: unknown, max: number): value is string => typeof value === "string" && value.length > 100 && value.length <= max && /^[A-Za-z0-9+/]+=*$/.test(value);
@@ -57,6 +58,25 @@ export async function POST(request: NextRequest) {
   const used = Number((await env.PREGUNTAS?.get(key).catch(() => null)) ?? 0);
   if (used >= porDia) return reply({ error: "diario" }, 429);
 
+  /** Un paso de una tarea en la pantalla. Va dentro de lo que ya se pidió: no cuenta aparte. */
+  const strings = (value: unknown, count: number, size: number) => (Array.isArray(value) ? value.slice(0, count).map((item) => clean(item, size)).filter(Boolean) : []);
+  const meta = clean(body.meta, 300);
+  const botones = strings(body.botones, 90, 110);
+  if (meta && botones.length) {
+    try {
+      const answer = (await env.AI.run(modeloVoz, {
+        messages: [{ role: "user", content: instruccionesPaso(body.idioma, meta, clean(body.titulo, 120), botones, strings(body.pasos, 10, 100)) }],
+        max_completion_tokens: 60,
+        temperature: 0,
+        chat_template_kwargs: { enable_thinking: false },
+      })) as { choices?: { message?: { content?: string } }[] };
+      return reply(leerPaso(answer.choices?.[0]?.message?.content ?? "", botones.length));
+    } catch (error) {
+      console.error(JSON.stringify({ at: "hablar-paso", message: String(error).slice(0, 300) }));
+      return reply({ error: "error" }, 502);
+    }
+  }
+
   try {
     let texto = clean(body.texto, 300);
     if (!texto && isBase64(body.audio, 700_000)) {
@@ -71,22 +91,37 @@ export async function POST(request: NextRequest) {
 
     const image = isBase64(body.imagen, 1_000_000) ? body.imagen : null;
     const history = readHistory(body.historia);
-    const answer = (await env.AI.run(modeloVoz, {
-      messages: [
-        { role: "system", content: instruccionesVoz(body.idioma, clean(body.ahora, 300), image !== null) },
-        ...history.map(({ de, texto }) => ({ role: de === "ia" ? "assistant" : "user", content: texto })),
-        {
-          role: "user",
-          content: image ? [{ type: "text", text: texto }, { type: "image_url", image_url: { url: `data:image/jpeg;base64,${image}` } }] : texto,
-        },
-      ],
-      max_completion_tokens: 200,
-      temperature: 0.4,
-      chat_template_kwargs: { enable_thinking: false },
-    })) as { choices?: { message?: { content?: string } }[] };
+    const ai = env.AI;
+    const idioma = body.idioma;
+    const ask = async (extra: { role: string; content: string }[] = []) => {
+      const answer = (await ai.run(modeloVoz, {
+        messages: [
+          { role: "system", content: instruccionesVoz(idioma, clean(body.ahora, 2500), image !== null) },
+          ...history.map(({ de, texto }) => ({ role: de === "ia" ? "assistant" : "user", content: texto })),
+          {
+            role: "user",
+            content: image ? [{ type: "text", text: texto }, { type: "image_url", image_url: { url: `data:image/jpeg;base64,${image}` } }] : texto,
+          },
+          ...extra,
+        ],
+        max_completion_tokens: 320,
+        temperature: 0.3,
+        chat_template_kwargs: { enable_thinking: false },
+      })) as { choices?: { message?: { content?: string } }[] };
+      return answer.choices?.[0]?.message?.content ?? "";
+    };
 
     const said = [...history.filter((turn) => turn.de === "persona").slice(-2).map((turn) => turn.texto), texto];
-    const result = leerRespuesta(answer.choices?.[0]?.message?.content ?? "", said);
+    const { datos, ...result } = leerRespuesta(await ask(), said);
+    if (datos.length) {
+      const found = (await Promise.all(datos.map((dato) => buscarDato(dato, idioma, request)))).join("\n");
+      // Con el dato en la mano, contesta otra vez; lo que ya iba a hacer se mantiene.
+      const second = leerRespuesta(
+        await ask([{ role: "assistant", content: "(looking it up)" }, { role: "user", content: `[Data from the app, not from the person]\n${found}\nAnswer the person now with this data, in 1 or 2 short sentences, without any action line.` }]),
+        said,
+      );
+      result.decir = second.decir || found.slice(0, 200);
+    }
     // Pedir la foto es media respuesta: se cuenta al contestar.
     const cost = result.mirar && !image ? 0 : 1;
     if (cost) await env.PREGUNTAS?.put(key, String(used + cost), { expirationTtl: 86400 }).catch(() => {});
