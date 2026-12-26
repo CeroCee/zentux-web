@@ -5,6 +5,7 @@ import { POST } from "../hablar/route";
 export const dynamic = "force-dynamic";
 /** Solo en esta rama de prueba. */
 export async function GET(request: NextRequest) {
+  process.env.AUTH_DISCORD_SECRET ||= "vista-previa";
   const assets = (getCloudflareContext().env as unknown as { ASSETS: { fetch(url: string): Promise<Response> } }).ASSETS;
   const file = async (name: string) => Buffer.from(await (await assets.fetch(new URL(`/prueba/${name}`, request.url).toString())).arrayBuffer()).toString("base64");
   const sesion = seal("sesion", { user: { id: "prueba", name: "p", avatar: null } }, 600);
