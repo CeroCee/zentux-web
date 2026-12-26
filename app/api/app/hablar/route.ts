@@ -26,6 +26,10 @@ const reply = (body: object, status = 200) => NextResponse.json(body, { status, 
 const isBase64 = (value: unknown, max: number): value is string => typeof value === "string" && value.length > 100 && value.length <= max && /^[A-Za-z0-9+/]+=*$/.test(value);
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
+/** A veces el modelo tarda muchísimo: mejor decir que no se pudo que dejar a la persona esperando. */
+const conPrisa = <T,>(work: Promise<T>, seconds = 20) =>
+  Promise.race([work, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), seconds * 1000))]);
+
 function isPrueba(request: NextRequest) {
   const given = createHash("sha256").update(request.headers.get("x-zentux-prueba") ?? "").digest();
   return timingSafeEqual(given, Buffer.from(pruebaHuella, "hex"));
@@ -70,13 +74,13 @@ export async function POST(request: NextRequest) {
     if (steps >= pasosPorDia) return reply({ error: "diario" }, 429);
     if (Math.random() < 1 / salto) await env.PREGUNTAS?.put(stepKey, String(steps + salto), { expirationTtl: 86400 }).catch(() => {});
     try {
-      const answer = (await env.AI.run(modeloVoz, {
+      const answer = (await conPrisa(env.AI.run(modeloVoz, {
         messages: [{ role: "user", content: instruccionesPaso(body.idioma, meta, clean(body.titulo, 120), botones, strings(body.pasos, 10, 100)) }],
         max_completion_tokens: 60,
         temperature: 0,
         chat_template_kwargs: { enable_thinking: false },
-      })) as { choices?: { message?: { content?: string } }[] };
-      return reply(leerPaso(answer.choices?.[0]?.message?.content ?? "", botones.length));
+      }))) as { choices?: { message?: { content?: string } }[] };
+      return reply(leerPaso(answer.choices?.[0]?.message?.content ?? "", botones));
     } catch (error) {
       const message = String(error).slice(0, 300);
       console.error(JSON.stringify({ at: "hablar-paso", message }));
@@ -91,11 +95,11 @@ export async function POST(request: NextRequest) {
   try {
     let texto = clean(body.texto, 300);
     if (!texto && isBase64(body.audio, 700_000)) {
-      const heard = (await env.AI.run(modeloOido, {
+      const heard = (await conPrisa(env.AI.run(modeloOido, {
         audio: body.audio,
         language: body.idioma,
         initial_prompt: "Zentux, autoclicker, Roblox, Discord, Spotify, YouTube, Netflix, Minecraft, Fortnite, FPS.",
-      })) as { text?: string };
+      }))) as { text?: string };
       texto = clean(heard?.text, 300);
     }
     if (!texto) return reply({ error: "vacio" }, 422);
@@ -106,7 +110,7 @@ export async function POST(request: NextRequest) {
     const ai = env.AI;
     const idioma = body.idioma;
     const ask = async (extra: { role: string; content: string }[] = []) => {
-      const answer = (await ai.run(modeloVoz, {
+      const answer = (await conPrisa(ai.run(modeloVoz, {
         messages: [
           { role: "system", content: instruccionesVoz(idioma, clean(body.ahora, 2500), image !== null) },
           ...history.map(({ de, texto }) => ({ role: de === "ia" ? "assistant" : "user", content: texto })),
@@ -119,7 +123,7 @@ export async function POST(request: NextRequest) {
         max_completion_tokens: 320,
         temperature: 0.3,
         chat_template_kwargs: { enable_thinking: false },
-      })) as { choices?: { message?: { content?: string } }[] };
+      }))) as { choices?: { message?: { content?: string } }[] };
       return answer.choices?.[0]?.message?.content ?? "";
     };
 

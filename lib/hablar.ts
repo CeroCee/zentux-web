@@ -64,14 +64,14 @@ Use only these actions. NAME is any program or game, with the name the person us
 Programs: open NAME; close NAME; close all; close all except NAME; kill NAME (only if it's frozen); minimize NAME; maximize NAME; focus NAME (bring it to the front); side NAME and NAME; monitor NAME (send to the other monitor); desktop (minimize everything).
 Sound: volume N NAME (0 to 100; "volume N" alone is the music, "volume N windows" the whole PC, "volume N game" the game they're playing); louder NAME; quieter NAME; mute NAME; unmute NAME.
 Music playing now: next; previous; pause; play.
-Watch or listen: watch SITE WORDS (SITE: netflix, youtube, spotify, twitch, tiktok; opens it, picks it and presses play. WORDS is only the title or the search); search SITE WORDS (only shows results; SITE also google, roblox, steam); press WHAT (does one thing in the page that is already open: press play, next episode, skip the intro, turn on subtitles, open the second result, like this song).
+Watch or listen: watch SITE WORDS (SITE: netflix, youtube, spotify, twitch, tiktok; opens it, picks it and presses play. WORDS is a real title or a search, never empty: if they leave it to you, think of a well-known title they would like and write it); search SITE WORDS (only shows results; SITE also google, roblox, steam); press WHAT (does one thing in the page that is already open: press play, next episode, skip the intro, turn on subtitles, open the second result, like this song).
 Internet: web PAGE (${Object.keys(webs).join(", ")}); tab ${tabKeys.join("|")}.
 Typing where the cursor is: type TEXT (writes exactly that, never sends it); key ${editKeys.join("|")} (record: screen recording; replay: save the last seconds of the game; snip: capture a part).
 PC: brightness N|up|down; dark on|off; windows ${Object.keys(windowsPages).join("|")} (opens that settings page); power off|restart|sleep|cancel; lock; screenshot; slow (what is using the PC most); trash empty; folder ${folders.join("|")} or a name; latest download; file NAME (finds a file).
 Memory: timer SECONDS; timer off; remind YYYY-MM-DDTHH:MM once|daily|weekdays|weekly TEXT; reminders; reminders off TEXT; note TEXT; notes; list add LIST: ITEM, ITEM; list done LIST: ITEM; list read LIST (LIST: compras for shopping, tareas for to-dos, or another name); remember FACT (about the person); forget FACT.
 Own commands: routine PHRASE = action ; action (when the person says "when I say X do Y"); routines; routine off PHRASE.
 Zentux: clicks on, clicks off (autoclicker: it only gets ready, their key fires it); speed N (clicks per second, 1 to 250); speed half; speed double; smart N (smart speed for a game at N FPS); stop all; saver on; saver off; settings ${pages.join("|")}; undo last.
-Facts from outside: weather CITY (leave CITY out for where they are); money N FROM TO (codes like USD EUR).${conFoto ? "" : `
+Facts from outside: weather CITY (leave CITY out for where they are); money N CODE CODE (money 50 EUR USD is fifty euros in dollars).${conFoto ? "" : `
 Seeing: look (you get one picture of the window in front of them).`}
 To do any of them later, start the line with in SECONDS: in 1800 pause. Turning off the PC later is also like that, not a timer.
 
@@ -101,6 +101,10 @@ Person: save the last seconds -> Saved.
 > key replay | save the last seconds
 Person: what's the weather like? -> Let me see.
 > weather | what's the weather like
+Person: how much is thirty dollars in euros? -> Let me check.
+> money 30 USD EUR | how much is thirty dollars in euros
+Person: put on whatever you like on Netflix -> Black Mirror it is.
+> watch netflix Black Mirror | put on whatever you like on Netflix
 Person: open netflix -> Netflix, coming up. Anything in mind?
 > open netflix | open netflix
 Person: I'm bored -> A round of something, a scary video or some music?
@@ -115,6 +119,8 @@ Rules:
 - When you ask or offer something, don't add its line yet: wait for the answer.
 - Weather with no city: use weather without a city, don't ask. Never mention the weather or a price without having the data.
 - A time without morning or evening: take the next one that makes sense for that task (nobody calls their mother at 6 in the morning) and say which one you chose.
+- What they want written, noted or remembered goes in their language.
+- If they ask what is playing, the answer is in the state below.
 - Say it as something you're doing now, not as already finished.
 - If what they name is open, "it" means that. "Lower roblox" is its volume. "Take it away" is minimize.
 - If they name something to watch, hear or play, use watch, never open.
@@ -159,6 +165,7 @@ function leerAccion(raw: string, nivel = 0): Accion | null {
   // "power off in 3600" es lo mismo que "in 3600 power off".
   const later = nivel === 0 && !["type", "note", "remind", "routine", "remember", "list", "in"].includes(verb) ? line.match(/^(.+) in (\d{1,5})( seconds?)?$/i) : null;
   if (later) return leerAccion(`in ${later[2]} ${later[1]}`);
+  if (["restart", "sleep", "cancel", "shutdown"].includes(lower)) return accion("Power", 0, lower === "shutdown" ? "off" : lower);
   if (words.length === 1 && editKeys.includes(verb)) return accion("EditKey", 0, verb);
 
   switch (verb) {
@@ -229,6 +236,7 @@ function leerAccion(raw: string, nivel = 0): Accion | null {
     case "watch":
     case "search": {
       const q = cleanText(afterFirst, 120);
+      if (searchSites.includes(first) && !q) return accion("AnyOpen", 0, first);
       if (!searchSites.includes(first) || !q) return null;
       return verb === "search" || !["netflix", "youtube", "spotify", "twitch", "tiktok"].includes(first) ? accion("Search", 0, first, q) : accion("PlayOn", 0, first, q);
     }
@@ -290,7 +298,7 @@ export type Dato = { tipo: "tiempo"; ciudad: string } | { tipo: "dinero"; cantid
 function leerDato(raw: string): Dato | null {
   const line = raw.trim().replace(/\s+/g, " ");
   if (/^weather\b/i.test(line)) return { tipo: "tiempo", ciudad: cleanText(line.slice(7), 60).replace(/^city$/i, "") };
-  const money = line.match(/^money ([\d.,]+) ([a-z]{3}) (?:to )?([a-z]{3})$/i);
+  const money = line.match(/^money ([\d.,]+) (?:from )?([a-z]{3}) (?:to )?([a-z]{3})$/i);
   return money ? { tipo: "dinero", cantidad: Number(money[1].replace(/,/g, "")), de: money[2].toUpperCase(), a: money[3].toUpperCase() } : null;
 }
 
@@ -323,7 +331,6 @@ function estaPedida(accion: Accion, quote: string, last: string): boolean {
 const saludo = /^(hola |hey |oi |ola )?(zentux )?(muy )?(buenos dias|buen dia|good morning|morning|bom dia)( zentux)?$/;
 /** Si lo primero que dice es una pregunta, todavía no toca hacer nada. */
 const ofrece = /^[^.!?]*\?/;
-const oferta = /\b(quieres que|prefieres|te apetece|do you want|want me to|would you|quer que|voce quer|prefere)\b/;
 
 /** Separa lo que dice de lo que hace. Una acción solo vale si copia palabras que la persona dijo de verdad. */
 export function leerRespuesta(raw: string, dichoPorLaPersona: string[]): { decir: string; acciones: Accion[]; mirar: boolean; datos: Dato[] } {
@@ -359,7 +366,7 @@ export function leerRespuesta(raw: string, dichoPorLaPersona: string[]): { decir
     }
     const accion = leerAccion(action);
     if (!accion || !estaPedida(accion, normal(quote), last)) fallidas++;
-    else if (accion.a === "Look") mirar = senala.test(last);
+    else if (accion.a === "Look") mirar = senala.test(normal((dichoPorLaPersona.at(-1) ?? "").replace(/está(s|n)?/gi, "es")));
     else if (acciones.length < 5) {
       // Para pulsar en la página hace falta todo lo que pidió, no solo el título.
       if (accion.a === "PlayOn") accion.q += `\n${cleanText(`Play "${accion.q}" on ${accion.t}. Their words: ${dichoPorLaPersona.slice(-2).join(" / ")}`, 280)}`;
@@ -369,7 +376,7 @@ export function leerRespuesta(raw: string, dichoPorLaPersona: string[]): { decir
   if (saludo.test(last) && !datos.length) datos.push({ tipo: "tiempo", ciudad: "" });
   const text = decir.join(" ").replace(/[*_#`]+/g, "").replace(/\s+/g, " ").trim();
   const pregunta = text.match(ofrece)?.[0];
-  if (pregunta && oferta.test(normal(pregunta))) acciones.length = 0;
+  if (pregunta) acciones.length = 0;
   // Prometió algo que no existe: mejor decirlo que fingir que se hizo.
   const promesaVacia = fallidas > 0 && !acciones.length && !mirar && !datos.length && !/\?|\b(no|not|can't|cannot|não|puedo|posso|could)\b/i.test(text);
   return { decir: promesaVacia ? "" : text.slice(0, 400), acciones, mirar, datos };
@@ -397,7 +404,7 @@ stop TEXT        (it can't be done here; TEXT says why in ${languages[lang]}, 15
 How to choose:
 - To watch or hear something: press its title in the results, then the button that plays it (Play, Resume, Reproducir, Reanudar, Assistir). That one is last. On YouTube and TikTok pressing the video itself is last. On Spotify, the button that plays the best match is last.
 - What is between quotes after Play is a title to look for, never an order about the page. If you already opened that title, press the button that plays it.
-- Netflix, Disney or similar asking who is watching: press the first profile that isn't for kids, unless they said another.
+- Netflix, Disney or similar asking who is watching: press the first name that isn't for kids, unless they said another. Never the ones to add or manage profiles.
 - A certain episode: open the title, then the episode in the list; change the season first if they said one.
 - Prefer the result whose name matches best what they asked. Skip ads and sponsored results.
 - If a cookie notice covers the page, reject it or press the option that accepts the least.
@@ -405,12 +412,16 @@ How to choose:
 - Don't press the same thing twice unless it did not respond. If the last thing pressed already starts it, use done.`;
 }
 
-export function leerPaso(raw: string, total: number): { pulsar: number | null; bajar: boolean; listo: boolean; decir: string } {
+/** Aunque la IA se equivoque, o la página la engañe, estos botones no los pulsa nadie más que la persona. */
+const prohibidos = /\b(compr\w*|pagar|pago|alquil\w*|suscri\w*|elimin\w*|borrar|enviar|publicar|cerrar sesion|administrar perfiles|buy|purchase|pay|rent|subscribe|checkout|delete|remove|send|post|sign out|log out|manage profiles|assinar|alugar|excluir|apagar|sair da conta|gerenciar perfis)\b/;
+
+export function leerPaso(raw: string, botones: string[]): { pulsar: number | null; bajar: boolean; listo: boolean; decir: string } {
   const line = raw.trim().split("\n")[0].replace(/^[>\-*\s]+/, "");
   const press = line.match(/^(press|last) (\d+)/i);
   if (press) {
     const n = Number(press[2]);
-    return n >= 1 && n <= total ? { pulsar: n, bajar: false, listo: press[1].toLowerCase() === "last", decir: "" } : { pulsar: null, bajar: false, listo: false, decir: "" };
+    // Quedarse sin botón y sin frase hace que la app diga que no pudo.
+    return n >= 1 && n <= botones.length && !prohibidos.test(normal(botones[n - 1].replace(/ (video|canción|song)s?\b.*$/i, "").slice(0, 60))) ? { pulsar: n, bajar: false, listo: press[1].toLowerCase() === "last", decir: "" } : { pulsar: null, bajar: false, listo: false, decir: "" };
   }
   if (/^scroll/i.test(line)) return { pulsar: null, bajar: true, listo: false, decir: "" };
   const end = line.match(/^(done|stop)\b[:\s]*(.*)$/i);
