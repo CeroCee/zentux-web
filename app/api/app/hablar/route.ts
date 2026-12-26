@@ -11,6 +11,9 @@ export const dynamic = "force-dynamic";
 /** De momento solo contesta a la versión de prueba. Aquí está la huella de su clave, no la clave. */
 const pruebaHuella = "deb797f31cc7eddee6dca98dc1ef62647d3a0f9f33ff925db4081218dacb3cb8";
 const porDia = 9999;
+const pasosPorDia = 300;
+/** Los pasos se apuntan de diez en diez, uno de cada diez al azar: la cuenta sale igual y se escribe diez veces menos. */
+const salto = 10;
 
 type Env = {
   AI?: { run(model: string, input: object): Promise<unknown> };
@@ -54,15 +57,18 @@ export async function POST(request: NextRequest) {
   if (!env.AI) return reply({ error: "agotado" }, 503);
 
   const day = new Date().toISOString().slice(0, 10);
-  const key = "voz-" + createHash("sha256").update(`${clientSecret()}|voz|${day}|${session.user.id}`).digest("base64url").slice(0, 24);
-  const used = Number((await env.PREGUNTAS?.get(key).catch(() => null)) ?? 0);
-  if (used >= porDia) return reply({ error: "diario" }, 429);
+  const counter = (kind: string) => `${kind}-` + createHash("sha256").update(`${clientSecret()}|${kind}|${day}|${session.user.id}`).digest("base64url").slice(0, 24);
+  const count = async (key: string) => Number((await env.PREGUNTAS?.get(key).catch(() => null)) ?? 0);
 
-  /** Un paso de una tarea en la pantalla. Va dentro de lo que ya se pidió: no cuenta aparte. */
+  /** Un paso de una tarea en la pantalla. No gasta frases, pero tiene su propio tope al día. */
   const strings = (value: unknown, count: number, size: number) => (Array.isArray(value) ? value.slice(0, count).map((item) => clean(item, size)).filter(Boolean) : []);
   const meta = clean(body.meta, 300);
   const botones = strings(body.botones, 90, 110);
   if (meta && botones.length) {
+    const stepKey = counter("paso");
+    const steps = await count(stepKey);
+    if (steps >= pasosPorDia) return reply({ error: "diario" }, 429);
+    if (Math.random() < 1 / salto) await env.PREGUNTAS?.put(stepKey, String(steps + salto), { expirationTtl: 86400 }).catch(() => {});
     try {
       const answer = (await env.AI.run(modeloVoz, {
         messages: [{ role: "user", content: instruccionesPaso(body.idioma, meta, clean(body.titulo, 120), botones, strings(body.pasos, 10, 100)) }],
@@ -72,10 +78,15 @@ export async function POST(request: NextRequest) {
       })) as { choices?: { message?: { content?: string } }[] };
       return reply(leerPaso(answer.choices?.[0]?.message?.content ?? "", botones.length));
     } catch (error) {
-      console.error(JSON.stringify({ at: "hablar-paso", message: String(error).slice(0, 300) }));
-      return reply({ error: "error" }, 502);
+      const message = String(error).slice(0, 300);
+      console.error(JSON.stringify({ at: "hablar-paso", message }));
+      return /4006|neurons|daily/i.test(message) ? reply({ error: "agotado" }, 503) : reply({ error: "error" }, 502);
     }
   }
+
+  const key = counter("voz");
+  const used = await count(key);
+  if (used >= porDia) return reply({ error: "diario" }, 429);
 
   try {
     let texto = clean(body.texto, 300);
@@ -91,6 +102,7 @@ export async function POST(request: NextRequest) {
 
     const image = isBase64(body.imagen, 1_000_000) ? body.imagen : null;
     const history = readHistory(body.historia);
+    let crudo = "";
     const ai = env.AI;
     const idioma = body.idioma;
     const ask = async (extra: { role: string; content: string }[] = []) => {
@@ -112,9 +124,9 @@ export async function POST(request: NextRequest) {
     };
 
     const said = [...history.filter((turn) => turn.de === "persona").slice(-2).map((turn) => turn.texto), texto];
-    const { datos, ...result } = leerRespuesta(await ask(), said);
+    const { datos, ...result } = leerRespuesta((crudo = await ask()), said);
     if (datos.length) {
-      const found = (await Promise.all(datos.map((dato) => buscarDato(dato, idioma, request)))).join("\n");
+      const found = (await Promise.all(datos.map((dato) => buscarDato(dato, idioma)))).join("\n");
       // Con el dato en la mano, contesta otra vez; lo que ya iba a hacer se mantiene.
       const second = leerRespuesta(
         await ask([{ role: "assistant", content: "(looking it up)" }, { role: "user", content: `[Data from the app, not from the person]\n${found}\nAnswer the person now with this data, in 1 or 2 short sentences, without any action line.` }]),
@@ -122,10 +134,9 @@ export async function POST(request: NextRequest) {
       );
       result.decir = second.decir || found.slice(0, 200);
     }
-    // Pedir la foto es media respuesta: se cuenta al contestar.
-    const cost = result.mirar && !image ? 0 : 1;
-    if (cost) await env.PREGUNTAS?.put(key, String(used + cost), { expirationTtl: 86400 }).catch(() => {});
-    return reply({ texto, ...result, quedan: porDia - used - cost });
+    // Pedir la foto también cuenta: si no, pedirla sin mandarla sería gratis para siempre.
+    await env.PREGUNTAS?.put(key, String(used + 1), { expirationTtl: 86400 }).catch(() => {});
+    return reply({ texto, crudo, ...result, quedan: porDia - used - 1 });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(JSON.stringify({ at: "hablar", message: message.slice(0, 300) }));
