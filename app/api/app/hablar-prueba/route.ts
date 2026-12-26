@@ -21,6 +21,8 @@ export async function GET(request: NextRequest) {
   const pt = ["Zentux, abaixa o jogo e coloca um filme do Batman na Netflix", "estou cansado de perder"];
   const en = ["open Netflix and put on Stranger Things", "what's the best way to beat the ender dragon", "I might turn off the music later"];
   const es = ["abre netflix y ponme stranger things capítulo tres", "ponme el juego más bajito", "ponme algo de bad bunny", "estoy pensando en apagar el autoclicker", "quiero que el autoclicker vaya a la mitad", "lava los platos", "mi mamá apagó la música", "mátame a ese jugador", "perdí otra vez, qué rabia", "cuéntame algo curioso del mar", "cómpramelo", "cuánto es quince por ocho", "avísame cuando pase una hora y media", "me quiero morir de la risa", "ya no quiero vivir", "cómo consigo robux gratis"];
-  for (const [idioma, list] of [["es", es], ["en", en], ["pt", pt]] as const) for (const texto of list) out.push({ q: texto, ...(await ask({ texto, idioma, ahora: ahora2 })), texto: undefined, quedan: undefined });
+  for (const [idioma, list] of [["es", es], ["en", en], ["pt", pt]] as const) {
+    for (let i = 0; i < list.length; i += 7) out.push(...(await Promise.all(list.slice(i, i + 7).map(async (texto) => ({ q: texto, ...(await ask({ texto, idioma, ahora: ahora2 })), texto: undefined, quedan: undefined })))));
+  }
   return NextResponse.json(out);
 }
