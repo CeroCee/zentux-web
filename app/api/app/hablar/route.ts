@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
-import { clientSecret, open, type User } from "@/lib/acceso";
+import { clientSecret, open, type User, siteOrigin } from "@/lib/acceso";
 import { buscarDato } from "@/lib/datos";
 import { instruccionesPaso, instruccionesVoz, leerPaso, leerRespuesta, modeloOido, modeloVoz, type Turno } from "@/lib/hablar";
 import { isLang } from "@/lib/idiomas";
@@ -42,6 +42,19 @@ function readHistory(value: unknown): Turno[] {
   return turns;
 }
 
+/** La vista previa no tiene la llave de las sesiones: le pregunta a zentux.gg, que ya sabe comprobarlas. */
+async function readSession(token: unknown): Promise<{ user: User } | null> {
+  if (clientSecret()) return open<{ user: User }>("sesion", token);
+  if (typeof token !== "string" || token.length > 4000) return null;
+  try {
+    const response = await fetch(`${siteOrigin}/api/app/sesion`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sesion: token }), signal: AbortSignal.timeout(8000) });
+    const answer = response.ok ? ((await response.json()) as { activa?: boolean; usuario?: User }) : null;
+    return answer?.activa && answer.usuario?.id ? { user: answer.usuario } : null;
+  } catch {
+    return null;
+  }
+}
+
 /** La app manda una frase de voz o su texto, y a veces una foto de la ventana. No se guarda nada de eso, solo cuántas van hoy. */
 export async function POST(request: NextRequest) {
   if (!isPrueba(request)) return reply({ error: "cerrado" }, 403);
@@ -53,7 +66,7 @@ export async function POST(request: NextRequest) {
   } catch {
     return reply({ error: "datos" }, 400);
   }
-  const session = open<{ user: User }>("sesion", body?.sesion);
+  const session = await readSession(body?.sesion);
   if (!session) return reply({ error: "sesion" }, 401);
   if (!isLang(body.idioma)) return reply({ error: "datos" }, 400);
 
