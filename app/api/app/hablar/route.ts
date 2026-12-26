@@ -1,23 +1,24 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
-import { clientSecret, open, type User, siteOrigin } from "@/lib/acceso";
+import { contador } from "@/lib/cuenta";
 import { buscarDato } from "@/lib/datos";
 import { instruccionesPaso, instruccionesVoz, leerPaso, leerRespuesta, modeloOido, modeloVoz, type Turno } from "@/lib/hablar";
 import { isLang } from "@/lib/idiomas";
+import { frases } from "@/lib/planes";
+import { isPrueba, readSession } from "@/lib/sesion";
+import { hayPagos } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 
-/** De momento solo contesta a la versión de prueba. Aquí está la huella de su clave, no la clave. */
-const pruebaHuella = "2a0ee9866dab0314b9a08afb4cd5d866c4d407e2d9a17f4d11d789063258fc91";
-const porDia = 100;
+/** Mientras no haya planes puestos, para probar. */
+const sinPlanes = 100;
 const pasosPorDia = 300;
 /** Los pasos se apuntan de diez en diez, uno de cada diez al azar: la cuenta sale igual y se escribe diez veces menos. */
 const salto = 10;
 
 type Env = {
   AI?: { run(model: string, input: object): Promise<unknown> };
-  PREGUNTAS?: { get(key: string): Promise<string | null>; put(key: string, value: string, options: { expirationTtl: number }): Promise<void> };
+  PREGUNTAS?: { get(key: string): Promise<string | null>; put(key: string, value: string, options?: { expirationTtl: number }): Promise<void> };
 };
 
 type Peticion = { sesion?: unknown; idioma?: unknown; audio?: unknown; texto?: unknown; imagen?: unknown; historia?: unknown; ahora?: unknown; meta?: unknown; titulo?: unknown; botones?: unknown; pasos?: unknown };
@@ -30,29 +31,11 @@ const clean = (value: unknown, max: number) => (typeof value === "string" ? valu
 const conPrisa = <T,>(work: Promise<T>, seconds = 20) =>
   Promise.race([work, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), seconds * 1000))]);
 
-function isPrueba(request: NextRequest) {
-  const given = createHash("sha256").update(request.headers.get("x-zentux-prueba") ?? "").digest();
-  return timingSafeEqual(given, Buffer.from(pruebaHuella, "hex"));
-}
-
 function readHistory(value: unknown): Turno[] {
   if (!Array.isArray(value)) return [];
   const turns = value.slice(-6).map((item): Turno => ({ de: item?.de === "ia" ? "ia" : "persona", texto: clean(item?.texto, 400) })).filter((turn) => turn.texto);
   while (turns[0]?.de === "ia") turns.shift();
   return turns;
-}
-
-/** La vista previa no tiene la llave de las sesiones: le pregunta a zentux.gg, que ya sabe comprobarlas. */
-async function readSession(token: unknown): Promise<{ user: User } | null> {
-  if (clientSecret()) return open<{ user: User }>("sesion", token);
-  if (typeof token !== "string" || token.length > 4000) return null;
-  try {
-    const response = await fetch(`${siteOrigin}/api/app/sesion`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sesion: token }), signal: AbortSignal.timeout(8000) });
-    const answer = response.ok ? ((await response.json()) as { activa?: boolean; usuario?: User }) : null;
-    return answer?.activa && answer.usuario?.id ? { user: answer.usuario } : null;
-  } catch {
-    return null;
-  }
 }
 
 /** La app manda una frase de voz o su texto, y a veces una foto de la ventana. No se guarda nada de eso, solo cuántas van hoy. */
@@ -73,8 +56,6 @@ export async function POST(request: NextRequest) {
   const env = getCloudflareContext().env as unknown as Env;
   if (!env.AI) return reply({ error: "agotado" }, 503);
 
-  const day = new Date().toISOString().slice(0, 10);
-  const counter = (kind: string) => `${kind}-` + createHash("sha256").update(`${clientSecret()}|${kind}|${day}|${session.user.id}`).digest("base64url").slice(0, 24);
   const count = async (key: string) => Number((await env.PREGUNTAS?.get(key).catch(() => null)) ?? 0);
 
   /** Un paso de una tarea en la pantalla. No gasta frases, pero tiene su propio tope al día. */
@@ -82,7 +63,7 @@ export async function POST(request: NextRequest) {
   const meta = clean(body.meta, 300);
   const botones = strings(body.botones, 90, 110);
   if (meta && botones.length) {
-    const stepKey = counter("paso");
+    const stepKey = contador(session.user.id, "paso");
     const steps = await count(stepKey);
     if (steps >= pasosPorDia) return reply({ error: "diario" }, 429);
     if (Math.random() < 1 / salto) await env.PREGUNTAS?.put(stepKey, String(steps + salto), { expirationTtl: 86400 }).catch(() => {});
@@ -101,9 +82,10 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const key = counter("voz");
+  const { tope, prueba } = hayPagos() ? await frases(session.user.id) : { tope: sinPlanes, prueba: false };
+  const key = contador(session.user.id, prueba ? "gratis" : "voz");
   const used = await count(key);
-  if (used >= porDia) return reply({ error: "diario" }, 429);
+  if (used >= tope) return reply({ error: prueba ? "plan" : "diario" }, prueba ? 402 : 429);
 
   try {
     let texto = clean(body.texto, 300);
@@ -151,8 +133,8 @@ export async function POST(request: NextRequest) {
       result.decir = second.decir || found.slice(0, 200);
     }
     // Pedir la foto también cuenta: si no, pedirla sin mandarla sería gratis para siempre.
-    await env.PREGUNTAS?.put(key, String(used + 1), { expirationTtl: 86400 }).catch(() => {});
-    return reply({ texto, ...result, quedan: porDia - used - 1 });
+    await env.PREGUNTAS?.put(key, String(used + 1), prueba ? undefined : { expirationTtl: 86400 }).catch(() => {});
+    return reply({ texto, ...result, quedan: tope - used - 1 });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(JSON.stringify({ at: "hablar", message: message.slice(0, 300) }));

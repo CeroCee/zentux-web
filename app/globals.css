@@ -674,6 +674,86 @@ a.z-mini:hover {
   font-size: 18px;
 }
 
+/* Planes */
+.z-plans-status {
+  min-height: 60px;
+  margin-top: 28px;
+  color: #cfccc8;
+}
+
+.z-plans-status strong {
+  color: var(--hueso);
+}
+
+.z-plans-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 0 40px;
+  border-block: 1px solid var(--linea);
+}
+
+.z-plans-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 32px 28px 36px;
+}
+
+.z-plans-list li + li {
+  border-left: 1px solid var(--linea);
+}
+
+.z-plans-list li.is-mine {
+  box-shadow: inset 0 3px 0 var(--hilo);
+}
+
+.z-plans-list h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.z-plans-price {
+  color: var(--gris);
+}
+
+.z-plans-price strong {
+  color: var(--hueso);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.z-plans-list .z-button {
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.z-plans-list .z-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.z-plans > .z-note {
+  max-width: 70ch;
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  .z-plans-list {
+    grid-template-columns: 1fr;
+  }
+
+  .z-plans-list li {
+    padding: 26px 0 30px;
+  }
+
+  .z-plans-list li + li {
+    border-left: 0;
+    border-top: 1px solid var(--linea);
+  }
+}
+
 /* Guía de instalación: dibujos de lo que se ve en la pantalla */
 .z-guide {
   display: grid;

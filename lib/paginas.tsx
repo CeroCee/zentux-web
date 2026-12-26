@@ -61,6 +61,14 @@ export const signInMetadata = (lang: Lang): Metadata => ({
   alternates: { canonical: `${siteUrl}${localPath(lang, "/entrar")}` },
 });
 
+const plansTitle: Record<Lang, string> = { es: "Planes", en: "Plans", pt: "Planos" };
+
+export const plansMetadata = (lang: Lang): Metadata => ({
+  title: `${plansTitle[lang]} | Zentux`,
+  robots: { index: false },
+  alternates: { canonical: `${siteUrl}${localPath(lang, "/planes")}` },
+});
+
 export function RootDocument({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     <html lang={htmlLang[lang]}>
