@@ -102,7 +102,7 @@ const es = {
     error: "No llegó la respuesta. Prueba otra vez.",
   },
   faq: [
-    { q: "¿Zentux es gratis?", a: "Sí, todos los programas. No hay licencias ni pagos." },
+    { q: "¿Zentux es gratis?", a: "Sí, todos los programas son gratis. Lo único de pago es Zentux Plus, que te deja hablar con Zentux por voz; es opcional." },
     {
       q: "¿Qué necesito para abrir v7 y Optimizer Pro?",
       a: "Estar en el Discord de Zentux, que también es gratis. La primera vez, el programa abre esta página, entras con tu cuenta de Discord y listo. Zentux v6 y Cursor no piden cuenta.",
@@ -368,7 +368,7 @@ const en: Texts = {
     error: "The answer didn't arrive. Try again.",
   },
   faq: [
-    { q: "Is Zentux free?", a: "Yes, every app. There are no licenses and no payments." },
+    { q: "Is Zentux free?", a: "Yes, every app is free. The only paid option is Zentux Plus, which lets you talk to Zentux by voice; it's optional." },
     {
       q: "What do I need to open v7 and Optimizer Pro?",
       a: "To be in the Zentux Discord, which is also free. The first time, the app opens this page, you sign in with your Discord account and you're set. Zentux v6 and Cursor don't ask for an account.",
@@ -618,7 +618,7 @@ const pt: Texts = {
     error: "A resposta não chegou. Tente de novo.",
   },
   faq: [
-    { q: "A Zentux é grátis?", a: "Sim, todos os programas. Não há licenças nem pagamentos." },
+    { q: "A Zentux é grátis?", a: "Sim, todos os programas são grátis. A única coisa paga é o Zentux Plus, que deixa você falar com o Zentux por voz; é opcional." },
     {
       q: "O que preciso para abrir o v7 e o Optimizer Pro?",
       a: "Estar no Discord da Zentux, que também é grátis. Na primeira vez, o programa abre esta página, você entra com sua conta do Discord e pronto. O Zentux v6 e o Cursor não pedem conta.",
