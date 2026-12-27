@@ -28,7 +28,8 @@ export async function POST(request: NextRequest) {
   if (member === false) {
     const sub = await leerSub(env, session.user.id);
     if (sub) await cancelarSubStripe(sub);
-    return reply({ activa: false, motivo: "baneado" }, 403);
+    // 401 para que la app lo trate como sesión rechazada y cierre sesión (bloquea la app).
+    return reply({ activa: false, motivo: "baneado" }, 401);
   }
 
   return reply({ activa: true, sesion: body?.sesion, expira: session.exp, usuario: session.user });
