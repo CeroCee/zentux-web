@@ -32,3 +32,33 @@ export function useAccount() {
 
   return { account, signOut };
 }
+
+export type Subscription = { active: boolean; plan: string | null; frasesDia: number };
+
+/** El plan del usuario (Zentux Plus). undefined: cargando; null: sin sesión. */
+export function useSubscription(account: Account | null | undefined) {
+  const [sub, setSub] = useState<Subscription | null | undefined>(undefined);
+
+  useEffect(() => {
+    if (account === undefined) return;
+    if (!account) {
+      setSub(null);
+      return;
+    }
+    let cancelled = false;
+    const vacio: Subscription = { active: false, plan: null, frasesDia: 0 };
+    fetch("/api/account/subscription", { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<Subscription>) : vacio))
+      .then((d) => {
+        if (!cancelled) setSub(d ?? vacio);
+      })
+      .catch(() => {
+        if (!cancelled) setSub(vacio);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [account]);
+
+  return sub;
+}

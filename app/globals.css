@@ -1701,3 +1701,28 @@ a.z-mini:hover {
   font-size: 14px;
   line-height: 1.5;
 }
+
+/* Estado del plan (Zentux Plus) en la cuenta y el header */
+.z-plan-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 2px 0 10px;
+}
+.z-plus-badge {
+  background: var(--hilo);
+  color: #fff;
+  font: 600 12px/1 var(--texto);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.z-plan-detail { color: var(--gris); font-size: 14px; }
+.z-plus-chip {
+  background: var(--hilo);
+  color: #fff;
+  font: 600 10px/1 var(--texto);
+  padding: 3px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
