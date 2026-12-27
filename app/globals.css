@@ -1625,3 +1625,71 @@ a.z-mini:hover {
   color: #cfccc8;
   font-size: 18px;
 }
+
+/* Zentux Plus — precios */
+.z-freeplus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+.z-freeplus > div {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  padding: 20px;
+}
+.z-freeplus h2 { font: 600 17px/1.2 var(--titulos); margin: 0 0 8px; }
+.z-freeplus p { color: var(--gris); margin: 0; }
+
+.z-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 8px 0 20px;
+}
+.z-plan {
+  position: relative;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.z-plan-popular { border-color: var(--hilo); }
+.z-plan-badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--hilo);
+  color: #fff;
+  font: 600 11px/1 var(--texto);
+  letter-spacing: 0.02em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.z-plan h3 { font: 600 18px/1 var(--titulos); margin: 4px 0 0; }
+.z-plan-price { font: 700 34px/1 var(--titulos); margin: 6px 0 0; }
+.z-plan-price span { font: 500 14px/1 var(--texto); color: var(--gris); margin-left: 2px; }
+.z-plan-frases { color: var(--gris); margin: 0 0 6px; }
+.z-plan .z-button { width: 100%; margin-top: auto; border: 0; cursor: pointer; }
+.z-plan .z-button:disabled { opacity: 0.6; cursor: default; }
+.z-plan-current {
+  margin-top: auto;
+  color: var(--hueso);
+  font-weight: 600;
+  padding: 11px 0;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+.z-plan-error { color: var(--hilo); text-align: center; }
+
+@media (max-width: 720px) {
+  .z-freeplus,
+  .z-plans { grid-template-columns: 1fr; }
+}

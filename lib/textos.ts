@@ -38,6 +38,25 @@ const es = {
   freeNoAccount: "Gratis, sin cuenta",
   version: (version: string) => `Versión ${version}`,
 
+  plus: {
+    title: "Zentux Plus",
+    lead: "Zentux es gratis y seguirá siéndolo. Plus añade una sola cosa: hablar con Zentux por voz.",
+    freeTitle: "Siempre gratis",
+    freeText: "El autoclicker, el optimizador, los perfiles por juego y todo lo demás. Sin pagar nada.",
+    plusTitle: "Con Zentux Plus",
+    plusText: "Le hablas y te entiende: abre programas, sube el volumen, pone música, busca y hasta mira tu pantalla para ayudarte.",
+    month: "/mes",
+    day: "frases al día",
+    popular: "El más elegido",
+    choose: "Suscribirme",
+    current: "Tu plan actual",
+    signIn: "Entra con Discord para suscribirte",
+    note: "Puedes cancelar cuando quieras desde tu cuenta.",
+    opening: "Abriendo el pago seguro…",
+    error: "No se pudo iniciar el pago. Intenta de nuevo.",
+    names: { basico: "Básico", plus: "Plus", pro: "Pro" }
+  },
+
   install: {
     title: "Cómo instalar",
     text: "Son cuatro pasos. Los avisos de Windows salen porque Zentux es una marca pequeña y Windows todavía no conoce el archivo.",
@@ -284,6 +303,25 @@ const en: Texts = {
   freeNoAccount: "Free, no account needed",
   version: (version) => `Version ${version}`,
 
+  plus: {
+    title: "Zentux Plus",
+    lead: "Zentux is free and always will be. Plus adds one thing: talking to Zentux by voice.",
+    freeTitle: "Always free",
+    freeText: "The autoclicker, the optimizer, per-game profiles and everything else. At no cost.",
+    plusTitle: "With Zentux Plus",
+    plusText: "You talk and it understands: it opens apps, changes the volume, plays music, searches and even looks at your screen to help.",
+    month: "/mo",
+    day: "phrases a day",
+    popular: "Most popular",
+    choose: "Subscribe",
+    current: "Your current plan",
+    signIn: "Sign in with Discord to subscribe",
+    note: "You can cancel anytime from your account.",
+    opening: "Opening secure checkout…",
+    error: "We couldn't start the payment. Try again.",
+    names: { basico: "Basic", plus: "Plus", pro: "Pro" }
+  },
+
   install: {
     title: "How to install",
     text: "It takes four steps. Windows shows warnings because Zentux is a small brand and Windows doesn't know the file yet.",
@@ -513,6 +551,25 @@ const pt: Texts = {
   freeMembers: "Grátis para membros do nosso Discord",
   freeNoAccount: "Grátis, sem conta",
   version: (version) => `Versão ${version}`,
+
+  plus: {
+    title: "Zentux Plus",
+    lead: "O Zentux é grátis e vai continuar sendo. O Plus adiciona uma coisa: falar com o Zentux por voz.",
+    freeTitle: "Sempre grátis",
+    freeText: "O autoclicker, o otimizador, os perfis por jogo e todo o resto. Sem pagar nada.",
+    plusTitle: "Com o Zentux Plus",
+    plusText: "Você fala e ele entende: abre programas, muda o volume, toca música, busca e até olha sua tela para ajudar.",
+    month: "/mês",
+    day: "frases por dia",
+    popular: "O mais escolhido",
+    choose: "Assinar",
+    current: "Seu plano atual",
+    signIn: "Entre com Discord para assinar",
+    note: "Você pode cancelar quando quiser pela sua conta.",
+    opening: "Abrindo o pagamento seguro…",
+    error: "Não foi possível iniciar o pagamento. Tente de novo.",
+    names: { basico: "Básico", plus: "Plus", pro: "Pro" }
+  },
 
   install: {
     title: "Como instalar",
