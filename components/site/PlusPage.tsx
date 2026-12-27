@@ -72,6 +72,8 @@ export function PlusPage() {
         </div>
       </section>
 
+      <p className="z-frases-note">{t.frasesNote}</p>
+
       <section className="z-plans">
         {PLANS.map((p) => {
           const isCurrent = current === p.id;

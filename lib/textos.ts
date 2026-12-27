@@ -54,6 +54,7 @@ const es = {
     note: "Puedes cancelar cuando quieras desde tu cuenta.",
     opening: "Abriendo el pago seguro…",
     error: "No se pudo iniciar el pago. Intenta de nuevo.",
+    frasesNote: "Hablarle y hacer acciones (abrir cosas, volumen, música) no gasta frases. Las frases solo cuentan en lo importante: conversar con él o que mire tu pantalla.",
     names: { basico: "Básico", plus: "Plus", pro: "Pro" }
   },
 
@@ -319,6 +320,7 @@ const en: Texts = {
     note: "You can cancel anytime from your account.",
     opening: "Opening secure checkout…",
     error: "We couldn't start the payment. Try again.",
+    frasesNote: "Talking and doing actions (opening things, volume, music) doesn't use phrases. Phrases only count for the important stuff: chatting with Zentux or having it look at your screen.",
     names: { basico: "Basic", plus: "Plus", pro: "Pro" }
   },
 
@@ -568,6 +570,7 @@ const pt: Texts = {
     note: "Você pode cancelar quando quiser pela sua conta.",
     opening: "Abrindo o pagamento seguro…",
     error: "Não foi possível iniciar o pagamento. Tente de novo.",
+    frasesNote: "Falar e fazer ações (abrir coisas, volume, música) não gasta frases. As frases só contam no importante: conversar com ele ou ele olhar sua tela.",
     names: { basico: "Básico", plus: "Plus", pro: "Pro" }
   },
 

@@ -1693,3 +1693,11 @@ a.z-mini:hover {
   .z-freeplus,
   .z-plans { grid-template-columns: 1fr; }
 }
+.z-frases-note {
+  color: var(--gris);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
