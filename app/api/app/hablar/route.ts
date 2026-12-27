@@ -37,7 +37,7 @@ function readHistory(value: unknown): Turno[] {
 /** Hablar con Zentux es Zentux Plus: pregunta al servidor de licencias si el usuario tiene un plan activo y cuántas frases/día le tocan. */
 type Plan = { active: boolean; plan: string | null; frasesDia: number };
 async function getPlan(discordUserId: string, env: Env): Promise<Plan | null> {
-  const base = String(process.env.LICENSE_API_URL || "").replace(/\/+$/, "");
+  const base = String(process.env.LICENSE_API_URL || process.env.NEXT_PUBLIC_LICENSE_API_URL || "").replace(/\/+$/, "");
   const secret = String(process.env.WEB_APP_SECRET || "");
   if (!base || !secret) return null;
   const cacheKey = "plan-" + createHash("sha256").update(`${clientSecret()}|plan|${discordUserId}`).digest("base64url").slice(0, 24);
