@@ -1,6 +1,8 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { isLang, localPath, type Lang } from "@/lib/idiomas";
 import { appCallback, open, seal, sessionSeconds, signInWithDiscord, siteOrigin } from "@/lib/acceso";
+import { guardarRefresh, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
 
@@ -27,8 +29,14 @@ export async function GET(request: NextRequest) {
   if (!code) return page(params.get("error") === "access_denied" ? "cancelado" : "error");
 
   try {
-    const { user, member } = await signInWithDiscord(code);
+    const { user, member, refreshToken } = await signInWithDiscord(code);
     if (!member) return page("no-miembro");
+
+    // Guardamos el token de refresco para re-comprobar su membresía (baneo = fuera de las apps).
+    try {
+      const env = getCloudflareContext().env as unknown as PlusEnv;
+      await guardarRefresh(env, user.id, refreshToken);
+    } catch {}
 
     let response: NextResponse;
     if (state.app && state.challenge) {

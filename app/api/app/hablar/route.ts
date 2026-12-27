@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { clientSecret, open, type User } from "@/lib/acceso";
 import { instruccionesVoz, leerRespuesta, modeloOido, modeloVoz, type Turno } from "@/lib/hablar";
 import { isLang } from "@/lib/idiomas";
+import { leerSub, planFrases, sigueEnDiscord, subActivo, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
 
@@ -11,9 +12,8 @@ export const dynamic = "force-dynamic";
 const pruebaHuella = "2a0ee9866dab0314b9a08afb4cd5d866c4d407e2d9a17f4d11d789063258fc91";
 const porDia = 100;
 
-type Env = {
+type Env = PlusEnv & {
   AI?: { run(model: string, input: object): Promise<unknown> };
-  PREGUNTAS?: { get(key: string): Promise<string | null>; put(key: string, value: string, options: { expirationTtl: number }): Promise<void> };
 };
 
 type Peticion = { sesion?: unknown; idioma?: unknown; audio?: unknown; texto?: unknown; imagen?: unknown; historia?: unknown; ahora?: unknown };
@@ -34,33 +34,6 @@ function readHistory(value: unknown): Turno[] {
   return turns;
 }
 
-/** Hablar con Zentux es Zentux Plus: pregunta al servidor de licencias si el usuario tiene un plan activo y cuántas frases/día le tocan. */
-type Plan = { active: boolean; plan: string | null; frasesDia: number };
-async function getPlan(discordUserId: string, env: Env): Promise<Plan | null> {
-  const base = String(process.env.LICENSE_API_URL || process.env.NEXT_PUBLIC_LICENSE_API_URL || "").replace(/\/+$/, "");
-  const secret = String(process.env.WEB_APP_SECRET || "");
-  if (!base || !secret) return null;
-  const cacheKey = "plan-" + createHash("sha256").update(`${clientSecret()}|plan|${discordUserId}`).digest("base64url").slice(0, 24);
-  const cached = await env.PREGUNTAS?.get(cacheKey).catch(() => null);
-  if (cached) {
-    try { return JSON.parse(cached) as Plan; } catch {}
-  }
-  try {
-    const r = await fetch(`${base}/api/web/subscription`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-web-secret": secret },
-      body: JSON.stringify({ discordUserId }),
-    });
-    if (!r.ok) return null;
-    const data = (await r.json()) as Partial<Plan>;
-    const plan: Plan = { active: Boolean(data.active), plan: data.plan ?? null, frasesDia: Number(data.frasesDia) || 0 };
-    await env.PREGUNTAS?.put(cacheKey, JSON.stringify(plan), { expirationTtl: 60 }).catch(() => {});
-    return plan;
-  } catch {
-    return null;
-  }
-}
-
 /** La app manda una frase de voz o su texto, y a veces una foto de la ventana. No se guarda nada de eso, solo cuántas van hoy. */
 export async function POST(request: NextRequest) {
   const raw = await request.text();
@@ -78,14 +51,16 @@ export async function POST(request: NextRequest) {
   const env = getCloudflareContext().env as unknown as Env;
   if (!env.AI) return reply({ error: "agotado" }, 503);
 
-  // Candado Zentux Plus: la versión de prueba pasa; el resto necesita plan activo.
+  // Candado Zentux Plus: la versión de prueba pasa; el resto necesita estar en el Discord y tener plan activo.
   const prueba = isPrueba(request);
   let cap = porDia;
   if (!prueba) {
-    const plan = await getPlan(session.user.id, env);
-    if (plan === null) return reply({ error: "verificacion" }, 503);
-    if (!plan.active) return reply({ error: "plan", plan: plan.plan }, 402);
-    cap = plan.frasesDia > 0 ? plan.frasesDia : porDia;
+    const member = await sigueEnDiscord(env, session.user.id);
+    if (member === false) return reply({ error: "sesion" }, 403); // baneado del Discord → fuera
+    const sub = await leerSub(env, session.user.id);
+    if (!subActivo(sub)) return reply({ error: "plan", plan: sub?.plan ?? null }, 402);
+    const n = planFrases(sub!.plan);
+    cap = n > 0 ? n : porDia;
   }
 
   const day = new Date().toISOString().slice(0, 10);

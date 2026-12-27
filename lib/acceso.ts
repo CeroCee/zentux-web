@@ -11,7 +11,7 @@ export const appCallback = "http://127.0.0.1:39137/discord/callback/";
 export const apps = ["v7", "optimizer"] as const;
 export type AppId = (typeof apps)[number];
 
-const discordApi = process.env.DISCORD_API_URL || "https://discord.com/api/v10";
+export const discordApi = process.env.DISCORD_API_URL || "https://discord.com/api/v10";
 export const authorizeUrl = process.env.DISCORD_AUTHORIZE_URL || "https://discord.com/oauth2/authorize";
 export const sessionSeconds = 30 * 24 * 60 * 60;
 
@@ -29,12 +29,12 @@ function signature(kind: string, body: string) {
 }
 
 /** Cada tipo de sello se firma aparte: uno no sirve en lugar de otro. */
-export function seal(kind: "estado" | "ticket" | "sesion", data: object, seconds: number) {
+export function seal(kind: "estado" | "ticket" | "sesion" | "refresh", data: object, seconds: number) {
   const body = Buffer.from(JSON.stringify({ ...data, exp: now() + seconds })).toString("base64url");
   return `${body}.${signature(kind, body)}`;
 }
 
-export function open<T>(kind: "estado" | "ticket" | "sesion", token: unknown): (T & { exp: number }) | null {
+export function open<T>(kind: "estado" | "ticket" | "sesion" | "refresh", token: unknown): (T & { exp: number }) | null {
   if (typeof token !== "string" || token.length > 4000 || !clientSecret()) return null;
   const [body, given] = token.split(".");
   if (!body || !given) return null;
@@ -57,7 +57,7 @@ export const isApp = (value: string): value is AppId => (apps as readonly string
 type DiscordUser = { id: string; username: string; global_name?: string | null; avatar?: string | null };
 
 /** Cambia el código por la cuenta y comprueba si está en el servidor de Zentux. No guarda nada de Discord. */
-export async function signInWithDiscord(code: string): Promise<{ user: User; member: boolean }> {
+export async function signInWithDiscord(code: string): Promise<{ user: User; member: boolean; refreshToken: string }> {
   const tokenResponse = await fetch(`${discordApi}/oauth2/token`, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -70,7 +70,10 @@ export async function signInWithDiscord(code: string): Promise<{ user: User; mem
     }),
   });
   if (!tokenResponse.ok) throw new Error(`Discord token ${tokenResponse.status}`);
-  const { access_token: accessToken } = (await tokenResponse.json()) as { access_token: string };
+  const { access_token: accessToken, refresh_token: refreshToken } = (await tokenResponse.json()) as {
+    access_token: string;
+    refresh_token?: string;
+  };
   const headers = { authorization: `Bearer ${accessToken}` };
 
   const [userResponse, memberResponse] = await Promise.all([
@@ -83,6 +86,7 @@ export async function signInWithDiscord(code: string): Promise<{ user: User; mem
   const discord = (await userResponse.json()) as DiscordUser;
   return {
     member: memberResponse.ok,
+    refreshToken: refreshToken || "",
     user: {
       id: discord.id,
       name: discord.global_name || discord.username,

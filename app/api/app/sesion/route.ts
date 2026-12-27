@@ -1,5 +1,7 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { challengeOf, open, seal, sessionSeconds, type User } from "@/lib/acceso";
+import { cancelarSubStripe, leerSub, sigueEnDiscord, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
 
@@ -18,5 +20,16 @@ export async function POST(request: NextRequest) {
 
   const session = open<{ user: User }>("sesion", body?.sesion);
   if (!session) return reply({ activa: false, motivo: "sesion" }, 401);
+
+  // El "pase": cada vez que la app revalida, comprobamos que sigue en el Discord.
+  // Si lo banearon, lo sacamos de las apps y le cancelamos el Plus para no cobrarle.
+  const env = getCloudflareContext().env as unknown as PlusEnv;
+  const member = await sigueEnDiscord(env, session.user.id);
+  if (member === false) {
+    const sub = await leerSub(env, session.user.id);
+    if (sub) await cancelarSubStripe(sub);
+    return reply({ activa: false, motivo: "baneado" }, 403);
+  }
+
   return reply({ activa: true, sesion: body?.sesion, expira: session.exp, usuario: session.user });
 }
