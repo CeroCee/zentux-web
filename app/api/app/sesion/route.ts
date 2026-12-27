@@ -1,6 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
-import { challengeOf, open, seal, sessionSeconds, type User } from "@/lib/acceso";
+import { challengeOf, open, seal, SESSION_EPOCH, sessionSeconds, type User } from "@/lib/acceso";
 import { cancelarSubStripe, leerSub, sigueEnDiscord, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
   if (typeof body?.ticket === "string" && typeof body.verificador === "string" && body.verificador.length <= 200) {
     const ticket = open<{ user: User; challenge: string }>("ticket", body.ticket);
     if (!ticket || challengeOf(body.verificador) !== ticket.challenge) return reply({ activa: false, motivo: "ticket" }, 401);
-    const sesion = seal("sesion", { user: ticket.user }, sessionSeconds);
+    const sesion = seal("sesion", { user: ticket.user, epoch: SESSION_EPOCH }, sessionSeconds);
     return reply({ activa: true, sesion, expira: Math.floor(Date.now() / 1000) + sessionSeconds, usuario: ticket.user });
   }
 

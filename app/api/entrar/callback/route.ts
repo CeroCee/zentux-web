@@ -1,7 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { isLang, localPath, type Lang } from "@/lib/idiomas";
-import { appCallback, open, seal, sessionSeconds, signInWithDiscord, siteOrigin } from "@/lib/acceso";
+import { appCallback, open, seal, SESSION_EPOCH, sessionSeconds, signInWithDiscord, siteOrigin } from "@/lib/acceso";
 import { guardarRefresh, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
       response = page("listo");
     }
     const cookie = { secure: true, sameSite: "lax", path: "/", maxAge: sessionSeconds } as const;
-    response.cookies.set("zx_sesion", seal("sesion", { user }, sessionSeconds), { ...cookie, httpOnly: true });
+    response.cookies.set("zx_sesion", seal("sesion", { user, epoch: SESSION_EPOCH }, sessionSeconds), { ...cookie, httpOnly: true });
     // Aviso sin datos para que la web solo pregunte por la cuenta si hay una.
     response.cookies.set("zx_hay", "1", cookie);
     return response;

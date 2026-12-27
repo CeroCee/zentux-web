@@ -14,6 +14,8 @@ export type AppId = (typeof apps)[number];
 export const discordApi = process.env.DISCORD_API_URL || "https://discord.com/api/v10";
 export const authorizeUrl = process.env.DISCORD_AUTHORIZE_URL || "https://discord.com/oauth2/authorize";
 export const sessionSeconds = 30 * 24 * 60 * 60;
+// Época de sesión: súbela para invalidar todas las sesiones existentes y forzar re-entrada.
+export const SESSION_EPOCH = 2;
 
 export type User = { id: string; name: string; avatar: string | null };
 
@@ -43,6 +45,8 @@ export function open<T>(kind: "estado" | "ticket" | "sesion" | "refresh", token:
   if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
   try {
     const data = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as T & { exp: number };
+    // Las sesiones de una época anterior dejan de valer (fuerza re-entrada tras el lanzamiento del Plus).
+    if (kind === "sesion" && (data as { epoch?: number }).epoch !== SESSION_EPOCH) return null;
     return data.exp > now() ? data : null;
   } catch {
     return null;
