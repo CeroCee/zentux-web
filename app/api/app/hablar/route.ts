@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
   if (!prueba) {
     const plan = await getPlan(session.user.id, env);
     if (plan === null) return reply({ error: "verificacion" }, 503);
-    if (!plan.active) return reply({ error: "premium", plan: plan.plan }, 402);
+    if (!plan.active) return reply({ error: "plan", plan: plan.plan }, 402);
     cap = plan.frasesDia > 0 ? plan.frasesDia : porDia;
   }
 
