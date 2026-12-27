@@ -64,6 +64,10 @@ const es = {
     ask: "Mandar una captura en Discord",
     full: "Ver la guía completa",
     desc: "Instala Zentux paso a paso y entiende los avisos de Windows y del antivirus.",
+    verify: "Verifica tu descarga (opcional)",
+    verifyText: "Para asegurarte de que tu archivo es el oficial y nadie lo modificó, compara su huella SHA-256 con esta:",
+    verifyHow: "En PowerShell, dentro de la carpeta del archivo: Get-FileHash \"Zentux v7.exe\" -Algorithm SHA256. Si el código coincide, es el oficial.",
+    hash: "7E81B2C6791722FFB27923406A38EFA91FECFE165722C862814B3C057BB9C3B4",
   },
   ask: {
     title: "Pregunta lo que quieras",
@@ -306,6 +310,10 @@ const en: Texts = {
     ask: "Send a screenshot on Discord",
     full: "See the full guide",
     desc: "Install Zentux step by step and understand Windows and antivirus warnings.",
+    verify: "Verify your download (optional)",
+    verifyText: "To make sure your file is the official one and nobody changed it, compare its SHA-256 hash with this one:",
+    verifyHow: "In PowerShell, inside the file's folder: Get-FileHash \"Zentux v7.exe\" -Algorithm SHA256. If the code matches, it is the official file.",
+    hash: "7E81B2C6791722FFB27923406A38EFA91FECFE165722C862814B3C057BB9C3B4",
   },
   ask: {
     title: "Ask anything",
@@ -532,6 +540,10 @@ const pt: Texts = {
     ask: "Mandar uma captura no Discord",
     full: "Ver o guia completo",
     desc: "Instale o Zentux passo a passo e entenda os avisos do Windows e do antivírus.",
+    verify: "Verifique o seu download (opcional)",
+    verifyText: "Para ter certeza de que o seu arquivo é o oficial e ninguém o alterou, compare o hash SHA-256 com este:",
+    verifyHow: "No PowerShell, dentro da pasta do arquivo: Get-FileHash \"Zentux v7.exe\" -Algorithm SHA256. Se o código coincidir, é o oficial.",
+    hash: "7E81B2C6791722FFB27923406A38EFA91FECFE165722C862814B3C057BB9C3B4",
   },
   ask: {
     title: "Pergunte o que quiser",

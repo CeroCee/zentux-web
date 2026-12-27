@@ -813,6 +813,37 @@ a.z-mini:hover {
   color: #cfccc8;
 }
 
+.z-verify {
+  display: grid;
+  gap: 10px;
+  margin: 40px 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--linea);
+}
+
+.z-verify h2 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.z-verify p {
+  max-width: 68ch;
+  color: #cfccc8;
+}
+
+.z-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-all;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--linea);
+  color: #e8e6e3;
+  user-select: all;
+}
+
 .z-chat-guide > h3 {
   margin-top: 28px;
   font-size: 17px;

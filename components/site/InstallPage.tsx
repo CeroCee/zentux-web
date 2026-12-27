@@ -27,6 +27,12 @@ export function InstallPage() {
           <p>{t.blockText}</p>
         </div>
       </section>
+      <section className="z-verify">
+        <h2>{t.verify}</h2>
+        <p>{t.verifyText}</p>
+        <code className="z-hash">{t.hash}</code>
+        <p className="z-ask-note">{t.verifyHow}</p>
+      </section>
       <div className="z-actions">
         <Link className="z-button" href={localPath(lang, "/products")}>
           {products}
