@@ -34,9 +34,35 @@ function readHistory(value: unknown): Turno[] {
   return turns;
 }
 
+/** Hablar con Zentux es Zentux Plus: pregunta al servidor de licencias si el usuario tiene un plan activo y cuántas frases/día le tocan. */
+type Plan = { active: boolean; plan: string | null; frasesDia: number };
+async function getPlan(discordUserId: string, env: Env): Promise<Plan | null> {
+  const base = String(process.env.LICENSE_API_URL || "").replace(/\/+$/, "");
+  const secret = String(process.env.WEB_APP_SECRET || "");
+  if (!base || !secret) return null;
+  const cacheKey = "plan-" + createHash("sha256").update(`${clientSecret()}|plan|${discordUserId}`).digest("base64url").slice(0, 24);
+  const cached = await env.PREGUNTAS?.get(cacheKey).catch(() => null);
+  if (cached) {
+    try { return JSON.parse(cached) as Plan; } catch {}
+  }
+  try {
+    const r = await fetch(`${base}/api/web/subscription`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-web-secret": secret },
+      body: JSON.stringify({ discordUserId }),
+    });
+    if (!r.ok) return null;
+    const data = (await r.json()) as Partial<Plan>;
+    const plan: Plan = { active: Boolean(data.active), plan: data.plan ?? null, frasesDia: Number(data.frasesDia) || 0 };
+    await env.PREGUNTAS?.put(cacheKey, JSON.stringify(plan), { expirationTtl: 60 }).catch(() => {});
+    return plan;
+  } catch {
+    return null;
+  }
+}
+
 /** La app manda una frase de voz o su texto, y a veces una foto de la ventana. No se guarda nada de eso, solo cuántas van hoy. */
 export async function POST(request: NextRequest) {
-  if (!isPrueba(request)) return reply({ error: "cerrado" }, 403);
   const raw = await request.text();
   if (raw.length > 1_800_000) return reply({ error: "datos" }, 413);
   let body: Peticion;
@@ -52,10 +78,20 @@ export async function POST(request: NextRequest) {
   const env = getCloudflareContext().env as unknown as Env;
   if (!env.AI) return reply({ error: "agotado" }, 503);
 
+  // Candado Zentux Plus: la versión de prueba pasa; el resto necesita plan activo.
+  const prueba = isPrueba(request);
+  let cap = porDia;
+  if (!prueba) {
+    const plan = await getPlan(session.user.id, env);
+    if (plan === null) return reply({ error: "verificacion" }, 503);
+    if (!plan.active) return reply({ error: "premium", plan: plan.plan }, 402);
+    cap = plan.frasesDia > 0 ? plan.frasesDia : porDia;
+  }
+
   const day = new Date().toISOString().slice(0, 10);
   const key = "voz-" + createHash("sha256").update(`${clientSecret()}|voz|${day}|${session.user.id}`).digest("base64url").slice(0, 24);
   const used = Number((await env.PREGUNTAS?.get(key).catch(() => null)) ?? 0);
-  if (used >= porDia) return reply({ error: "diario" }, 429);
+  if (used >= cap) return reply({ error: "diario" }, 429);
 
   try {
     let texto = clean(body.texto, 300);
@@ -87,10 +123,10 @@ export async function POST(request: NextRequest) {
 
     const said = [...history.filter((turn) => turn.de === "persona").slice(-2).map((turn) => turn.texto), texto];
     const result = leerRespuesta(answer.choices?.[0]?.message?.content ?? "", said);
-    // Pedir la foto es media respuesta: se cuenta al contestar.
-    const cost = result.mirar && !image ? 0 : 1;
+    // Ver la pantalla cuesta 3 frases (lleva imagen). Pedir la foto es media respuesta: 0.
+    const cost = result.mirar && !image ? 0 : image ? 3 : 1;
     if (cost) await env.PREGUNTAS?.put(key, String(used + cost), { expirationTtl: 86400 }).catch(() => {});
-    return reply({ texto, ...result, quedan: porDia - used - cost });
+    return reply({ texto, ...result, quedan: Math.max(0, cap - used - cost) });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(JSON.stringify({ at: "hablar", message: message.slice(0, 300) }));
