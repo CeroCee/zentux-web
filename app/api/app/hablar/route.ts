@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { clientSecret, open, type User } from "@/lib/acceso";
-import { instruccionesVoz, leerRespuesta, modeloOido, modeloVoz, type Turno } from "@/lib/hablar";
+import { instruccionesPantalla, instruccionesVoz, leerPaso, leerRespuesta, modeloOido, modeloVoz, pantallaUsuario, type Turno } from "@/lib/hablar";
 import { isLang } from "@/lib/idiomas";
 import { planEfectivo, sigueEnDiscord, type PlusEnv } from "@/lib/plus";
 
@@ -16,7 +16,7 @@ type Env = PlusEnv & {
   AI?: { run(model: string, input: object): Promise<unknown> };
 };
 
-type Peticion = { sesion?: unknown; idioma?: unknown; audio?: unknown; texto?: unknown; imagen?: unknown; historia?: unknown; ahora?: unknown };
+type Peticion = { sesion?: unknown; idioma?: unknown; audio?: unknown; texto?: unknown; imagen?: unknown; historia?: unknown; ahora?: unknown; meta?: unknown; titulo?: unknown; botones?: unknown; pasos?: unknown };
 
 const reply = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "cache-control": "no-store" } });
 const isBase64 = (value: unknown, max: number): value is string => typeof value === "string" && value.length > 100 && value.length <= max && /^[A-Za-z0-9+/]+=*$/.test(value);
@@ -66,6 +66,35 @@ export async function POST(request: NextRequest) {
   const key = "voz-" + createHash("sha256").update(`${clientSecret()}|voz|${day}|${session.user.id}`).digest("base64url").slice(0, 24);
   const used = Number((await env.PREGUNTAS?.get(key).catch(() => null)) ?? 0);
   if (used >= cap) return reply({ error: "diario" }, 429);
+
+  // Pulsar por mí: la app manda el objetivo y la lista de lo que hay en pantalla; aquí se decide qué tocar.
+  if (Array.isArray(body.botones)) {
+    const meta = clean(body.meta, 200);
+    const titulo = clean(body.titulo, 200);
+    const botones = body.botones.slice(0, 90).map((item) => clean(item, 120)).filter(Boolean);
+    const pasos = Array.isArray(body.pasos) ? body.pasos.slice(0, 20).map((item) => clean(item, 120)).filter(Boolean) : [];
+    if (!meta || botones.length === 0) return reply({ error: "vacio" }, 422);
+    try {
+      const step = (await env.AI.run(modeloVoz, {
+        messages: [
+          { role: "system", content: instruccionesPantalla(body.idioma) },
+          { role: "user", content: pantallaUsuario(meta, titulo, botones, pasos) },
+        ],
+        max_completion_tokens: 30,
+        temperature: 0.2,
+        chat_template_kwargs: { enable_thinking: false },
+      })) as { choices?: { message?: { content?: string } }[] };
+      const paso = leerPaso(step.choices?.[0]?.message?.content ?? "", botones.length);
+      // Ver la pantalla y pulsar es de pago: 1 frase por tarea, solo en el primer paso.
+      const cost = pasos.length === 0 ? 1 : 0;
+      if (cost) await env.PREGUNTAS?.put(key, String(used + cost), { expirationTtl: 86400 }).catch(() => {});
+      return reply({ error: null, pulsar: paso.pulsar, bajar: paso.bajar, listo: paso.listo, decir: paso.decir, quedan: Math.max(0, cap - used - cost) });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(JSON.stringify({ at: "pantalla", message: message.slice(0, 300) }));
+      return /4006|neurons|daily/i.test(message) ? reply({ error: "agotado" }, 503) : reply({ error: "error" }, 502);
+    }
+  }
 
   try {
     let texto = clean(body.texto, 300);

@@ -152,3 +152,49 @@ export function leerRespuesta(raw: string, dichoPorLaPersona: string[]): { decir
   const promesaVacia = fallidas > 0 && !acciones.length && !mirar && !/\?|\b(no|not|can't|cannot|não|puedo|posso|could)\b/i.test(text);
   return { decir: promesaVacia ? "" : text.slice(0, 400), acciones, mirar };
 }
+
+// ---- Pulsar por mí: mira lo que hay en pantalla y decide qué tocar para lograr el objetivo.
+
+/** Instrucciones para elegir el siguiente botón/elemento a pulsar en la ventana de delante. */
+export function instruccionesPantalla(lang: Lang) {
+  return `You help a gamer press the right thing on the screen by voice, one step at a time. You get their goal, the window title, and a numbered list of things that can be pressed right now. Choose the single best next step.
+
+Reply with ONE line only, nothing else, in ${languages[lang]} only where text is asked:
+PRESS <number>            press that item
+SCROLL                    the target isn't in the list; scroll down to see more
+DONE <short message>      the goal is done
+STOP <short message>      it can't be done; say why in a few words
+
+Rules:
+- The goal is casual speech and may be vague: "that one", "this video", "one of those", "a random one", "the one on screen", "play something". For vague goals pick any real CONTENT item (a video, result, song, episode), never a menu, tab, sign-in, account, settings or ad item.
+- When the goal names part of a title, pick the item whose visible text is the closest match.
+- Phrases like "on the screen", "that shows", "right there", "this one" just mean "pick from what is listed"; they are not part of a title to match.
+- Prefer real content over navigation. Never pick anything about buying, paying, subscribing, deleting, sending or private data.
+- If the target plausibly needs more items and you have scrolled less than 3 times, SCROLL instead of guessing.
+- Keep DONE/STOP messages to 8 words, plain spoken words, no Markdown.`;
+}
+
+/** El objetivo y lo que hay en pantalla, como mensaje del usuario para el modelo. */
+export function pantallaUsuario(goal: string, title: string, buttons: string[], pressed: string[]) {
+  const list = buttons.map((b, i) => `${i + 1}. ${b}`).join("\n");
+  const tried = pressed.length ? `\nAlready pressed or tried (do not repeat): ${pressed.join("; ")}` : "";
+  return `Goal: ${goal}\nWindow: ${title || "unknown"}\nThings you can press now:\n${list}${tried}`;
+}
+
+/** Lee la respuesta de una línea del modelo y la vuelve segura para la app. */
+export function leerPaso(raw: string, count: number): { pulsar: number | null; bajar: boolean; listo: boolean; decir: string } {
+  const line = raw.split("\n").map((s) => s.trim()).find((s) => s.length > 0) ?? "";
+  const match = line.match(/^(PRESS|SCROLL|DONE|STOP)\b[:.\-\s]*(.*)$/i);
+  if (!match) return { pulsar: null, bajar: false, listo: false, decir: "" };
+  const kind = match[1].toUpperCase();
+  const rest = match[2].replace(/[*_#`]+/g, "").trim().slice(0, 120);
+  if (kind === "PRESS") {
+    const n = parseInt(rest, 10);
+    return Number.isInteger(n) && n >= 1 && n <= count
+      ? { pulsar: n, bajar: false, listo: false, decir: "" }
+      : { pulsar: null, bajar: false, listo: false, decir: "" };
+  }
+  if (kind === "SCROLL") return { pulsar: null, bajar: true, listo: false, decir: "" };
+  if (kind === "DONE") return { pulsar: null, bajar: false, listo: true, decir: rest };
+  return { pulsar: null, bajar: false, listo: false, decir: rest };
+}
