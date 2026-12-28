@@ -41,6 +41,7 @@ const es = {
   plus: {
     title: "Zentux Plus",
     lead: "Zentux es gratis y seguirá siéndolo. Plus añade una sola cosa: hablar con Zentux por voz.",
+    beta: "Hablar con Zentux está en beta. Funciona, pero todavía estamos puliéndolo: puede equivocarse o quedarse corto en algunas cosas. No es la versión final.",
     freeTitle: "Siempre gratis",
     freeText: "El autoclicker, el optimizador, los perfiles por juego y todo lo demás. Sin pagar nada.",
     plusTitle: "Con Zentux Plus",
@@ -312,6 +313,7 @@ const en: Texts = {
   plus: {
     title: "Zentux Plus",
     lead: "Zentux is free and always will be. Plus adds one thing: talking to Zentux by voice.",
+    beta: "Talking to Zentux is in beta. It works, but we're still polishing it: it can get things wrong or fall short sometimes. This isn't the final version.",
     freeTitle: "Always free",
     freeText: "The autoclicker, the optimizer, per-game profiles and everything else. At no cost.",
     plusTitle: "With Zentux Plus",
@@ -567,6 +569,7 @@ const pt: Texts = {
   plus: {
     title: "Zentux Plus",
     lead: "O Zentux é grátis e vai continuar sendo. O Plus adiciona uma coisa: falar com o Zentux por voz.",
+    beta: "Falar com o Zentux está em beta. Funciona, mas ainda estamos ajustando: pode errar ou ficar aquém em algumas coisas. Não é a versão final.",
     freeTitle: "Sempre grátis",
     freeText: "O autoclicker, o otimizador, os perfis por jogo e todo o resto. Sem pagar nada.",
     plusTitle: "Com o Zentux Plus",

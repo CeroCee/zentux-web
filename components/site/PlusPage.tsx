@@ -61,6 +61,8 @@ export function PlusPage() {
       <h1 className="z-title">{t.title}</h1>
       <p className="z-lead">{t.lead}</p>
 
+      <p className="z-beta-note">{t.beta}</p>
+
       <section className="z-freeplus">
         <div>
           <h2>{t.freeTitle}</h2>
