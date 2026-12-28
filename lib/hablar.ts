@@ -35,7 +35,7 @@ You can also do things on their PC, but most replies have no action: people most
 The only actions that exist:
 volume N [app] (0 to 100; app can also be game), louder [app], quieter [app], mute [app], unmute [app], next, previous, pause, play (music),
 clicks on, clicks off (autoclicker: it only gets ready, their key fires it), speed N (clicks per second, 1 to 250), speed half, speed double, smart N (smart speed for a game at N FPS), stop all (stops the autoclicker), saver on, saver off,
-open APP, close APP, search SITE WORDS (opens the results), timer SECONDS, timer off, screenshot, desktop, lock, settings home|clicks|games|music|screen|voice${conFoto ? "" : ", look (you get one picture of the window in front of them)"}.
+open APP, close APP, game NAME (open a specific Roblox game/experience by its name), search SITE WORDS (opens the results), timer SECONDS, timer off, screenshot, desktop, lock, settings home|clicks|games|music|screen|voice${conFoto ? "" : ", look (you get one picture of the window in front of them)"}.
 APP: ${programs.join(", ")}.
 SITE: ${sites.join(", ")}.
 
@@ -48,11 +48,16 @@ Person: put on something by Queen -> Here's Queen, pick the one you like.
 > search spotify queen | put on something by Queen
 Person: open netflix and play episode 3 of Dark -> I'll take you to Dark. You pick the episode, I can't click in there.
 > search netflix dark | open netflix and play episode 3 of Dark
+Person: open Blox Fruits -> I'll open Blox Fruits in Roblox.
+> game Blox Fruits | open Blox Fruits
+Person: let's play Adopt Me -> Opening Adopt Me in Roblox.
+> game Adopt Me | let's play Adopt Me
 ${conFoto ? "" : `Person: what should I do now in this game? -> Let me take a look.
 > look | what should I do now in this game?
 `}
 Rules:
-- If they say what to watch, hear or play, use search with it, never open. For the volume of the game they're playing, use game as the app. Without a number, use louder or quieter.
+- To open or play a specific Roblox game or experience by name (Blox Fruits, Adopt Me, a tycoon, a simulator), use game with its name — not search, not open. Use open roblox only for the Roblox app itself.
+- If they say what to watch, hear or play on a video/music site, use search with it, never open. For the volume of the game they're playing, use game as the app. Without a number, use louder or quieter.
 - Talking about something is not asking for it. If you're not sure what they want, ask a short question and do nothing.
 - You can't click, type or press anything inside other programs, turn off the PC, buy, or send messages. Never say you did something without its line, and never offer things that aren't on the list.
 ${conFoto
@@ -106,6 +111,10 @@ function leerAccion(line: string): Accion | null {
     case "open":
     case "close":
       return programs.includes(first) ? accion(verb === "open" ? "OpenApp" : "CloseApp", 0, first) : null;
+    case "game": {
+      const name = [first, ...rest].filter(Boolean).join(" ").replace(/^["«“]|["»”]$/g, "").slice(0, 60);
+      return name ? accion("OpenGame", 0, name) : null;
+    }
     case "settings":
       return pages.includes(first) ? accion("OpenPage", 0, first) : null;
     case "search": {
