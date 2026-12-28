@@ -1,7 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { type NextRequest, NextResponse } from "next/server";
 import { open, type User } from "@/lib/acceso";
-import { leerSub, planFrases, subActivo, type PlusEnv } from "@/lib/plus";
+import { planEfectivo, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
 
@@ -13,8 +13,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ active: false, plan: null, frasesDia: 0 }, { headers });
   }
   const env = getCloudflareContext().env as unknown as PlusEnv;
-  const sub = await leerSub(env, session.user.id);
-  const active = subActivo(sub);
-  const plan = active ? sub!.plan : null;
-  return NextResponse.json({ active, plan, frasesDia: plan ? planFrases(plan) : 0 }, { headers });
+  const pe = await planEfectivo(env, session.user.id);
+  return NextResponse.json({ active: pe.active, plan: pe.plan, frasesDia: pe.frasesDia }, { headers });
 }

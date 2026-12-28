@@ -115,15 +115,24 @@ export async function guardarRefresh(env: PlusEnv, discordId: string, refreshTok
   await env.PREGUNTAS?.put(rtKey(discordId), seal("refresh", { rt: refreshToken }, 365 * 24 * 3600)).catch(() => {});
 }
 
-/** true: sigue en el Discord. false: baneado/fuera. null: no se pudo comprobar (se trata como "aún válido" con margen). */
-export async function sigueEnDiscord(env: PlusEnv, discordId: string): Promise<boolean | null> {
+// Rol de Discord que da Plus automático (sin pago). Configurable por variable; por defecto, el rol dado.
+const PLUS_ROLE_ID = process.env.PLUS_ROLE_ID || "1457866088715915364";
+const PLUS_ROLE_PLAN = (process.env.PLUS_ROLE_PLAN || "plus").toLowerCase();
+
+export type EstadoDiscord = { member: boolean; roles: string[] };
+
+/** Estado del usuario en el Discord (si sigue dentro y qué roles tiene), cacheado 30 min. null: no se pudo comprobar. */
+export async function estadoDiscord(env: PlusEnv, discordId: string): Promise<EstadoDiscord | null> {
   const cached = await env.PREGUNTAS?.get(memberKey(discordId)).catch(() => null);
-  if (cached === "1") return true;
-  if (cached === "0") return false;
+  if (cached) {
+    try {
+      return JSON.parse(cached) as EstadoDiscord;
+    } catch {}
+  }
 
   const sealed = await env.PREGUNTAS?.get(rtKey(discordId)).catch(() => null);
   const data = sealed ? open<{ rt: string }>("refresh", sealed) : null;
-  if (!data?.rt) return null; // sin refresh token no podemos re-comprobar; no bloqueamos por esto
+  if (!data?.rt) return null; // sin refresh token no podemos re-comprobar
 
   try {
     const body = new URLSearchParams({
@@ -145,10 +154,35 @@ export async function sigueEnDiscord(env: PlusEnv, discordId: string): Promise<b
     const memberRes = await fetch(`${discordApi}/users/@me/guilds/${guildId}/member`, {
       headers: { authorization: `Bearer ${tok.access_token}` },
     });
-    const member = memberRes.ok;
-    await env.PREGUNTAS?.put(memberKey(discordId), member ? "1" : "0", { expirationTtl: 1800 }).catch(() => {});
-    return member;
+    let estado: EstadoDiscord;
+    if (memberRes.ok) {
+      const m = (await memberRes.json()) as { roles?: unknown };
+      estado = { member: true, roles: Array.isArray(m.roles) ? m.roles.map((r) => String(r)) : [] };
+    } else {
+      estado = { member: false, roles: [] };
+    }
+    await env.PREGUNTAS?.put(memberKey(discordId), JSON.stringify(estado), { expirationTtl: 1800 }).catch(() => {});
+    return estado;
   } catch {
     return null;
   }
+}
+
+/** true: sigue en el Discord. false: baneado/fuera. null: no se pudo comprobar (no se bloquea por esto). */
+export async function sigueEnDiscord(env: PlusEnv, discordId: string): Promise<boolean | null> {
+  const e = await estadoDiscord(env, discordId);
+  return e === null ? null : e.member;
+}
+
+/** Plan efectivo: primero el rol de Discord (Plus automático), si no, la suscripción pagada en KV. */
+export type PlanEfectivo = { active: boolean; plan: string | null; frasesDia: number; fuente: "rol" | "pago" | null };
+
+export async function planEfectivo(env: PlusEnv, discordId: string): Promise<PlanEfectivo> {
+  const est = await estadoDiscord(env, discordId);
+  if (est?.member && PLUS_ROLE_ID && est.roles.includes(PLUS_ROLE_ID) && esPlanValido(PLUS_ROLE_PLAN)) {
+    return { active: true, plan: PLUS_ROLE_PLAN, frasesDia: planFrases(PLUS_ROLE_PLAN), fuente: "rol" };
+  }
+  const sub = await leerSub(env, discordId);
+  if (subActivo(sub)) return { active: true, plan: sub!.plan, frasesDia: planFrases(sub!.plan), fuente: "pago" };
+  return { active: false, plan: null, frasesDia: 0, fuente: null };
 }

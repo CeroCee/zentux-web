@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { clientSecret, open, type User } from "@/lib/acceso";
 import { instruccionesVoz, leerRespuesta, modeloOido, modeloVoz, type Turno } from "@/lib/hablar";
 import { isLang } from "@/lib/idiomas";
-import { leerSub, planFrases, sigueEnDiscord, subActivo, type PlusEnv } from "@/lib/plus";
+import { planEfectivo, sigueEnDiscord, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
 
@@ -57,10 +57,9 @@ export async function POST(request: NextRequest) {
   if (!prueba) {
     const member = await sigueEnDiscord(env, session.user.id);
     if (member === false) return reply({ error: "sesion" }, 403); // baneado del Discord → fuera
-    const sub = await leerSub(env, session.user.id);
-    if (!subActivo(sub)) return reply({ error: "plan", plan: sub?.plan ?? null }, 402);
-    const n = planFrases(sub!.plan);
-    cap = n > 0 ? n : porDia;
+    const pe = await planEfectivo(env, session.user.id); // rol de Discord o suscripción pagada
+    if (!pe.active) return reply({ error: "plan", plan: pe.plan }, 402);
+    cap = pe.frasesDia > 0 ? pe.frasesDia : porDia;
   }
 
   const day = new Date().toISOString().slice(0, 10);

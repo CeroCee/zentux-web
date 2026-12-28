@@ -3,7 +3,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { clientSecret, open, siteOrigin, type User } from "@/lib/acceso";
 import { isLang, localPath, type Lang } from "@/lib/idiomas";
-import { leerSub, planFrases, subActivo, type PlusEnv } from "@/lib/plus";
+import { planEfectivo, type PlusEnv } from "@/lib/plus";
 
 export const dynamic = "force-dynamic";
 
@@ -45,11 +45,10 @@ export async function POST(request: NextRequest) {
   if (prueba) {
     planName = "pro";
   } else {
-    const sub = await leerSub(env, session.user.id);
-    if (subActivo(sub)) {
-      planName = sub!.plan;
-      const n = planFrases(sub!.plan);
-      cap = n > 0 ? n : porDia;
+    const pe = await planEfectivo(env, session.user.id);
+    if (pe.active) {
+      planName = pe.plan;
+      cap = pe.frasesDia > 0 ? pe.frasesDia : porDia;
     }
   }
 
