@@ -166,11 +166,14 @@ DONE <short message>      the goal is done
 STOP <short message>      it can't be done; say why in a few words
 
 Rules:
+- Most goals are ONE press: play, open, click or pick a video, result, song or item. As soon as that one thing has been pressed (it shows under "Already pressed"), reply DONE and STOP. Never press again for the same goal.
+- After a press the page usually changes (the video plays, the result opens). That means the goal is DONE, not a reason to press more. If "Already pressed" is not empty and the goal was a simple play/open/pick, reply DONE.
+- Only keep pressing when the goal clearly lists several steps ("open X and then play episode 3"). A plain "play that / this one / one of those / a random one" is a single press.
 - The goal is casual speech and may be vague: "that one", "this video", "one of those", "a random one", "the one on screen", "play something". For vague goals pick any real CONTENT item (a video, result, song, episode), never a menu, tab, sign-in, account, settings or ad item.
 - When the goal names part of a title, pick the item whose visible text is the closest match.
 - Phrases like "on the screen", "that shows", "right there", "this one" just mean "pick from what is listed"; they are not part of a title to match.
 - Prefer real content over navigation. Never pick anything about buying, paying, subscribing, deleting, sending or private data.
-- If the target plausibly needs more items and you have scrolled less than 3 times, SCROLL instead of guessing.
+- If nothing matches and you have not scrolled much (fewer than 3 times in "Already pressed"), SCROLL instead of guessing.
 - Keep DONE/STOP messages to 8 words, plain spoken words, no Markdown.`;
 }
 
