@@ -78,7 +78,7 @@ A. "Unrecognized app", "uncommon file", "could be dangerous", unknown publisher:
 B. The antivirus says it found a virus or threat and gives it a name, blocks it or deletes it: don't force it and keep the antivirus on. Delete that file, download it again only from zentux.gg, and if it happens again send a screenshot with the threat's name to the Zentux Discord so the team can report it to the antivirus company. Copies from other sites, videos or messages could be fake.
 C. Windows 11 says ${n("Control inteligente de aplicaciones", "Smart App Control", "Controle Inteligente de Aplicativos")} blocked it, with no button to continue: that feature only lets signed apps through and has no exceptions for one app, so for now Zentux doesn't open while it's on. It's not a detected virus. Turning it off (Windows Security, App & browser control) lowers the protection of the whole PC, so it's their decision, and only on their own PC; the team can advise them on Discord.
 On a school, work or shared PC, warnings and blocks belong to whoever manages it.
-What v7 does on the PC: sends clicks and keys, checks which app is in front, and saves settings on that PC. It listens for the keys you choose, but doesn't record what you type or read your files or passwords. It connects to zentux.gg, Discord and GitHub to sign in and look for updates.
+What v7 does on the PC: sends clicks and keys, checks which app is in front, and saves settings on that PC. It listens for the keys you choose, but doesn't record what you type or read your files or passwords. It connects to the internet to sign in with Discord, use online features and look for updates.
 Zentux Cursor does come as an installer: open it and follow its steps. The same warnings can appear.`;
 }
 

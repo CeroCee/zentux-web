@@ -144,15 +144,15 @@ const es = {
     },
     {
       title: "Servicios que usamos",
-      text: "La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva y si el programa sigue disponible.",
+      text: "Usamos empresas externas de alojamiento en internet para la página, las descargas y lo que guardas. Reciben datos técnicos de la conexión, como tu dirección IP, y pueden estar en otros países. Zentux v7 y Optimizer Pro se conectan a internet para saber si hay una versión nueva y si el programa sigue disponible.",
     },
     {
       title: "Tu nube de música",
-      text: "Si enciendes «Guardar mi música» en Zentux v7, tus canciones, playlists y portadas se guardan en Cloudflare en un espacio privado de tu cuenta. Solo se pueden oír desde tu cuenta, salvo las playlists que tú decidas compartir: esas las ve quien tenga el enlace, con tu nombre de Discord. No las usamos para nada más. Si alguien reporta una playlist, guardamos el reporte hasta revisarlo y podemos eliminarla. Puedes borrarlo todo cuando quieras con «Borrar mi nube» en el programa. Sube solo música que tengas derecho a guardar.",
+      text: "Si enciendes «Guardar mi música» en Zentux v7, tus canciones, playlists y portadas se guardan en un espacio privado de tu cuenta, en nuestro proveedor de alojamiento. Solo se pueden oír desde tu cuenta, salvo las playlists que tú decidas compartir: esas las ve quien tenga el enlace, con tu nombre de Discord. No las usamos para nada más. Si alguien reporta una playlist, guardamos el reporte hasta revisarlo y podemos eliminarla. Puedes borrarlo todo cuando quieras con «Borrar mi nube» en el programa. Sube solo música que tengas derecho a guardar.",
     },
     {
       title: "Preguntas a la IA",
-      text: "Lo que escribes se envía a la IA de Cloudflare para responderte. Zentux no guarda tus preguntas. Para limitar cuántas hace cada persona, guardamos durante un día un código creado a partir de tu dirección IP, no la dirección.",
+      text: "Lo que escribes se envía a un proveedor externo de inteligencia artificial para responderte. Zentux no guarda tus preguntas. Para limitar cuántas hace cada persona, guardamos durante un día un código creado a partir de tu dirección IP, no la dirección.",
     },
     {
       title: "Si antes compraste una licencia",
@@ -417,15 +417,15 @@ const en: Texts = {
     },
     {
       title: "Services we use",
-      text: "The site is hosted on Cloudflare and the downloads on GitHub. Both receive technical connection data, such as your IP address. Zentux v7 and Optimizer Pro check GitHub to find out if there's a new version and if the app is still available.",
+      text: "We use outside internet hosting companies for the site, the downloads and what you save. They receive technical connection data, such as your IP address, and may be in other countries. Zentux v7 and Optimizer Pro connect to the internet to find out if there's a new version and if the app is still available.",
     },
     {
       title: "Your music cloud",
-      text: "If you turn on “Save my music” in Zentux v7, your songs, playlists and covers are stored on Cloudflare in a private space tied to your account. They can only be played from your account, except for playlists you choose to share: anyone with the link can see those, with your Discord name. We don't use them for anything else. If someone reports a playlist, we keep the report until we review it and may remove the playlist. You can erase everything anytime with “Erase my cloud” in the app. Only upload music you have the right to keep.",
+      text: "If you turn on “Save my music” in Zentux v7, your songs, playlists and covers are stored in a private space tied to your account, with our hosting provider. They can only be played from your account, except for playlists you choose to share: anyone with the link can see those, with your Discord name. We don't use them for anything else. If someone reports a playlist, we keep the report until we review it and may remove the playlist. You can erase everything anytime with “Erase my cloud” in the app. Only upload music you have the right to keep.",
     },
     {
       title: "Questions to the AI",
-      text: "What you type is sent to Cloudflare's AI to answer you. Zentux doesn't store your questions. To limit how many each person asks, we keep a code made from your IP address for one day, not the address itself.",
+      text: "What you type is sent to an outside artificial intelligence provider to answer you. Zentux doesn't store your questions. To limit how many each person asks, we keep a code made from your IP address for one day, not the address itself.",
     },
     {
       title: "If you bought a license before",
@@ -677,15 +677,15 @@ const pt: Texts = {
     },
     {
       title: "Serviços que usamos",
-      text: "A página está hospedada na Cloudflare e os downloads no GitHub. Os dois recebem dados técnicos da conexão, como seu endereço IP. O Zentux v7 e o Optimizer Pro consultam o GitHub para saber se há uma versão nova e se o programa continua disponível.",
+      text: "Usamos empresas externas de hospedagem na internet para a página, os downloads e o que você guarda. Elas recebem dados técnicos da conexão, como seu endereço IP, e podem estar em outros países. O Zentux v7 e o Optimizer Pro se conectam à internet para saber se há uma versão nova e se o programa continua disponível.",
     },
     {
       title: "Sua nuvem de música",
-      text: "Se você ligar «Guardar minha música» no Zentux v7, suas músicas, playlists e capas ficam guardadas na Cloudflare em um espaço privado da sua conta. Só dá para ouvi-las pela sua conta, exceto as playlists que você decidir compartilhar: essas ficam visíveis para quem tiver o link, com seu nome do Discord. Não usamos para mais nada. Se alguém denunciar uma playlist, guardamos a denúncia até analisar e podemos removê-la. Você pode apagar tudo quando quiser com «Apagar minha nuvem» no programa. Envie só música que você tem direito de guardar.",
+      text: "Se você ligar «Guardar minha música» no Zentux v7, suas músicas, playlists e capas ficam guardadas em um espaço privado da sua conta, no nosso provedor de hospedagem. Só dá para ouvi-las pela sua conta, exceto as playlists que você decidir compartilhar: essas ficam visíveis para quem tiver o link, com seu nome do Discord. Não usamos para mais nada. Se alguém denunciar uma playlist, guardamos a denúncia até analisar e podemos removê-la. Você pode apagar tudo quando quiser com «Apagar minha nuvem» no programa. Envie só música que você tem direito de guardar.",
     },
     {
       title: "Perguntas para a IA",
-      text: "O que você escreve é enviado para a IA da Cloudflare para responder. A Zentux não guarda suas perguntas. Para limitar quantas cada pessoa faz, guardamos por um dia um código criado a partir do seu endereço IP, não o endereço.",
+      text: "O que você escreve é enviado para um provedor externo de inteligência artificial para responder. A Zentux não guarda suas perguntas. Para limitar quantas cada pessoa faz, guardamos por um dia um código criado a partir do seu endereço IP, não o endereço.",
     },
     {
       title: "Se você já comprou uma licença",
