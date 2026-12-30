@@ -148,7 +148,7 @@ const es = {
     },
     {
       title: "Tu nube de música",
-      text: "Si enciendes «Guardar mi música» en Zentux v7, tus canciones, playlists y portadas se guardan en Cloudflare en un espacio privado de tu cuenta. Solo se pueden oír desde tu cuenta: no las compartimos ni las usamos para nada más. Puedes borrarlo todo cuando quieras con «Borrar mi nube» en el programa. Sube solo música que tengas derecho a guardar.",
+      text: "Si enciendes «Guardar mi música» en Zentux v7, tus canciones, playlists y portadas se guardan en Cloudflare en un espacio privado de tu cuenta. Solo se pueden oír desde tu cuenta, salvo las playlists que tú decidas compartir: esas las ve quien tenga el enlace, con tu nombre de Discord. No las usamos para nada más. Si alguien reporta una playlist, guardamos el reporte hasta revisarlo y podemos eliminarla. Puedes borrarlo todo cuando quieras con «Borrar mi nube» en el programa. Sube solo música que tengas derecho a guardar.",
     },
     {
       title: "Preguntas a la IA",
@@ -421,7 +421,7 @@ const en: Texts = {
     },
     {
       title: "Your music cloud",
-      text: "If you turn on “Save my music” in Zentux v7, your songs, playlists and covers are stored on Cloudflare in a private space tied to your account. They can only be played from your account: we don't share them or use them for anything else. You can erase everything anytime with “Erase my cloud” in the app. Only upload music you have the right to keep.",
+      text: "If you turn on “Save my music” in Zentux v7, your songs, playlists and covers are stored on Cloudflare in a private space tied to your account. They can only be played from your account, except for playlists you choose to share: anyone with the link can see those, with your Discord name. We don't use them for anything else. If someone reports a playlist, we keep the report until we review it and may remove the playlist. You can erase everything anytime with “Erase my cloud” in the app. Only upload music you have the right to keep.",
     },
     {
       title: "Questions to the AI",
@@ -681,7 +681,7 @@ const pt: Texts = {
     },
     {
       title: "Sua nuvem de música",
-      text: "Se você ligar «Guardar minha música» no Zentux v7, suas músicas, playlists e capas ficam guardadas na Cloudflare em um espaço privado da sua conta. Só dá para ouvi-las pela sua conta: não compartilhamos nem usamos para mais nada. Você pode apagar tudo quando quiser com «Apagar minha nuvem» no programa. Envie só música que você tem direito de guardar.",
+      text: "Se você ligar «Guardar minha música» no Zentux v7, suas músicas, playlists e capas ficam guardadas na Cloudflare em um espaço privado da sua conta. Só dá para ouvi-las pela sua conta, exceto as playlists que você decidir compartilhar: essas ficam visíveis para quem tiver o link, com seu nome do Discord. Não usamos para mais nada. Se alguém denunciar uma playlist, guardamos a denúncia até analisar e podemos removê-la. Você pode apagar tudo quando quiser com «Apagar minha nuvem» no programa. Envie só música que você tem direito de guardar.",
     },
     {
       title: "Perguntas para a IA",

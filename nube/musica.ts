@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { clientSecret, open, type User } from "@/lib/acceso";
 import { planEfectivo, sigueEnDiscord, type PlusEnv } from "@/lib/plus";
+import { cerrarTodas, compartir } from "./compartir";
 
 type Objeto = { key: string; size: number; etag: string };
 type ObjetoConCuerpo = Objeto & { body: ReadableStream; text(): Promise<string>; httpEtag: string };
@@ -26,15 +27,15 @@ export const espacio = 1024 * MB;
 const mayorCancion = 90 * MB;
 const mayorPortada = 2 * MB;
 const mayorLista = 2 * MB;
-const tipos: Record<string, string> = {
+export const tipos: Record<string, string> = {
   mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", wav: "audio/wav", flac: "audio/flac", ogg: "audio/ogg", opus: "audio/ogg", wma: "audio/x-ms-wma", png: "image/png",
 };
 
-const reply = (body: object, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
-const esHuella = (value: string) => /^[0-9a-f]{64}$/.test(value);
+export const reply = (body: object, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
+export const esHuella = (value: string) => /^[0-9a-f]{64}$/.test(value);
 
 /** La carpeta no dice de quién es. */
-const carpeta = (id: string) => createHash("sha256").update(`${clientSecret()}|musica|${id}`).digest("base64url").slice(0, 32);
+export const carpeta = (id: string) => createHash("sha256").update(`${clientSecret()}|musica|${id}`).digest("base64url").slice(0, 32);
 
 async function ocupado(deposito: Deposito, prefix: string) {
   let total = 0;
@@ -51,6 +52,7 @@ async function ocupado(deposito: Deposito, prefix: string) {
  * GET    /api/app/musica                   la lista guardada, lo ocupado y si se puede subir
  * PUT    /api/app/musica                   guarda la lista (con if-match, para no pisar lo de otro PC)
  * DELETE /api/app/musica                   lo borra todo
+ * /api/app/musica/c...                      lo compartido (compartir.ts)
  * GET | PUT | DELETE /api/app/musica/<sha256>.<tipo>   un archivo
  */
 export async function musica(request: Request, env: NubeEnv): Promise<Response> {
@@ -66,6 +68,7 @@ export async function musica(request: Request, env: NubeEnv): Promise<Response> 
   const nombre = new URL(request.url).pathname.slice("/api/app/musica".length).replace(/^\//, "");
 
   try {
+    if (nombre === "c" || nombre.startsWith("c/")) return await compartir(request, env, deposito, session.user, nombre.split("/").slice(1));
     if (!nombre) {
       if (request.method === "GET") {
         const [guardada, usado, plan] = await Promise.all([deposito.get(lista), ocupado(deposito, `${raiz}/a/`), planEfectivo(env, id)]);
@@ -83,6 +86,7 @@ export async function musica(request: Request, env: NubeEnv): Promise<Response> 
         return hecho ? reply({ error: null, version: hecho.etag }) : reply({ error: "version" }, 412);
       }
       if (request.method === "DELETE") {
+        await cerrarTodas(deposito, raiz);
         for (;;) {
           const page = await deposito.list({ prefix: `${raiz}/`, limit: 1000 });
           if (page.objects.length) await deposito.delete(page.objects.map((item) => item.key));
