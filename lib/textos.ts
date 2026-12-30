@@ -147,6 +147,10 @@ const es = {
       text: "La página está alojada en Cloudflare y las descargas en GitHub. Los dos reciben datos técnicos de la conexión, como tu dirección IP. Zentux v7 y Optimizer Pro consultan GitHub para saber si hay una versión nueva y si el programa sigue disponible.",
     },
     {
+      title: "Tu nube de música",
+      text: "Si enciendes «Guardar mi música» en Zentux v7, tus canciones, playlists y portadas se guardan en Cloudflare en un espacio privado de tu cuenta. Solo se pueden oír desde tu cuenta: no las compartimos ni las usamos para nada más. Puedes borrarlo todo cuando quieras con «Borrar mi nube» en el programa. Sube solo música que tengas derecho a guardar.",
+    },
+    {
       title: "Preguntas a la IA",
       text: "Lo que escribes se envía a la IA de Cloudflare para responderte. Zentux no guarda tus preguntas. Para limitar cuántas hace cada persona, guardamos durante un día un código creado a partir de tu dirección IP, no la dirección.",
     },
@@ -416,6 +420,10 @@ const en: Texts = {
       text: "The site is hosted on Cloudflare and the downloads on GitHub. Both receive technical connection data, such as your IP address. Zentux v7 and Optimizer Pro check GitHub to find out if there's a new version and if the app is still available.",
     },
     {
+      title: "Your music cloud",
+      text: "If you turn on “Save my music” in Zentux v7, your songs, playlists and covers are stored on Cloudflare in a private space tied to your account. They can only be played from your account: we don't share them or use them for anything else. You can erase everything anytime with “Erase my cloud” in the app. Only upload music you have the right to keep.",
+    },
+    {
       title: "Questions to the AI",
       text: "What you type is sent to Cloudflare's AI to answer you. Zentux doesn't store your questions. To limit how many each person asks, we keep a code made from your IP address for one day, not the address itself.",
     },
@@ -670,6 +678,10 @@ const pt: Texts = {
     {
       title: "Serviços que usamos",
       text: "A página está hospedada na Cloudflare e os downloads no GitHub. Os dois recebem dados técnicos da conexão, como seu endereço IP. O Zentux v7 e o Optimizer Pro consultam o GitHub para saber se há uma versão nova e se o programa continua disponível.",
+    },
+    {
+      title: "Sua nuvem de música",
+      text: "Se você ligar «Guardar minha música» no Zentux v7, suas músicas, playlists e capas ficam guardadas na Cloudflare em um espaço privado da sua conta. Só dá para ouvi-las pela sua conta: não compartilhamos nem usamos para mais nada. Você pode apagar tudo quando quiser com «Apagar minha nuvem» no programa. Envie só música que você tem direito de guardar.",
     },
     {
       title: "Perguntas para a IA",

@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Web gaming de Zentux (zentux.gg) en Cloudflare Workers.
   "name": "zentux-web",
-  "main": ".open-next/worker.js",
+  "main": "nube/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
@@ -17,6 +17,11 @@
   // IA gratis para "Pregunta lo que quieras", con sus límites por persona.
   "ai": { "binding": "AI" },
   "kv_namespaces": [{ "binding": "PREGUNTAS", "id": "fae60a909d5446128b549950c2cd6fd8" }],
-  "ratelimits": [{ "name": "RITMO", "namespace_id": "7001", "simple": { "limit": 6, "period": 60 } }],
+  "ratelimits": [
+    { "name": "RITMO", "namespace_id": "7001", "simple": { "limit": 6, "period": 60 } },
+    { "name": "NUBE", "namespace_id": "7003", "simple": { "limit": 240, "period": 60 } }
+  ],
+  // La música de cada persona (Zentux Plus). Privado: solo se llega por /api/app/musica.
+  "r2_buckets": [{ "binding": "MUSICA", "bucket_name": "zentux-musica" }],
   "observability": { "enabled": true }
 }
