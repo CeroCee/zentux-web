@@ -22,6 +22,6 @@
     { "name": "NUBE", "namespace_id": "7003", "simple": { "limit": 240, "period": 60 } }
   ],
   // La música de cada persona (Zentux Plus). Privado: solo se llega por /api/app/musica.
-  "r2_buckets": [{ "binding": "MUSICA", "bucket_name": "zentux-musica" }],
+  "r2_buckets": [{ "binding": "MUSICA", "bucket_name": "zentux-musica" }, { "binding": "DESCARGAS", "bucket_name": "zentux-descargas" }],
   "observability": { "enabled": true }
 }
