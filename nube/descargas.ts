@@ -8,7 +8,8 @@ export interface DescargasEnv {
 }
 
 const rutas = new Map([
-  ["/d/v7", "Zentux.v7.exe"],
+  ["/d/v7", "Zentux.v7.1.3.0.exe"],
+  ["/d/v7/1.3.0/Zentux.v7.exe", "Zentux.v7.1.3.0.exe"],
   ["/d/v7/1.2.0/Zentux.v7.exe", "Zentux.v7.exe"],
   ["/d/optimizer", "Zentux.Optimizer.exe"],
   ["/d/optimizer/1.0.81/Zentux.Optimizer.exe", "Zentux.Optimizer.exe"],
@@ -26,7 +27,7 @@ export async function descargar(request: Request, pathname: string, env: Descarg
   if (!archivo) return new Response(null, { status: 404 });
   const headers = new Headers({
     "Content-Type": "application/octet-stream",
-    "Content-Disposition": `attachment; filename="${nombre}"`,
+    "Content-Disposition": `attachment; filename="${pathname.startsWith("/d/v7") ? "Zentux.v7.exe" : nombre}"`,
     "Content-Length": String(archivo.size),
     "Accept-Ranges": "bytes",
     ETag: archivo.httpEtag,
