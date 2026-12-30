@@ -1,7 +1,7 @@
 // La entrada del Worker: la música va directa a R2 y todo lo demás sigue siendo la web de siempre.
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import { musica, type NubeEnv } from "./musica";
-import { descargar } from "./descargas";
+import { descargar, type DescargasEnv } from "./descargas";
 import { reportes, verCompartida } from "./paginas";
 // @ts-ignore: lo crea `npm run cf:build`.
 import web from "../.open-next/worker.js";
@@ -9,11 +9,11 @@ import web from "../.open-next/worker.js";
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "../.open-next/worker.js";
 
 const entrada = {
-  async fetch(request: Request, env: NubeEnv, ctx: unknown): Promise<Response> {
+  async fetch(request: Request, env: NubeEnv & DescargasEnv, ctx: unknown): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === "/api/app/musica" || pathname.startsWith("/api/app/musica/")) return musica(request, env);
     try {
-      if (pathname.startsWith("/d/")) return await descargar(request, pathname.slice(3).split("/")[0]);
+      if (pathname.startsWith("/d/")) return await descargar(request, pathname, env);
       if (pathname.startsWith("/m/")) return await verCompartida(request, env, pathname.slice(3).split("/").filter(Boolean));
       if (pathname === "/reportes") return await reportes(request, env);
     } catch (error) {
