@@ -22,7 +22,7 @@ export const catalog: CatalogItem[] = [
     thread: "#d3202a",
     tone: "#2b1215",
     discord: true,
-    version: "1.2.0",
+    version: "1.3.0",
     download: "/d/v7",
   },
   {
