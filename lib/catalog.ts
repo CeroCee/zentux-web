@@ -1,5 +1,3 @@
-const releases = "https://github.com/CeroCee/CeroCee-zentuxoptimizer-releases/releases/latest/download";
-
 export type CatalogItem = {
   id: "v7" | "optimizer" | "macro" | "v6" | "cursor";
   name: string;
@@ -12,8 +10,6 @@ export type CatalogItem = {
   discord?: boolean;
   /** El enlace que ve el visitante: pasa por zentux.gg. null: todavía no hay instalador. */
   download: string | null;
-  /** De dónde sale el archivo de verdad. No se muestra; solo lo usa el servidor para servirlo. */
-  source?: string;
   version?: string;
   video?: string;
 };
@@ -28,7 +24,6 @@ export const catalog: CatalogItem[] = [
     discord: true,
     version: "1.2.0",
     download: "/d/v7",
-    source: "https://github.com/CeroCee/zentux-releases1/releases/download/v1.2.0/Zentux.v7.exe",
   },
   {
     id: "optimizer",
@@ -39,7 +34,6 @@ export const catalog: CatalogItem[] = [
     discord: true,
     version: "1.0.81",
     download: "/d/optimizer",
-    source: "https://raw.githubusercontent.com/CeroCee/zentux-releases1/main/optimizer-v1.0.81/Zentux.Optimizer.exe",
     video: "/videos/zentux-optimizer-showcase.mp4",
   },
   {
@@ -57,7 +51,6 @@ export const catalog: CatalogItem[] = [
     thread: "#a9774a",
     tone: "#271d15",
     download: "/d/v6",
-    source: `${releases}/Zentux.v6.exe`,
   },
   {
     id: "cursor",
@@ -66,7 +59,6 @@ export const catalog: CatalogItem[] = [
     thread: "#7fb52b",
     tone: "#19230f",
     download: "/d/cursor",
-    source: `${releases}/Cursorv3Setup.exe`,
   },
 ];
 
