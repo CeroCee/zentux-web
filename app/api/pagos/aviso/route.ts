@@ -1,3 +1,5 @@
+import { syncCloud } from "@/lib/cloud-billing";
+import type { NubeEnv } from "@/nube/musica";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
 import { esPlanValido, guardarSub, verificarStripe, type PlusEnv, type Sub } from "@/lib/plus";
@@ -41,6 +43,13 @@ export async function POST(request: NextRequest) {
   const m = meta(obj);
 
   try {
+    if (m.service === "cloud") {
+      const bucket = (env as NubeEnv).MUSICA;
+      const user = str(m.discord_user_id);
+      if (!bucket || !user) throw new Error("cloud_config");
+      await syncCloud(bucket, user);
+      return NextResponse.json({ received: true });
+    }
     if (type === "checkout.session.completed") {
       const discordId = str(obj.client_reference_id) || str(m.discord_user_id) || str(m.discordUserId);
       const plan = esPlanValido(m.plan) ? m.plan : null;

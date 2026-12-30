@@ -1,5 +1,6 @@
 "use client";
 
+import { CloudAccount } from "./CloudPage";
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
@@ -80,6 +81,7 @@ export function SignIn() {
             </Link>
           </p>
         ) : null}
+        <CloudAccount />
         <ul className="z-profile-apps" aria-label={a.yourApps}>
           {catalog
             .filter((item) => item.discord)

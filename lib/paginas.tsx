@@ -12,7 +12,7 @@ const shareImage = `${siteUrl}/compartir.jpg`;
 const images: Partial<Record<CatalogItem["id"], string>> = { optimizer: "/producto.png" };
 
 /** Lo que Google y las redes muestran de una página, en su idioma. */
-function pageMetadata(lang: Lang, path: string, title: string, description: string, image = shareImage): Metadata {
+export function pageMetadata(lang: Lang, path: string, title: string, description: string, image = shareImage): Metadata {
   return {
     title,
     description,

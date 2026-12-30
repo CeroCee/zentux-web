@@ -5,6 +5,7 @@ import Link from "next/link";
 import { localPath } from "@/lib/idiomas";
 import { useLang, useTexts } from "./idioma";
 import { useAccount } from "./useAccount";
+import { PlanTabs } from "./CloudPage";
 import { SiteShell } from "./SiteShell";
 
 const PLANS = [
@@ -58,6 +59,7 @@ export function PlusPage() {
 
   return (
     <SiteShell>
+      <PlanTabs cloud={false} />
       <h1 className="z-title">{t.title}</h1>
       <p className="z-lead">{t.lead}</p>
 

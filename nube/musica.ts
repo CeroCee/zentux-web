@@ -2,13 +2,14 @@
 // Va fuera de Next para que las canciones pasen de largo hacia R2, sin ocupar la memoria del Worker.
 import { createHash } from "node:crypto";
 import { clientSecret, open, type User } from "@/lib/acceso";
-import { planEfectivo, sigueEnDiscord, type PlusEnv } from "@/lib/plus";
+import { sigueEnDiscord, type PlusEnv } from "@/lib/plus";
+import { capacity, readRecord, reserve } from "./cuota";
 import { cerrarTodas, compartir } from "./compartir";
 
 type Objeto = { key: string; size: number; etag: string };
 type ObjetoConCuerpo = Objeto & { body: ReadableStream; text(): Promise<string>; httpEtag: string };
 type Condicion = { etagMatches?: string; etagDoesNotMatch?: string };
-type Deposito = {
+export type Deposito = {
   get(key: string): Promise<ObjetoConCuerpo | null>;
   head(key: string): Promise<Objeto | null>;
   put(key: string, value: ReadableStream | string, options?: { sha256?: string; httpMetadata?: { contentType: string }; onlyIf?: Condicion }): Promise<Objeto | null>;
@@ -21,8 +22,6 @@ export type NubeEnv = PlusEnv & {
 };
 
 const MB = 1024 * 1024;
-/** Lo que cabe por persona con cualquier plan de Plus. */
-export const espacio = 1024 * MB;
 /** Una petición a Cloudflare no puede pasar de 100 MB. */
 const mayorCancion = 90 * MB;
 const mayorPortada = 2 * MB;
@@ -37,7 +36,7 @@ export const esHuella = (value: string) => /^[0-9a-f]{64}$/.test(value);
 /** La carpeta no dice de quién es. */
 export const carpeta = (id: string) => createHash("sha256").update(`${clientSecret()}|musica|${id}`).digest("base64url").slice(0, 32);
 
-async function ocupado(deposito: Deposito, prefix: string) {
+export async function ocupado(deposito: Deposito, prefix: string) {
   let total = 0;
   let cursor: string | undefined;
   do {
@@ -71,8 +70,8 @@ export async function musica(request: Request, env: NubeEnv): Promise<Response> 
     if (nombre === "c" || nombre.startsWith("c/")) return await compartir(request, env, deposito, session.user, nombre.split("/").slice(1));
     if (!nombre) {
       if (request.method === "GET") {
-        const [guardada, usado, plan] = await Promise.all([deposito.get(lista), ocupado(deposito, `${raiz}/a/`), planEfectivo(env, id)]);
-        return reply({ error: null, lista: guardada ? JSON.parse(await guardada.text()) : null, version: guardada?.etag ?? "", usado, espacio, puedeSubir: plan.active });
+        const [guardada, usado, billing] = await Promise.all([deposito.get(lista), ocupado(deposito, `${raiz}/a/`), readRecord(deposito, raiz)]);
+        return reply({ error: null, lista: guardada ? JSON.parse(await guardada.text()) : null, version: guardada?.etag ?? "", usado, espacio: capacity(billing.record), puedeSubir: true });
       }
       if (request.method === "PUT") {
         const largo = Number(request.headers.get("content-length") ?? 0);
@@ -116,11 +115,18 @@ export async function musica(request: Request, env: NubeEnv): Promise<Response> 
       if (!largo || !request.body) return reply({ error: "datos" }, 411);
       if (largo > (tipo === "png" ? mayorPortada : mayorCancion)) return reply({ error: "grande" }, 413);
       if ((await sigueEnDiscord(env, id)) === false) return reply({ error: "sesion" }, 403);
-      if (!(await planEfectivo(env, id)).active) return reply({ error: "plan" }, 402);
       if (await deposito.head(key)) return reply({ error: null, estaba: true });
-      if ((await ocupado(deposito, `${raiz}/a/`)) + largo > espacio) return reply({ error: "llena" }, 507);
-      // R2 comprueba que lo que llega es de verdad ese archivo: uno a medias o cambiado no se guarda.
-      await deposito.put(key, request.body, { sha256: huella, httpMetadata: { contentType: tipos[tipo] } });
+      const reservation = await reserve(deposito, raiz, largo);
+      try {
+        const [{ record }, used] = await Promise.all([
+          readRecord(deposito, raiz),
+          ocupado(deposito, `${raiz}/a/`),
+        ]);
+        if (used + reservation.reserved > capacity(record)) return reply({ error: "llena" }, 507);
+        await deposito.put(key, request.body, { sha256: huella, httpMetadata: { contentType: tipos[tipo] } });
+      } finally {
+        await reservation.release();
+      }
       return reply({ error: null });
     }
     return reply({ error: "metodo" }, 405);

@@ -71,7 +71,8 @@ export async function verificarStripe(payload: string, sigHeader: string | null,
 export async function stripeReq(
   path: string,
   method: "GET" | "POST" | "DELETE",
-  params?: Record<string, string>
+  params?: Record<string, string>,
+  idempotencyKey?: string
 ): Promise<Record<string, unknown>> {
   const key = String(process.env.STRIPE_SECRET_KEY || "");
   if (!key) throw new Error("stripe_sin_clave");
@@ -81,6 +82,7 @@ export async function stripeReq(
     method,
     headers: {
       authorization: `Bearer ${key}`,
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       ...(method === "POST" ? { "content-type": "application/x-www-form-urlencoded" } : {}),
     },
     body: method === "POST" && qs ? qs : undefined,

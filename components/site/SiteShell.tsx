@@ -19,7 +19,8 @@ export function SiteShell({ children, tab, onTab, bare }: { children: ReactNode;
   const lang = useLang();
   const t = useTexts();
   const products = localPath(lang, "/products");
-  const inProducts = usePathname().startsWith(products);
+  const pathname = usePathname();
+  const inProducts = pathname.startsWith(products);
   const [menuOpen, setMenuOpen] = useState(false);
   const [legalPanel, setLegalPanel] = useState<LegalPanel | null>(null);
 
@@ -45,6 +46,9 @@ export function SiteShell({ children, tab, onTab, bare }: { children: ReactNode;
           <nav className={menuOpen ? "z-nav is-open" : "z-nav"} aria-label={t.mainNav} id="menu">
             <Link href={products} aria-current={inProducts ? "page" : undefined} onClick={() => setMenuOpen(false)}>
               {t.products}
+            </Link>
+            <Link href={localPath(lang, "/plus")} aria-current={/\/(plus|cloud)$/.test(pathname) ? "page" : undefined}>
+              {{ es: "Planes", en: "Plans", pt: "Planos" }[lang]}
             </Link>
             <Link {...toTab("faq")}>{t.questions}</Link>
             <Link {...toTab("team")}>{t.team}</Link>
