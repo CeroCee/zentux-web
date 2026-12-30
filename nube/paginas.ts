@@ -110,7 +110,7 @@ export async function reportes(request: Request, env: NubeEnv): Promise<Response
   const cookie = /(?:^|;\s*)zx_sesion=([^;]+)/.exec(request.headers.get("cookie") ?? "")?.[1];
   const session = open<{ user: User }>("sesion", cookie ? decodeURIComponent(cookie) : null);
   if (!session) return pagina("es", "Reportes | Zentux", `<h1>Reportes</h1><p class="g" style="margin-top:14px">Entra con tu cuenta de Discord y vuelve a esta página.</p><div class="acc"><a class="b" href="/entrar">Entrar</a></div>`, { status: 401 });
-  const duenos = String(process.env.DUENO_ID || "").split(",").map((id) => id.trim()).filter(Boolean);
+  const duenos = String(process.env.DUENO_ID || "1256455715032399946").split(",").map((id) => id.trim()).filter(Boolean);
   if (!duenos.includes(session.user.id)) return pagina("es", "Zentux", `<h1>Esta página no es para tu cuenta</h1><div class="acc"><a class="b" href="/">Ir a Zentux</a></div>`, { status: 404 });
   const deposito = env.MUSICA;
   if (!deposito) return reply({ error: "cerrada" }, 503);
