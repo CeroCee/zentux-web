@@ -136,7 +136,7 @@ function Panel({ title, image, animated, children }: PanelProps) {
       <picture>
         {/* Quien pide menos movimiento en su sistema ve la foto quieta. */}
         {animated && <source srcSet={animated} media="(prefers-reduced-motion: no-preference)" />}
-        <Image className={image ? "is-avatar" : undefined} src={image ?? "/carrete.webp"} alt="" width={image ? 112 : 716} height={image ? 112 : 858} priority />
+        <Image className={image ? "is-avatar" : undefined} src={image ?? "/zentux-studio.webp"} alt="" width={112} height={112} preload />
       </picture>
       <h1>{title}</h1>
       {children}

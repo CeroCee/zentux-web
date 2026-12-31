@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cloudPlans, GB, money, type CloudStatus, type Interval } from "@/lib/cloud";
@@ -50,9 +51,14 @@ export function CloudPage() {
   const t = cloudText[useLang()];
   return (
     <SiteShell>
-      <PlanTabs cloud />
-      <h1 className="z-title">Zentux Cloud</h1>
-      <p className="z-lead">{t.lead}</p>
+      <div className="z-service">
+        <div>
+          <PlanTabs cloud />
+          <h1 className="z-title">Zentux Cloud</h1>
+          <p className="z-lead">{t.lead}</p>
+        </div>
+        <Image src="/zentux-cloud.webp" alt="" width={720} height={480} preload />
+      </div>
       <CloudPanel signedIn={account === undefined ? undefined : Boolean(account)} />
     </SiteShell>
   );

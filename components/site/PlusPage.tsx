@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { localPath } from "@/lib/idiomas";
 import { useLang, useTexts } from "./idioma";
@@ -59,9 +60,14 @@ export function PlusPage() {
 
   return (
     <SiteShell>
-      <PlanTabs cloud={false} />
-      <h1 className="z-title">{t.title}</h1>
-      <p className="z-lead">{t.lead}</p>
+      <div className="z-service">
+        <div>
+          <PlanTabs cloud={false} />
+          <h1 className="z-title">{t.title}</h1>
+          <p className="z-lead">{t.lead}</p>
+        </div>
+        <Image src="/zentux-plus.webp" alt="" width={720} height={480} preload />
+      </div>
 
       <p className="z-beta-note">{t.beta}</p>
 

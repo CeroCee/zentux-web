@@ -61,7 +61,7 @@ function Spotlight() {
 
   return (
     <section className="z-spotlight" aria-labelledby="featured-title">
-      <Image className="z-spool" src="/zentux-studio.webp" width={1672} height={941} alt="" preload />
+      <Image className="z-spool" src="/zentux-studio.webp" width={1100} height={1100} alt="" preload />
       <div className="z-spotlight-title">
         <h1 id="featured-title">{featured.name}</h1>
         <p>{copy[0]}</p>

@@ -117,7 +117,7 @@ function LegalModal({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 px-4 py-6">
-      <section className="zentux-legal-modal max-h-[88vh] w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-[#242428]">
+      <section className="zentux-legal-modal max-h-[88vh] w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-[#101012]">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8">
           <div>
             <h2 className="mt-2 text-3xl font-semibold text-white">
