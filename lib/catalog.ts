@@ -18,7 +18,7 @@ export const catalog: CatalogItem[] = [
   {
     id: "v7",
     name: "Zentux v7",
-    box: "/cajas/v7.webp",
+    box: "/cajas/v7-voz.webp",
     thread: "#d3202a",
     tone: "#2b1215",
     discord: true,
