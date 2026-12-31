@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { catalog, slugs } from "@/lib/catalog";
@@ -22,7 +23,7 @@ export function ProductsPage() {
           const slug = slugs[item.id];
           const box = <Image src={item.box} alt="" width={672} height={900} />;
           return (
-            <li key={item.id}>
+            <li key={item.id} style={{ "--accent": item.thread } as CSSProperties}>
               {slug ? <Link href={localPath(lang, `/products/${slug}`)} aria-label={item.name}>{box}</Link> : box}
               <h2>{slug ? <Link href={localPath(lang, `/products/${slug}`)}>{item.name}</Link> : item.name}</h2>
               <p>{t.catalog[item.id].summary}</p>

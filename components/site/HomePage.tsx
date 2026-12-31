@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DownloadButton } from "./DownloadButton";
@@ -10,7 +10,7 @@ import { Preguntas } from "@/components/site/Preguntas";
 import { ProductDialog } from "@/components/site/ProductDialog";
 import { Shelf } from "@/components/site/Shelf";
 import { SiteShell, type Tab } from "@/components/site/SiteShell";
-import { catalog, type CatalogItem } from "@/lib/catalog";
+import { catalog, slugs, type CatalogItem } from "@/lib/catalog";
 import { localPath } from "@/lib/idiomas";
 
 export function HomePage() {
@@ -48,9 +48,11 @@ export function HomePage() {
   );
 }
 
-const featured = catalog.find(item => item.id === "v7")!;
+const artwork = (id: CatalogItem["id"]) => id === "v7" ? "/zentux-studio.webp" : "/zentux-studio-" + id + ".webp";
 
-function Spotlight() {
+function Spotlight({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
+  const [featured, select] = useState(() => catalog.find(item => item.id === "v7")!);
+  const slug = slugs[featured.id];
   const lang = useLang();
   const t = useTexts();
   const copy = {
@@ -60,17 +62,30 @@ function Spotlight() {
   }[lang];
 
   return (
-    <section className="z-spotlight" aria-labelledby="featured-title">
-      <Image className="z-spool" src="/zentux-studio.webp" width={1100} height={1100} alt="" preload />
-      <div className="z-spotlight-title">
-        <h1 id="featured-title">{featured.name}</h1>
-        <p>{copy[0]}</p>
+    <section className="z-spotlight" aria-labelledby="featured-title"
+      style={{ "--accent": featured.thread } as CSSProperties}>
+      <div className="z-stage" key={featured.id} aria-hidden="true">
+        <span>{featured.name.replace("Zentux ", "")}</span>
+        <Image className="z-spool" src={artwork(featured.id)} width={1100} height={1100} alt="" preload />
+      </div>
+      <div className="z-spotlight-title" aria-live="polite" aria-atomic="true">
+        <h1 key={featured.id} id="featured-title">{featured.name}</h1>
+        <p>{featured.id === "v7" ? copy[0] : t.catalog[featured.id].short}</p>
       </div>
       <nav aria-label={featured.name}>
-        <Link href={localPath(lang, "/products/zentux-v7")}>{copy[1]}</Link>
+        {slug ? <Link href={localPath(lang, "/products/" + slug)}>{copy[1]}</Link>
+          : <button type="button" onClick={() => onOpen(featured)}>{copy[1]}</button>}
         <Link href={localPath(lang, "/cloud")}>Zentux Cloud</Link>
-        <DownloadButton item={featured} />
+        {featured.download ? <DownloadButton item={featured} /> : <span>{t.soon}</span>}
       </nav>
+      <div className="z-switcher" role="group" aria-label={t.products}>
+        {catalog.map(item => (
+          <button key={item.id} type="button" aria-label={item.name} title={item.name}
+            aria-pressed={featured.id === item.id} onClick={() => select(item)}>
+            <Image src={artwork(item.id)} alt="" width={48} height={48} loading="eager" />
+          </button>
+        ))}
+      </div>
       <a className="z-explore" href="#catalog" aria-label={t.products}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <path d="m5 9 7 7 7-7" />
@@ -128,7 +143,7 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <Spotlight />
+      <Spotlight onOpen={onOpen} />
       <div className="z-wrap z-home" id="catalog">
         <div className="z-home-intro">
           <h2>{t.homeTitle}</h2>

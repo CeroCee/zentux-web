@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type MouseEvent, type ReactNode } from "react";
+import { useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { localPath } from "@/lib/idiomas";
 import { AccountLink } from "./AccountLink";
 import { LanguagePicker, useLang, useTexts } from "./idioma";
@@ -13,6 +13,19 @@ const discordUrl = "https://discord.gg/KEWZHDQq6X";
 
 export type Tab = "home" | "faq" | "team";
 type LegalPanel = "privacy" | "terms";
+
+function reflect(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+  const card = event.target.closest<HTMLElement>(".z-shelf li, .z-plan, .z-freeplus > div, .z-team article, .z-item-page");
+  if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rect = card.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  card.style.setProperty("--mx", x * 100 + "%");
+  card.style.setProperty("--my", y * 100 + "%");
+  card.style.setProperty("--rx", (0.5 - y) * 5 + "deg");
+  card.style.setProperty("--ry", (x - 0.5) * 6 + "deg");
+}
 
 /** Cabecera y pie de toda la web. La portada cambia de apartado sin recargar (onTab). */
 export function SiteShell({ children, tab, onTab, bare }: { children: ReactNode; tab?: Tab; onTab?: (tab: Tab) => void; bare?: boolean }) {
@@ -36,7 +49,7 @@ export function SiteShell({ children, tab, onTab, bare }: { children: ReactNode;
   });
 
   return (
-    <main className="zentux-site">
+    <main className="zentux-site" onPointerMove={reflect}>
       <header className="z-header">
         <div className="z-wrap z-header-row">
           <Link {...toTab("home")} className="z-brand">

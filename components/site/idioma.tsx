@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
 import { langNames, langs, localPath, type Lang } from "@/lib/idiomas";
 import { texts } from "@/lib/textos";
 
@@ -13,10 +13,23 @@ export function LangProvider({ lang, children }: { lang: Lang; children: ReactNo
 export const useLang = () => useContext(LangContext);
 export const useTexts = () => texts[useLang()];
 
-/** Se ve el código (ES) y al tocarlo se abre la lista del sistema. */
 export function LanguagePicker() {
   const lang = useLang();
   const t = texts[lang];
+
+  const picker = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function dismiss(e: Event) {
+      const box = picker.current;
+      if (box?.open && e.target instanceof Node && !box.contains(e.target)) box.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
 
   const change = (next: Lang) => {
     try {
@@ -25,22 +38,37 @@ export function LanguagePicker() {
       // Sin almacenamiento la elección vale solo para esta visita.
     }
     const path = window.location.pathname.replace(/^\/(en|pt)(?=\/|$)/, "").replace(/\/$/, "") || "/";
-    window.location.assign(localPath(next, path) + window.location.search);
+    window.location.assign(localPath(next, path) + window.location.search + window.location.hash);
   };
 
   return (
-    <label className="z-lang">
-      <span aria-hidden="true">{lang.toUpperCase()}</span>
-      <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M1 1l3.5 3.5L8 1" />
-      </svg>
-      <select aria-label={t.language} value={lang} onChange={(event) => change(event.target.value as Lang)}>
-        {langs.map((code) => (
-          <option key={code} value={code} lang={code}>
+    <details className="z-lang" ref={picker} onKeyDown={e => {
+      if (e.key === "Escape" && e.currentTarget.open) {
+        e.currentTarget.open = false;
+        e.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary aria-label={t.language + " · " + langNames[lang]}>
+        {lang.toUpperCase()}
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="m1 1 4 4 4-4" />
+        </svg>
+      </summary>
+      <div className="z-languages">
+        {langs.map(code => (
+          <button type="button" key={code} lang={code} aria-pressed={code === lang}
+            onClick={() => {
+              if (picker.current) {
+                picker.current.open = false;
+                picker.current.querySelector("summary")?.focus();
+              }
+              if (code !== lang) change(code);
+            }}>
             {langNames[code]}
-          </option>
+            {code === lang && <span aria-hidden="true">✓</span>}
+          </button>
         ))}
-      </select>
-    </label>
+      </div>
+    </details>
   );
 }
