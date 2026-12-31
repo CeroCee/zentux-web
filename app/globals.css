@@ -240,7 +240,136 @@ a.z-button-quiet:hover {
 }
 
 /* Inicio: todo cabe en una pantalla. */
+.zentux-site:has(> .z-spotlight) .z-header {
+  background: #000;
+  border: none;
+}
+
+.zentux-site:has(> .z-spotlight) .z-header-row {
+  width: 93%;
+  gap: 12px;
+}
+
+@media (min-width: 861px) {
+  .zentux-site:has(> .z-spotlight) .z-nav {
+    position: absolute;
+    left: 49%;
+    transform: translateX(-50%);
+    gap: clamp(22px, 3.6vw, 78px);
+    font-size: 13px;
+  }
+  .zentux-site:has(> .z-spotlight) .z-nav > * { color: #ddd; }
+  .zentux-site:has(> .z-spotlight) .z-nav > :hover { color: white; }
+}
+
+.z-spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: black;
+  color: white;
+  min-height: max(430px, 100svh - 68px);
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6vw 8svh;
+}
+
+.z-spool {
+  position: absolute;
+  z-index: -1;
+  top: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 108%;
+  width: auto;
+  max-width: 118%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.z-spotlight h1 {
+  font-size: clamp(48px, 5.1vw, 112px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+}
+
+.z-spotlight p {
+  margin-top: .6em;
+  font-size: clamp(18px, 1.7vw, 34px);
+  letter-spacing: -.025em;
+}
+
+.z-spotlight nav {
+  position: absolute;
+  right: 5vw;
+  top: 45%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.4svh;
+  font-size: clamp(14px, 1.05vw, 20px);
+}
+
+.z-spotlight nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  font-weight: 450;
+  color: #ccc;
+  transition: color .2s;
+}
+
+.z-spotlight nav a.z-button { color: white; font-weight: 600; }
+.z-spotlight nav a:hover { color: white; text-decoration: underline; text-underline-offset: 6px; }
+.z-explore {
+  position: absolute;
+  bottom: 3svh;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px;
+  filter: drop-shadow(0 1px 4px black);
+}
+
+@media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  .z-spotlight {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-bottom: max(72px, 9svh);
+    min-height: max(530px, 100svh - 68px);
+  }
+  .z-spool {
+    width: 165%;
+    max-width: none;
+    height: min(74%, 132vw);
+    object-fit: cover;
+    mask-image: linear-gradient(black 60%, transparent);
+  }
+  .z-spotlight nav {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    gap: min(5vw, 36px);
+    margin-top: 12px;
+    font-size: clamp(13px, 3.6vw, 17px);
+  }
+  .z-explore { bottom: 1svh; }
+}
+
+@media (max-width: 1000px) {
+  .zentux-site:has(> .z-spotlight) .z-account { max-width: 110px; }
+}
+@media (max-width: 470px) {
+  .zentux-site:has(> .z-spotlight) .z-brand { font-size: 0; gap: 0; }
+  .zentux-site:has(> .z-spotlight) .z-header-end { gap: 10px; font-size: 14px; }
+}
+
 .z-home {
+  scroll-margin-top: 68px;
   width: min(100% - 40px, 1180px + max(0px, (100vw - 1500px) * 0.6));
   max-width: 1400px;
   display: flex;
@@ -258,7 +387,7 @@ a.z-button-quiet:hover {
   gap: 48px;
 }
 
-.z-home h1 {
+.z-home h2 {
   max-width: 20ch;
   font-size: clamp(36px, 4.6vw, 60px);
   font-weight: 600;

@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { DownloadButton } from "./DownloadButton";
 import TeamShowcase from "@/components/TeamShowcase";
 import { useLang, useTexts } from "@/components/site/idioma";
 import { Preguntas } from "@/components/site/Preguntas";
 import { ProductDialog } from "@/components/site/ProductDialog";
 import { Shelf } from "@/components/site/Shelf";
 import { SiteShell, type Tab } from "@/components/site/SiteShell";
-import { type CatalogItem } from "@/lib/catalog";
+import { catalog, type CatalogItem } from "@/lib/catalog";
 import { localPath } from "@/lib/idiomas";
 
 export function HomePage() {
@@ -42,6 +45,38 @@ export function HomePage() {
       )}
       <ProductDialog item={openItem} onClose={() => setOpenItem(null)} />
     </SiteShell>
+  );
+}
+
+const featured = catalog.find(item => item.id === "v7")!;
+
+function Spotlight() {
+  const lang = useLang();
+  const t = useTexts();
+  const copy = {
+    es: ["Tu autoclicker. A tu ritmo.", "Funciones"],
+    en: ["Your autoclicker. Your pace.", "Features"],
+    pt: ["Seu autoclicker. Seu ritmo.", "Recursos"],
+  }[lang];
+
+  return (
+    <section className="z-spotlight" aria-labelledby="featured-title">
+      <Image className="z-spool" src="/zentux-studio.webp" width={1672} height={941} alt="" preload />
+      <div className="z-spotlight-title">
+        <h1 id="featured-title">{featured.name}</h1>
+        <p>{copy[0]}</p>
+      </div>
+      <nav aria-label={featured.name}>
+        <Link href={localPath(lang, "/products/zentux-v7")}>{copy[1]}</Link>
+        <Link href={localPath(lang, "/cloud")}>Zentux Cloud</Link>
+        <DownloadButton item={featured} />
+      </nav>
+      <a className="z-explore" href="#catalog" aria-label={t.products}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <path d="m5 9 7 7 7-7" />
+        </svg>
+      </a>
+    </section>
   );
 }
 
@@ -91,13 +126,16 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
 
 
   return (
-    <div className="z-wrap z-home">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <div className="z-home-intro">
-        <h1>{t.homeTitle}</h1>
-        <p>{t.homeText}</p>
+      <Spotlight />
+      <div className="z-wrap z-home" id="catalog">
+        <div className="z-home-intro">
+          <h2>{t.homeTitle}</h2>
+          <p>{t.homeText}</p>
+        </div>
+        <Shelf onOpen={onOpen} />
       </div>
-      <Shelf onOpen={onOpen} />
-    </div>
+    </>
   );
 }
