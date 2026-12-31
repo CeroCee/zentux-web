@@ -1,6 +1,6 @@
 export const cloudText = {
   es: {
-    lead: "Tu música, playlists y portadas en cualquier PC con Zentux v7.",
+    lead: "Tu música, playlists y portadas en cualquier PC con Zentux.",
     free: "1 GB gratis con tu cuenta de Discord. Puedes ampliar tu nube sin contratar Plus.",
     month: "Mensual", year: "Anual", save: "Ahorra hasta un 17 %", unit: "/mes", annual: "/año",
     storage: "Tu almacenamiento", recommended: "Recomendado", songs: "canciones",
@@ -13,7 +13,7 @@ export const cloudText = {
     end: "Disponible hasta", next: "Próxima renovación", pending: "Estamos comprobando tu pago.", paid: "Tu plan Cloud está activo.",
   },
   en: {
-    lead: "Your music, playlists and covers on any PC with Zentux v7.",
+    lead: "Your music, playlists and covers on any PC with Zentux.",
     free: "Get 1 GB free with your Discord account. Upgrade your cloud independently of Plus.",
     month: "Monthly", year: "Yearly", save: "Save up to 17%", unit: "/mo", annual: "/yr",
     storage: "Your storage", recommended: "Recommended", songs: "songs",
@@ -26,7 +26,7 @@ export const cloudText = {
     end: "Available until", next: "Next renewal", pending: "Checking your payment.", paid: "Your Cloud plan is active.",
   },
   pt: {
-    lead: "Suas músicas, playlists e capas em qualquer PC com o Zentux v7.",
+    lead: "Suas músicas, playlists e capas em qualquer PC com o Zentux.",
     free: "Ganhe 1 GB grátis com sua conta do Discord. Amplie sua nuvem sem assinar o Plus.",
     month: "Mensal", year: "Anual", save: "Economize até 17%", unit: "/mês", annual: "/ano",
     storage: "Seu armazenamento", recommended: "Recomendado", songs: "músicas",

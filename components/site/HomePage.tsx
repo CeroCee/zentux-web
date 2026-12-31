@@ -116,7 +116,7 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "Zentux v7",
+      name: "Zentux",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Windows",
       url: `https://zentux.gg${localPath(lang, "/products/zentux-v7")}`,

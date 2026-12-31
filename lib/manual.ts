@@ -1,7 +1,7 @@
 import type { Lang } from "./idiomas";
 
 /**
- * Cómo se usan de verdad los programas, sacado de su código (v7 1.1.4 y Optimizer 1.0.81).
+ * Cómo se usan de verdad los programas, sacado de su código (Zentux 1.1.4 y Optimizer 1.0.81).
  * Si cambia una pantalla o un botón en una versión nueva, hay que cambiarlo también aquí.
  * Los nombres de los botones van en el idioma de quien pregunta; el resto, en inglés para la IA.
  */
@@ -16,11 +16,11 @@ export function manualV7(lang: Lang) {
   const screen = n("Pantalla", "Screen", "Tela");
   const music = n("Música", "Music", "Música");
   const saver = n("Modo Ahorro", "Saver Mode", "Modo Economia");
-  return `ZENTUX V7, HOW IT WORKS
+  return `ZENTUX, HOW IT WORKS
 Two places in the app:
 - Controls: press the M key with the Zentux window in front (or ${n("Ver controles", "Show controls", "Ver controles")}). M again hides them.
 - ${settings}: click the word "Zentux" at the top center of the window. Esc goes back or closes.
-First steps: 1. Open v7 and press ${n("Entrar con Discord", "Sign in with Discord", "Entrar com o Discord")}; finish in the browser. You must be in the Zentux Discord. 2. Press M. 3. Set the speed, the mode and the key. 4. Go to the game and press the key.
+First steps: 1. Open Zentux and press ${n("Entrar con Discord", "Sign in with Discord", "Entrar com o Discord")}; finish in the browser. You must be in the Zentux Discord. 2. Press M. 3. Set the speed, the mode and the key. 4. Go to the game and press the key.
 Controls:
 - ${n("Clics por segundo", "Clicks per second", "Cliques por segundo")}: type a number or use the arrows. From 1 to 250. Default 12. Always left click. More clicks than the game has frames are wasted and lower its FPS.
 - Mode ${n("Mantener", "Hold", "Segurar")}: clicks while the key is held down. Mode ${n("Alternar", "Toggle", "Alternar")} (default): press once to start, again to stop.
@@ -67,7 +67,7 @@ export function manualInstalar(lang: Lang) {
   const more = n("Más información", "More info", "Mais informações");
   const run = n("Ejecutar de todas formas", "Run anyway", "Executar assim mesmo");
   return `INSTALLING AND WINDOWS WARNINGS (pictures of these steps appear right under your answer: mention them, and answer yourself instead of just sending people to Discord)
-There's no installer for v7 and Optimizer Pro: the downloaded file is the app itself.
+There's no installer for Zentux and Optimizer Pro: the downloaded file is the app itself.
 1. Download it from zentux.gg. If the browser says the file is uncommon or suspicious, open the downloads list and choose ${keep} (in Edge: ···, ${keep}, ${n("Mostrar más", "Show more", "Mostrar mais")}, ${n("Conservar de todos modos", "Keep anyway", "Manter mesmo assim")}).
 2. Open the file. If a blue window says ${n("Windows protegió su PC", "Windows protected your PC", "O Windows protegeu o computador")}, click ${more}.
 3. Click ${run}.
@@ -78,25 +78,25 @@ A. "Unrecognized app", "uncommon file", "could be dangerous", unknown publisher:
 B. The antivirus says it found a virus or threat and gives it a name, blocks it or deletes it: don't force it and keep the antivirus on. Delete that file, download it again only from zentux.gg, and if it happens again send a screenshot with the threat's name to the Zentux Discord so the team can report it to the antivirus company. Copies from other sites, videos or messages could be fake.
 C. Windows 11 says ${n("Control inteligente de aplicaciones", "Smart App Control", "Controle Inteligente de Aplicativos")} blocked it, with no button to continue: that feature only lets signed apps through and has no exceptions for one app, so for now Zentux doesn't open while it's on. It's not a detected virus. Turning it off (Windows Security, App & browser control) lowers the protection of the whole PC, so it's their decision, and only on their own PC; the team can advise them on Discord.
 On a school, work or shared PC, warnings and blocks belong to whoever manages it.
-What v7 does on the PC: sends clicks and keys, checks which app is in front, and saves settings on that PC. It listens for the keys you choose, but doesn't record what you type or read your files or passwords. It connects to the internet to sign in with Discord, use online features and look for updates.
+What Zentux does on the PC: sends clicks and keys, checks which app is in front, and saves settings on that PC. It listens for the keys you choose, but doesn't record what you type or read your files or passwords. It connects to the internet to sign in with Discord, use online features and look for updates.
 Zentux Cursor does come as an installer: open it and follow its steps. The same warnings can appear.`;
 }
 
 export function manualGeneral(lang: Lang) {
   const n = names(lang);
   return `GENERAL HELP
-Which app: v7 = Windows voice assistant for music, windows, reminders and lists, with an autoclicker and per-game profiles. v6 = simple autoclicker, no account. Optimizer Pro = prepares the PC and Roblox for more stable FPS. Cursor = only changes the cursor.
-Requirements: 64-bit Windows 10 or 11. Nothing else to install. They don't run on Mac, Linux, phones, tablets or consoles. About 90 MB each for v7 and Optimizer Pro. For a slow PC, v7 has ${n("Modo Ahorro", "Saver Mode", "Modo Economia")}.
-Signing in: v7 and Optimizer Pro need a Discord account that is in the Zentux server. The app opens the browser, you accept, and it returns by itself. Zentux only sees name, picture and whether you're in the server; never the password.
+Which app: Zentux = Windows voice assistant for music, windows, reminders and lists, with an autoclicker and per-game profiles. v6 = simple autoclicker, no account. Optimizer Pro = prepares the PC and Roblox for more stable FPS. Cursor = only changes the cursor.
+Requirements: 64-bit Windows 10 or 11. Nothing else to install. They don't run on Mac, Linux, phones, tablets or consoles. About 90 MB each for Zentux and Optimizer Pro. For a slow PC, Zentux has ${n("Modo Ahorro", "Saver Mode", "Modo Economia")}.
+Signing in: Zentux and Optimizer Pro need a Discord account that is in the Zentux server. The app opens the browser, you accept, and it returns by itself. Zentux only sees name, picture and whether you're in the server; never the password.
 Sign-in problems:
 - "Not in the server": join with the Discord button on this website, then press the button for having joined.
-- Wrong account: in v7, ··· next to the name in settings, ${n("Cambiar de cuenta", "Switch account", "Trocar de conta")}.
+- Wrong account: in Zentux, ··· next to the name in settings, ${n("Cambiar de cuenta", "Switch account", "Trocar de conta")}.
 - The browser closed or nothing happens: press the sign-in button again right away, no need to wait. Finish signing in on one Zentux app before opening another.
 - Expired session: sign in again. It lasts 30 days.
 - It can't connect: check the internet, VPN, or a firewall blocking it.
 You can use it on several PCs, signing in on each one.
-Updating: v7 in settings, "Zentux", ${n("Actualizaciones", "Updates", "Atualizações")}; Optimizer Pro in its updates page. Settings are kept. If it fails, download it again from the products page and replace the old file.
-Uninstalling v7 or Optimizer Pro: close it and delete the file. To erase its settings too, delete the folders ZentuxClicker (v7), ZentuxOptimizer and Zentux (session) inside %LocalAppData%. Before removing Optimizer Pro, restore the previous power plan and the original colors in it.
+Updating: Zentux in settings, "Zentux", ${n("Actualizaciones", "Updates", "Atualizações")}; Optimizer Pro in its updates page. Settings are kept. If it fails, download it again from the products page and replace the old file.
+Uninstalling Zentux or Optimizer Pro: close it and delete the file. To erase its settings too, delete the folders ZentuxClicker (Zentux), ZentuxOptimizer and Zentux (session) inside %LocalAppData%. Before removing Optimizer Pro, restore the previous power plan and the original colors in it.
 It doesn't open: restart the PC, download it again, check that the antivirus didn't remove it, and make sure Windows is 64-bit. If it still fails, send a screenshot and your Windows version to the Discord.
 Games and bans: Zentux doesn't modify any game, but each game decides if it allows autoclickers, and some kick or ban for them. Nobody can promise there won't be a ban. Check the rules, and use normal speeds.
 Money: all the apps are free. The only paid, optional thing is Zentux Plus, which lets you talk to Zentux by voice (plans Básico, Plus and Pro). The old Complete License subscriptions were cancelled on 25 December 2026 and won't be charged again. The only official way to pay is the Plus page on zentux.gg or your own account; if anyone else asks you to pay or sells licenses, it's not official. For past payments or refunds, message the team on Discord: you can't decide or promise that.

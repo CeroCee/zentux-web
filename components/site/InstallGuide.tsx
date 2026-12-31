@@ -13,7 +13,7 @@ export function InstallGuide({ small }: { small?: boolean }) {
     <div key="1" className="z-draw-file">
       <Image src="/icon-48.png" alt="" width={30} height={30} />
       <span>
-        <strong>Zentux.v7.exe</strong>
+        <strong>Zentux.exe</strong>
         <small>{t.file}</small>
       </span>
       <b className="z-draw-here">{t.keep}</b>
@@ -28,7 +28,7 @@ export function InstallGuide({ small }: { small?: boolean }) {
     </div>,
     <div key="3" className="z-draw-blue">
       <strong>{t.blue}</strong>
-      <span>Zentux.v7.exe</span>
+      <span>Zentux.exe</span>
       <div>
         <b className="z-draw-here">{t.run}</b>
         <b>{t.no}</b>

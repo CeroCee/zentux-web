@@ -11,7 +11,7 @@ import { useLang, useTexts } from "./idioma";
 import { useAccount, useSubscription } from "./useAccount";
 
 const inviteUrl = "https://discord.gg/KEWZHDQq6X";
-const appNames: Record<string, string> = { v7: "Zentux v7", optimizer: "Optimizer Pro" };
+const appNames: Record<string, string> = { v7: "Zentux", optimizer: "Optimizer Pro" };
 const noChanges = () => () => {};
 
 export function SignIn() {

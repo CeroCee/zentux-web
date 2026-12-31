@@ -28,7 +28,7 @@ export async function descargar(request: Request, pathname: string, env: Descarg
   if (!archivo) return new Response(null, { status: 404 });
   const headers = new Headers({
     "Content-Type": "application/octet-stream",
-    "Content-Disposition": `attachment; filename="${pathname.startsWith("/d/v7") ? "Zentux.v7.exe" : nombre}"`,
+    "Content-Disposition": `attachment; filename="${pathname === "/d/v7" ? "Zentux.exe" : pathname.startsWith("/d/v7/") ? "Zentux.v7.exe" : nombre}"`,
     "Content-Length": String(archivo.size),
     "Accept-Ranges": "bytes",
     ETag: archivo.httpEtag,

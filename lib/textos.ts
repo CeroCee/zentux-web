@@ -3,12 +3,12 @@ import type { Lang } from "./idiomas";
 const es = {
   siteTitle: "Zentux | Herramientas de juego para Windows",
   siteDescription:
-    "Asistente de voz, autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la página y descarga Zentux v7, Optimizer Pro, Zentux v6 y Zentux Cursor.",
+    "Asistente de voz, autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la página y descarga Zentux, Optimizer Pro, Zentux v6 y Zentux Cursor.",
   shareDescription: "Asistente de voz, autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la propia página.",
   shareAlt: "Carrete de hilo rojo de Zentux con las cajas de sus programas",
   productsTitle: "Productos | Zentux",
   productsDescription: "Los programas gratis de Zentux para Windows: asistente de voz, autoclicker, optimizador y cursores.",
-  signInDescription: "Entra con Discord para usar Zentux v7 y Optimizer Pro gratis.",
+  signInDescription: "Entra con Discord para usar Zentux y Optimizer Pro gratis.",
 
   mainNav: "Principal",
   language: "Idioma",
@@ -87,7 +87,7 @@ const es = {
     desc: "Instala Zentux paso a paso y entiende los avisos de Windows y del antivirus.",
     verify: "Verifica tu descarga (opcional)",
     verifyText: "Para asegurarte de que tu archivo es el oficial y nadie lo modificó, compara su huella SHA-256 con esta:",
-    verifyHow: "En PowerShell, dentro de la carpeta del archivo: Get-FileHash \"Zentux v7.exe\" -Algorithm SHA256. Si el código coincide, es el oficial.",
+    verifyHow: "En PowerShell, dentro de la carpeta del archivo: Get-FileHash \"Zentux.exe\" -Algorithm SHA256. Si el código coincide, es el oficial.",
     hash: "7E81B2C6791722FFB27923406A38EFA91FECFE165722C862814B3C057BB9C3B4",
   },
   ask: {
@@ -105,7 +105,7 @@ const es = {
   faq: [
     { q: "¿Zentux es gratis?", a: "Sí, todos los programas son gratis. Lo único de pago es Zentux Plus, que te deja hablar con Zentux por voz; es opcional." },
     {
-      q: "¿Qué necesito para abrir v7 y Optimizer Pro?",
+      q: "¿Qué necesito para abrir Zentux y Optimizer Pro?",
       a: "Estar en el Discord de Zentux, que también es gratis. La primera vez, el programa abre esta página, entras con tu cuenta de Discord y listo. Zentux v6 y Cursor no piden cuenta.",
     },
     {
@@ -125,7 +125,7 @@ const es = {
   termsText: [
     {
       title: "Uso gratuito",
-      text: "Los programas de Zentux son gratis. No necesitas licencia ni pago. Para usar Zentux v7 y Optimizer Pro tienes que iniciar sesión con Discord y ser miembro del servidor de Zentux. Podemos dejar de ofrecer o desactivar un programa en cualquier momento.",
+      text: "Los programas de Zentux son gratis. No necesitas licencia ni pago. Para usar Zentux y Optimizer Pro tienes que iniciar sesión con Discord y ser miembro del servidor de Zentux. Podemos dejar de ofrecer o desactivar un programa en cualquier momento.",
     },
     {
       title: "Resultados",
@@ -144,11 +144,11 @@ const es = {
     },
     {
       title: "Servicios que usamos",
-      text: "Usamos empresas externas de alojamiento en internet para la página, las descargas y lo que guardas. Reciben datos técnicos de la conexión, como tu dirección IP, y pueden estar en otros países. Zentux v7 y Optimizer Pro se conectan a internet para saber si hay una versión nueva y si el programa sigue disponible.",
+      text: "Usamos empresas externas de alojamiento en internet para la página, las descargas y lo que guardas. Reciben datos técnicos de la conexión, como tu dirección IP, y pueden estar en otros países. Zentux y Optimizer Pro se conectan a internet para saber si hay una versión nueva y si el programa sigue disponible.",
     },
     {
       title: "Tu nube de música",
-      text: "Si enciendes «Guardar mi música» en Zentux v7, tus canciones, playlists y portadas se guardan en un espacio privado de tu cuenta, en nuestro proveedor de alojamiento. Solo se pueden oír desde tu cuenta, salvo las playlists que tú decidas compartir: esas las ve quien tenga el enlace, con tu nombre de Discord. No las usamos para nada más. Si alguien reporta una playlist, guardamos el reporte hasta revisarlo y podemos eliminarla. Puedes borrarlo todo cuando quieras con «Borrar mi nube» en el programa. Sube solo música que tengas derecho a guardar.",
+      text: "Si enciendes «Guardar mi música» en Zentux, tus canciones, playlists y portadas se guardan en un espacio privado de tu cuenta, en nuestro proveedor de alojamiento. Solo se pueden oír desde tu cuenta, salvo las playlists que tú decidas compartir: esas las ve quien tenga el enlace, con tu nombre de Discord. No las usamos para nada más. Si alguien reporta una playlist, guardamos el reporte hasta revisarlo y podemos eliminarla. Puedes borrarlo todo cuando quieras con «Borrar mi nube» en el programa. Sube solo música que tengas derecho a guardar.",
     },
     {
       title: "Preguntas a la IA",
@@ -191,7 +191,7 @@ const es = {
     title: "Entra con Discord",
     errorTitle: "No se pudo entrar",
     cancelledTitle: "No llegaste a entrar",
-    text: "Zentux v7 y Optimizer Pro son gratis para quienes están en nuestro Discord.",
+    text: "Zentux y Optimizer Pro son gratis para quienes están en nuestro Discord.",
     errorText: "Discord no respondió como esperábamos. Prueba otra vez; si sigue igual, vuelve a abrir el programa.",
     go: "Continuar con Discord",
     again: "Probar otra vez",
@@ -219,7 +219,7 @@ const es = {
 
   catalog: {
     v7: {
-      title: "Zentux v7 | Asistente de voz para Windows y juegos",
+      title: "Zentux | Asistente de voz para Windows y juegos",
       short: "Tu asistente de voz para Windows",
       summary: "Di «Zentux» para controlar tu música, manejar ventanas o crear recordatorios. Cuando juegues, activa tu perfil y usa el autoclicker con la tecla que elijas.",
       details: [
@@ -264,12 +264,12 @@ export type Texts = typeof es;
 const en: Texts = {
   siteTitle: "Zentux | Gaming tools for Windows",
   siteDescription:
-    "Voice assistant, autoclicker, optimizer and cursors for Windows. Try them on the page and download Zentux v7, Optimizer Pro, Zentux v6 and Zentux Cursor.",
+    "Voice assistant, autoclicker, optimizer and cursors for Windows. Try them on the page and download Zentux, Optimizer Pro, Zentux v6 and Zentux Cursor.",
   shareDescription: "Voice assistant, autoclicker, optimizer and cursors for Windows. Try them right on the page.",
   shareAlt: "Zentux red thread spool with the boxes of its apps",
   productsTitle: "Products | Zentux",
   productsDescription: "Zentux's free apps for Windows: voice assistant, autoclicker, optimizer and cursors.",
-  signInDescription: "Sign in with Discord to use Zentux v7 and Optimizer Pro for free.",
+  signInDescription: "Sign in with Discord to use Zentux and Optimizer Pro for free.",
 
   mainNav: "Main",
   language: "Language",
@@ -348,7 +348,7 @@ const en: Texts = {
     desc: "Install Zentux step by step and understand Windows and antivirus warnings.",
     verify: "Verify your download (optional)",
     verifyText: "To make sure your file is the official one and nobody changed it, compare its SHA-256 hash with this one:",
-    verifyHow: "In PowerShell, inside the file's folder: Get-FileHash \"Zentux v7.exe\" -Algorithm SHA256. If the code matches, it is the official file.",
+    verifyHow: "In PowerShell, inside the file's folder: Get-FileHash \"Zentux.exe\" -Algorithm SHA256. If the code matches, it is the official file.",
     hash: "7E81B2C6791722FFB27923406A38EFA91FECFE165722C862814B3C057BB9C3B4",
   },
   ask: {
@@ -366,7 +366,7 @@ const en: Texts = {
   faq: [
     { q: "Is Zentux free?", a: "Yes, every app is free. The only paid option is Zentux Plus, which lets you talk to Zentux by voice; it's optional." },
     {
-      q: "What do I need to open v7 and Optimizer Pro?",
+      q: "What do I need to open Zentux and Optimizer Pro?",
       a: "To be in the Zentux Discord, which is also free. The first time, the app opens this page, you sign in with your Discord account and you're set. Zentux v6 and Cursor don't ask for an account.",
     },
     {
@@ -383,7 +383,7 @@ const en: Texts = {
   termsText: [
     {
       title: "Free to use",
-      text: "Zentux apps are free. You don't need a license or a payment. To use Zentux v7 and Optimizer Pro you have to sign in with Discord and be a member of the Zentux server. We can stop offering or disable an app at any time.",
+      text: "Zentux apps are free. You don't need a license or a payment. To use Zentux and Optimizer Pro you have to sign in with Discord and be a member of the Zentux server. We can stop offering or disable an app at any time.",
     },
     {
       title: "Results",
@@ -402,11 +402,11 @@ const en: Texts = {
     },
     {
       title: "Services we use",
-      text: "We use outside internet hosting companies for the site, the downloads and what you save. They receive technical connection data, such as your IP address, and may be in other countries. Zentux v7 and Optimizer Pro connect to the internet to find out if there's a new version and if the app is still available.",
+      text: "We use outside internet hosting companies for the site, the downloads and what you save. They receive technical connection data, such as your IP address, and may be in other countries. Zentux and Optimizer Pro connect to the internet to find out if there's a new version and if the app is still available.",
     },
     {
       title: "Your music cloud",
-      text: "If you turn on “Save my music” in Zentux v7, your songs, playlists and covers are stored in a private space tied to your account, with our hosting provider. They can only be played from your account, except for playlists you choose to share: anyone with the link can see those, with your Discord name. We don't use them for anything else. If someone reports a playlist, we keep the report until we review it and may remove the playlist. You can erase everything anytime with “Erase my cloud” in the app. Only upload music you have the right to keep.",
+      text: "If you turn on “Save my music” in Zentux, your songs, playlists and covers are stored in a private space tied to your account, with our hosting provider. They can only be played from your account, except for playlists you choose to share: anyone with the link can see those, with your Discord name. We don't use them for anything else. If someone reports a playlist, we keep the report until we review it and may remove the playlist. You can erase everything anytime with “Erase my cloud” in the app. Only upload music you have the right to keep.",
     },
     {
       title: "Questions to the AI",
@@ -447,7 +447,7 @@ const en: Texts = {
     title: "Sign in with Discord",
     errorTitle: "Couldn't sign in",
     cancelledTitle: "You didn't finish signing in",
-    text: "Zentux v7 and Optimizer Pro are free for people in our Discord.",
+    text: "Zentux and Optimizer Pro are free for people in our Discord.",
     errorText: "Discord didn't respond as expected. Try again; if it keeps happening, reopen the app.",
     go: "Continue with Discord",
     again: "Try again",
@@ -475,7 +475,7 @@ const en: Texts = {
 
   catalog: {
     v7: {
-      title: "Zentux v7 | Voice assistant for Windows and gaming",
+      title: "Zentux | Voice assistant for Windows and gaming",
       short: "Your voice assistant for Windows",
       summary: "Say “Zentux” to control your music, manage windows or set reminders. When you play, switch to your game profile and trigger the autoclicker with your chosen key.",
       details: [
@@ -513,12 +513,12 @@ const en: Texts = {
 const pt: Texts = {
   siteTitle: "Zentux | Ferramentas de jogo para Windows",
   siteDescription:
-    "Assistente de voz, autoclicker, otimizador e cursores grátis para Windows. Teste na página e baixe o Zentux v7, o Optimizer Pro, o Zentux v6 e o Zentux Cursor.",
+    "Assistente de voz, autoclicker, otimizador e cursores grátis para Windows. Teste na página e baixe o Zentux, o Optimizer Pro, o Zentux v6 e o Zentux Cursor.",
   shareDescription: "Assistente de voz, autoclicker, otimizador e cursores grátis para Windows. Teste na própria página.",
   shareAlt: "Carretel de linha vermelha da Zentux com as caixas dos programas",
   productsTitle: "Produtos | Zentux",
   productsDescription: "Os programas grátis da Zentux para Windows: assistente de voz, autoclicker, otimizador e cursores.",
-  signInDescription: "Entre com o Discord para usar o Zentux v7 e o Optimizer Pro de graça.",
+  signInDescription: "Entre com o Discord para usar o Zentux e o Optimizer Pro de graça.",
 
   mainNav: "Principal",
   language: "Idioma",
@@ -597,7 +597,7 @@ const pt: Texts = {
     desc: "Instale o Zentux passo a passo e entenda os avisos do Windows e do antivírus.",
     verify: "Verifique o seu download (opcional)",
     verifyText: "Para ter certeza de que o seu arquivo é o oficial e ninguém o alterou, compare o hash SHA-256 com este:",
-    verifyHow: "No PowerShell, dentro da pasta do arquivo: Get-FileHash \"Zentux v7.exe\" -Algorithm SHA256. Se o código coincidir, é o oficial.",
+    verifyHow: "No PowerShell, dentro da pasta do arquivo: Get-FileHash \"Zentux.exe\" -Algorithm SHA256. Se o código coincidir, é o oficial.",
     hash: "7E81B2C6791722FFB27923406A38EFA91FECFE165722C862814B3C057BB9C3B4",
   },
   ask: {
@@ -615,7 +615,7 @@ const pt: Texts = {
   faq: [
     { q: "A Zentux é grátis?", a: "Sim, todos os programas são grátis. A única coisa paga é o Zentux Plus, que deixa você falar com o Zentux por voz; é opcional." },
     {
-      q: "O que preciso para abrir o v7 e o Optimizer Pro?",
+      q: "O que preciso para abrir o Zentux e o Optimizer Pro?",
       a: "Estar no Discord da Zentux, que também é grátis. Na primeira vez, o programa abre esta página, você entra com sua conta do Discord e pronto. O Zentux v6 e o Cursor não pedem conta.",
     },
     {
@@ -632,7 +632,7 @@ const pt: Texts = {
   termsText: [
     {
       title: "Uso gratuito",
-      text: "Os programas da Zentux são grátis. Você não precisa de licença nem de pagamento. Para usar o Zentux v7 e o Optimizer Pro, é preciso entrar com o Discord e ser membro do servidor da Zentux. Podemos deixar de oferecer ou desativar um programa a qualquer momento.",
+      text: "Os programas da Zentux são grátis. Você não precisa de licença nem de pagamento. Para usar o Zentux e o Optimizer Pro, é preciso entrar com o Discord e ser membro do servidor da Zentux. Podemos deixar de oferecer ou desativar um programa a qualquer momento.",
     },
     {
       title: "Resultados",
@@ -651,11 +651,11 @@ const pt: Texts = {
     },
     {
       title: "Serviços que usamos",
-      text: "Usamos empresas externas de hospedagem na internet para a página, os downloads e o que você guarda. Elas recebem dados técnicos da conexão, como seu endereço IP, e podem estar em outros países. O Zentux v7 e o Optimizer Pro se conectam à internet para saber se há uma versão nova e se o programa continua disponível.",
+      text: "Usamos empresas externas de hospedagem na internet para a página, os downloads e o que você guarda. Elas recebem dados técnicos da conexão, como seu endereço IP, e podem estar em outros países. O Zentux e o Optimizer Pro se conectam à internet para saber se há uma versão nova e se o programa continua disponível.",
     },
     {
       title: "Sua nuvem de música",
-      text: "Se você ligar «Guardar minha música» no Zentux v7, suas músicas, playlists e capas ficam guardadas em um espaço privado da sua conta, no nosso provedor de hospedagem. Só dá para ouvi-las pela sua conta, exceto as playlists que você decidir compartilhar: essas ficam visíveis para quem tiver o link, com seu nome do Discord. Não usamos para mais nada. Se alguém denunciar uma playlist, guardamos a denúncia até analisar e podemos removê-la. Você pode apagar tudo quando quiser com «Apagar minha nuvem» no programa. Envie só música que você tem direito de guardar.",
+      text: "Se você ligar «Guardar minha música» no Zentux, suas músicas, playlists e capas ficam guardadas em um espaço privado da sua conta, no nosso provedor de hospedagem. Só dá para ouvi-las pela sua conta, exceto as playlists que você decidir compartilhar: essas ficam visíveis para quem tiver o link, com seu nome do Discord. Não usamos para mais nada. Se alguém denunciar uma playlist, guardamos a denúncia até analisar e podemos removê-la. Você pode apagar tudo quando quiser com «Apagar minha nuvem» no programa. Envie só música que você tem direito de guardar.",
     },
     {
       title: "Perguntas para a IA",
@@ -696,7 +696,7 @@ const pt: Texts = {
     title: "Entre com o Discord",
     errorTitle: "Não foi possível entrar",
     cancelledTitle: "Você não terminou de entrar",
-    text: "O Zentux v7 e o Optimizer Pro são grátis para quem está no nosso Discord.",
+    text: "O Zentux e o Optimizer Pro são grátis para quem está no nosso Discord.",
     errorText: "O Discord não respondeu como esperado. Tente de novo; se continuar, abra o programa outra vez.",
     go: "Continuar com o Discord",
     again: "Tentar de novo",
@@ -724,7 +724,7 @@ const pt: Texts = {
 
   catalog: {
     v7: {
-      title: "Zentux v7 | Assistente de voz para Windows e jogos",
+      title: "Zentux | Assistente de voz para Windows e jogos",
       short: "Seu assistente de voz para Windows",
       summary: "Diga «Zentux» para controlar a música, gerenciar janelas ou criar lembretes. Na hora de jogar, escolha seu perfil e acione o autoclicker com a tecla que preferir.",
       details: [
