@@ -8,7 +8,8 @@ export interface DescargasEnv {
 }
 
 const rutas = new Map([
-  ["/d/v7", "Zentux.v7.1.3.0.exe"],
+  ["/d/v7", "Zentux.v7.1.3.1.exe"],
+  ["/d/v7/1.3.1/Zentux.v7.exe", "Zentux.v7.1.3.1.exe"],
   ["/d/v7/1.3.0/Zentux.v7.exe", "Zentux.v7.1.3.0.exe"],
   ["/d/v7/1.2.0/Zentux.v7.exe", "Zentux.v7.exe"],
   ["/d/optimizer", "Zentux.Optimizer.exe"],
