@@ -7,7 +7,7 @@ import { useTexts } from "./idioma";
 
 type Line = { width: number; height: number; d: string; end: { x: number; y: number; angle: number }; stops: { at: number; color: string }[]; vertical: boolean };
 
-/** Los cinco programas a la vista, unidos por el hilo que sale del carrete. */
+/** Los programas a la vista, unidos por el hilo que sale del carrete. */
 export function Shelf({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
   const t = useTexts();
   const hostRef = useRef<HTMLDivElement>(null);

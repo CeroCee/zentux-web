@@ -129,14 +129,6 @@ function HomePanel({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
       operatingSystem: "Windows",
       url: `https://zentux.gg${localPath(lang, "/products/zentux-optimizer")}`,
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Zentux Recorder",
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Windows",
-      url: `https://zentux.gg${localPath(lang, "/products/zentux-recorder")}`,
-    },
   ];
 
 

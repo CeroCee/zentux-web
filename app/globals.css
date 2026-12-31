@@ -371,7 +371,7 @@ a.z-button-quiet:hover {
 .z-shelf-row ul {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 

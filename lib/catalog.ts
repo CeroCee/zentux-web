@@ -1,5 +1,5 @@
 export type CatalogItem = {
-  id: "v7" | "optimizer" | "macro" | "v6" | "cursor";
+  id: "v7" | "optimizer" | "v6" | "cursor";
   name: string;
   box: string;
   /** Color del hilo mientras pasa por este producto. */
@@ -37,14 +37,6 @@ export const catalog: CatalogItem[] = [
     video: "/videos/zentux-optimizer-showcase.mp4",
   },
   {
-    id: "macro",
-    name: "Zentux Macro",
-    box: "/cajas/macro.webp",
-    thread: "#2f74e8",
-    tone: "#121d33",
-    download: null,
-  },
-  {
     id: "v6",
     name: "Zentux v6",
     box: "/cajas/v6.webp",
@@ -66,5 +58,4 @@ export const catalog: CatalogItem[] = [
 export const slugs: Partial<Record<CatalogItem["id"], string>> = {
   v7: "zentux-v7",
   optimizer: "zentux-optimizer",
-  macro: "zentux-recorder",
 };

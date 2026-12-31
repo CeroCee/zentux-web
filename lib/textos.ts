@@ -7,7 +7,7 @@ const es = {
   shareDescription: "Autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la propia página.",
   shareAlt: "Carrete de hilo rojo de Zentux con las cajas de sus programas",
   productsTitle: "Productos | Zentux",
-  productsDescription: "Los programas gratis de Zentux para Windows: autoclicker, optimizador, macros y cursores.",
+  productsDescription: "Los programas gratis de Zentux para Windows: autoclicker, optimizador y cursores.",
   signInDescription: "Entra con Discord para usar Zentux v7 y Optimizer Pro gratis.",
 
   mainNav: "Principal",
@@ -211,14 +211,6 @@ const es = {
     count: (n: number) => `${n} clics`,
     stitches: (n: number, total: number) => `${n} de ${total} puntadas bordadas`,
   },
-  macro: {
-    title: "Pruébalo: tú lo haces una vez y se repite solo",
-    idle: "Dibuja en el recuadro y suelta",
-    recording: "Grabando",
-    playing: (n: number, total: number) => `Repitiendo ${n} de ${total}`,
-    done: "Listo. Dibuja otra cosa cuando quieras",
-    example: "Ver un ejemplo",
-  },
   cursor: {
     title: "Pruébalo: elige un cursor de ejemplo y muévelo por aquí",
     legend: "Cursor de ejemplo",
@@ -249,16 +241,6 @@ const es = {
         "Diagnóstico del sistema.",
       ],
     },
-    macro: {
-      title: "Zentux Macro | Grabador de macros para Windows",
-      short: "Repite lo que haces",
-      summary: "Graba lo que haces con el mouse y el teclado, y lo repite por ti. Lo estamos terminando.",
-      details: [
-        "Graba acciones de mouse y teclado.",
-        "Las repite con más control que una macro básica.",
-        "También será gratis cuando salga.",
-      ],
-    },
     v6: {
       title: "Zentux v6",
       short: "Autoclicker sencillo",
@@ -283,7 +265,7 @@ const en: Texts = {
   shareDescription: "Free autoclicker, optimizer and cursors for Windows. Try them right on the page.",
   shareAlt: "Zentux red thread spool with the boxes of its apps",
   productsTitle: "Products | Zentux",
-  productsDescription: "Zentux's free apps for Windows: autoclicker, optimizer, macros and cursors.",
+  productsDescription: "Zentux's free apps for Windows: autoclicker, optimizer and cursors.",
   signInDescription: "Sign in with Discord to use Zentux v7 and Optimizer Pro for free.",
 
   mainNav: "Main",
@@ -482,14 +464,6 @@ const en: Texts = {
     count: (n) => `${n} clicks`,
     stitches: (n, total) => `${n} of ${total} stitches sewn`,
   },
-  macro: {
-    title: "Try it: do it once and it repeats by itself",
-    idle: "Draw in the box and let go",
-    recording: "Recording",
-    playing: (n, total) => `Repeating ${n} of ${total}`,
-    done: "Done. Draw something else whenever you like",
-    example: "See an example",
-  },
   cursor: {
     title: "Try it: pick a sample cursor and move it around here",
     legend: "Sample cursor",
@@ -515,12 +489,6 @@ const en: Texts = {
       summary: "Gets your PC and Roblox ready before you play. Clean up, free memory and adjust the graphics.",
       details: ["RAM cleanup and check.", "Roblox graphics settings and FPS limit.", "Gets your PC ready before you open a game.", "System diagnostics."],
     },
-    macro: {
-      title: "Zentux Macro | Macro recorder for Windows",
-      short: "Repeats what you do",
-      summary: "Records what you do with your mouse and keyboard, and repeats it for you. We're finishing it up.",
-      details: ["Records mouse and keyboard actions.", "Repeats them with more control than a basic macro.", "It will also be free when it comes out."],
-    },
     v6: {
       title: "Zentux v6",
       short: "Simple autoclicker",
@@ -543,7 +511,7 @@ const pt: Texts = {
   shareDescription: "Autoclicker, otimizador e cursores grátis para Windows. Teste na própria página.",
   shareAlt: "Carretel de linha vermelha da Zentux com as caixas dos programas",
   productsTitle: "Produtos | Zentux",
-  productsDescription: "Os programas grátis da Zentux para Windows: autoclicker, otimizador, macros e cursores.",
+  productsDescription: "Os programas grátis da Zentux para Windows: autoclicker, otimizador e cursores.",
   signInDescription: "Entre com o Discord para usar o Zentux v7 e o Optimizer Pro de graça.",
 
   mainNav: "Principal",
@@ -742,14 +710,6 @@ const pt: Texts = {
     count: (n) => `${n} cliques`,
     stitches: (n, total) => `${n} de ${total} pontos bordados`,
   },
-  macro: {
-    title: "Teste: você faz uma vez e ele repete sozinho",
-    idle: "Desenhe no quadro e solte",
-    recording: "Gravando",
-    playing: (n, total) => `Repetindo ${n} de ${total}`,
-    done: "Pronto. Desenhe outra coisa quando quiser",
-    example: "Ver um exemplo",
-  },
   cursor: {
     title: "Teste: escolha um cursor de exemplo e mova por aqui",
     legend: "Cursor de exemplo",
@@ -779,12 +739,6 @@ const pt: Texts = {
         "Preparação do PC antes de abrir um jogo.",
         "Diagnóstico do sistema.",
       ],
-    },
-    macro: {
-      title: "Zentux Macro | Gravador de macros para Windows",
-      short: "Repete o que você faz",
-      summary: "Grava o que você faz com o mouse e o teclado, e repete por você. Estamos finalizando.",
-      details: ["Grava ações de mouse e teclado.", "Repete com mais controle que uma macro básica.", "Também será grátis quando sair."],
     },
     v6: {
       title: "Zentux v6",
