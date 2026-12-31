@@ -55,10 +55,10 @@ function Spotlight({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
   const slug = slugs[featured.id];
   const lang = useLang();
   const t = useTexts();
-  const copy = {
-    es: ["Tu autoclicker. A tu ritmo.", "Funciones"],
-    en: ["Your autoclicker. Your pace.", "Features"],
-    pt: ["Seu autoclicker. Seu ritmo.", "Recursos"],
+  const featuresLabel = {
+    es: "Funciones",
+    en: "Features",
+    pt: "Recursos",
   }[lang];
 
   return (
@@ -70,11 +70,11 @@ function Spotlight({ onOpen }: { onOpen: (item: CatalogItem) => void }) {
       </div>
       <div className="z-spotlight-title" aria-live="polite" aria-atomic="true">
         <h1 key={featured.id} id="featured-title">{featured.name}</h1>
-        <p>{featured.id === "v7" ? copy[0] : t.catalog[featured.id].short}</p>
+        <p>{t.catalog[featured.id].short}</p>
       </div>
       <nav aria-label={featured.name}>
-        {slug ? <Link href={localPath(lang, "/products/" + slug)}>{copy[1]}</Link>
-          : <button type="button" onClick={() => onOpen(featured)}>{copy[1]}</button>}
+        {slug ? <Link href={localPath(lang, "/products/" + slug)}>{featuresLabel}</Link>
+          : <button type="button" onClick={() => onOpen(featured)}>{featuresLabel}</button>}
         <Link href={localPath(lang, "/cloud")}>Zentux Cloud</Link>
         {featured.download ? <DownloadButton item={featured} /> : <span>{t.soon}</span>}
       </nav>

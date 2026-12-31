@@ -3,11 +3,11 @@ import type { Lang } from "./idiomas";
 const es = {
   siteTitle: "Zentux | Herramientas de juego para Windows",
   siteDescription:
-    "Autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la página y descarga Zentux v7, Optimizer Pro, Zentux v6 y Zentux Cursor.",
-  shareDescription: "Autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la propia página.",
+    "Asistente de voz, autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la página y descarga Zentux v7, Optimizer Pro, Zentux v6 y Zentux Cursor.",
+  shareDescription: "Asistente de voz, autoclicker, optimizador y cursores gratis para Windows. Pruébalos en la propia página.",
   shareAlt: "Carrete de hilo rojo de Zentux con las cajas de sus programas",
   productsTitle: "Productos | Zentux",
-  productsDescription: "Los programas gratis de Zentux para Windows: autoclicker, optimizador y cursores.",
+  productsDescription: "Los programas gratis de Zentux para Windows: asistente de voz, autoclicker, optimizador y cursores.",
   signInDescription: "Entra con Discord para usar Zentux v7 y Optimizer Pro gratis.",
 
   mainNav: "Principal",
@@ -219,10 +219,13 @@ const es = {
 
   catalog: {
     v7: {
-      title: "Zentux v7 | Autoclicker gratis para Windows",
-      short: "Hace clic por ti",
-      summary: "Un autoclicker que se adapta a cómo juegas: mantén pulsado o alterna, con las teclas que tú elijas.",
+      title: "Zentux v7 | Asistente de voz para Windows y juegos",
+      short: "Tu asistente de voz para Windows",
+      summary: "Di «Zentux» para controlar tu música, manejar ventanas o crear recordatorios. Cuando juegues, activa tu perfil y usa el autoclicker con la tecla que elijas.",
       details: [
+        "Pídele «apaga la música en media hora» o «añade leche a la lista de compras».",
+        "Consulta los comandos y sus ejemplos en Ajustes → Voz → Todo lo que sabe hacer.",
+        "El reconocimiento de voz funciona en tu PC. El modo Conversar usa internet.",
         "Al abrirla, pulsa M para ver los controles.",
         "Modos Mantener y Alternar, con la tecla o el botón del mouse que elijas.",
         "Filtro para que solo haga clic en las aplicaciones que elijas.",
@@ -261,11 +264,11 @@ export type Texts = typeof es;
 const en: Texts = {
   siteTitle: "Zentux | Gaming tools for Windows",
   siteDescription:
-    "Free autoclicker, optimizer and cursors for Windows. Try them on the page and download Zentux v7, Optimizer Pro, Zentux v6 and Zentux Cursor.",
-  shareDescription: "Free autoclicker, optimizer and cursors for Windows. Try them right on the page.",
+    "Voice assistant, autoclicker, optimizer and cursors for Windows. Try them on the page and download Zentux v7, Optimizer Pro, Zentux v6 and Zentux Cursor.",
+  shareDescription: "Voice assistant, autoclicker, optimizer and cursors for Windows. Try them right on the page.",
   shareAlt: "Zentux red thread spool with the boxes of its apps",
   productsTitle: "Products | Zentux",
-  productsDescription: "Zentux's free apps for Windows: autoclicker, optimizer and cursors.",
+  productsDescription: "Zentux's free apps for Windows: voice assistant, autoclicker, optimizer and cursors.",
   signInDescription: "Sign in with Discord to use Zentux v7 and Optimizer Pro for free.",
 
   mainNav: "Main",
@@ -472,10 +475,13 @@ const en: Texts = {
 
   catalog: {
     v7: {
-      title: "Zentux v7 | Free autoclicker for Windows",
-      short: "Clicks for you",
-      summary: "An autoclicker that adapts to how you play: hold or toggle, with the keys you choose.",
+      title: "Zentux v7 | Voice assistant for Windows and gaming",
+      short: "Your voice assistant for Windows",
+      summary: "Say “Zentux” to control your music, manage windows or set reminders. When you play, switch to your game profile and trigger the autoclicker with your chosen key.",
       details: [
+        "Ask it to stop the music in half an hour or add milk to your shopping list.",
+        "Open the voice settings to browse commands and see examples of what to say.",
+        "Speech recognition runs on your PC. Conversation mode uses the internet.",
         "When you open it, press M to see the controls.",
         "Hold and Toggle modes, with the key or mouse button you choose.",
         "Filter so it only clicks in the apps you choose.",
@@ -507,11 +513,11 @@ const en: Texts = {
 const pt: Texts = {
   siteTitle: "Zentux | Ferramentas de jogo para Windows",
   siteDescription:
-    "Autoclicker, otimizador e cursores grátis para Windows. Teste na página e baixe o Zentux v7, o Optimizer Pro, o Zentux v6 e o Zentux Cursor.",
-  shareDescription: "Autoclicker, otimizador e cursores grátis para Windows. Teste na própria página.",
+    "Assistente de voz, autoclicker, otimizador e cursores grátis para Windows. Teste na página e baixe o Zentux v7, o Optimizer Pro, o Zentux v6 e o Zentux Cursor.",
+  shareDescription: "Assistente de voz, autoclicker, otimizador e cursores grátis para Windows. Teste na própria página.",
   shareAlt: "Carretel de linha vermelha da Zentux com as caixas dos programas",
   productsTitle: "Produtos | Zentux",
-  productsDescription: "Os programas grátis da Zentux para Windows: autoclicker, otimizador e cursores.",
+  productsDescription: "Os programas grátis da Zentux para Windows: assistente de voz, autoclicker, otimizador e cursores.",
   signInDescription: "Entre com o Discord para usar o Zentux v7 e o Optimizer Pro de graça.",
 
   mainNav: "Principal",
@@ -718,10 +724,13 @@ const pt: Texts = {
 
   catalog: {
     v7: {
-      title: "Zentux v7 | Autoclicker grátis para Windows",
-      short: "Clica por você",
-      summary: "Um autoclicker que se adapta ao seu jeito de jogar: segure ou alterne, com as teclas que você escolher.",
+      title: "Zentux v7 | Assistente de voz para Windows e jogos",
+      short: "Seu assistente de voz para Windows",
+      summary: "Diga «Zentux» para controlar a música, gerenciar janelas ou criar lembretes. Na hora de jogar, escolha seu perfil e acione o autoclicker com a tecla que preferir.",
       details: [
+        "Peça para parar a música em meia hora ou adicionar leite à lista de compras.",
+        "Abra os ajustes de voz para explorar os comandos e ver exemplos do que dizer.",
+        "O reconhecimento de voz funciona no seu PC. O modo de conversa usa a internet.",
         "Ao abrir, pressione M para ver os controles.",
         "Modos Segurar e Alternar, com a tecla ou o botão do mouse que você escolher.",
         "Filtro para clicar só nos aplicativos que você escolher.",

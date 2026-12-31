@@ -85,7 +85,7 @@ Zentux Cursor does come as an installer: open it and follow its steps. The same 
 export function manualGeneral(lang: Lang) {
   const n = names(lang);
   return `GENERAL HELP
-Which app: v7 = full autoclicker with modes, profiles and music. v6 = simple autoclicker, no account. Optimizer Pro = prepares the PC and Roblox for more stable FPS. Cursor = only changes the cursor.
+Which app: v7 = Windows voice assistant for music, windows, reminders and lists, with an autoclicker and per-game profiles. v6 = simple autoclicker, no account. Optimizer Pro = prepares the PC and Roblox for more stable FPS. Cursor = only changes the cursor.
 Requirements: 64-bit Windows 10 or 11. Nothing else to install. They don't run on Mac, Linux, phones, tablets or consoles. About 90 MB each for v7 and Optimizer Pro. For a slow PC, v7 has ${n("Modo Ahorro", "Saver Mode", "Modo Economia")}.
 Signing in: v7 and Optimizer Pro need a Discord account that is in the Zentux server. The app opens the browser, you accept, and it returns by itself. Zentux only sees name, picture and whether you're in the server; never the password.
 Sign-in problems:
